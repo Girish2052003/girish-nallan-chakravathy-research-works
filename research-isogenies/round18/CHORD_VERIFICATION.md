@@ -51,13 +51,32 @@ JavaScript relies on the recorded action results and does not check curve member
 
 ## Finite evidence
 
-All ten [Chord tests](test_chord.py) and all 42 tests in the combined Round 18 suite passed. The independent certificate checker also verified the three field moduli.
+The original ten [Chord tests](test_chord.py) passed as part of the 42-test Round 18 suite before the exhaustive check below was added. The independent certificate checker also verified the three field moduli.
 
 * At $p=419$ the 175,561 formal ordered pairs gave 44,100 distinct labels. One label had a single preimage, 418 had two and 43,681 had four. Each label matched exactly one orbit under swap and common negation.
 * The linear classification held over the three fields with 3, 5 and 7 elements. The test compares swap invariance on every input against the predicted invertible row pairs.
 * For 702 pairs of small vectors drawn from the three-coordinate grid with entries in $\{-1,0,1\}$ and a nonzero recipient, both parties and both peer lifts agreed with the independent [affine Vélu calculation](test_small_action.py). This gives 2,808 comparisons. The sender set includes zero.
 * Three masks, including zero and the maximum coordinate pair, each permuted all 44,100 messages with exact recovery. Further checks cover resampling, the worked example, identity senders, salt binding, malformed encodings, field validation and the ordering of the two coordinates.
 * For every full profile the tests checked widths, the live parameters against the sieve, all 16 corners of the four packed components, unused hash bits and the published transcript. Full-size action replays are separate from the unit tests.
+
+### Every message for the worked recipient
+
+On 26 December 2026 all eleven focused Chord tests passed with the implementation at [b072c51](https://github.com/Girish2052003/girish-nallan-chakravathy-research-works/commit/b072c51f87974659b3f3590cb505ab3390ff81e8). Separate fresh exchanges again matched the three full-size byte counts. The alternate Python checker regenerated all three public vectors and action records, and the Node.js wire checker matched each vector.
+
+The [exhaustive agreement test](test_chord_agreement.py) checks all 44,100 messages of the [worked example](CHORD.md#worked-example) at $p=419$. The tapes `0988` and `0788` represent opposite vectors and both generate the public byte `9e`. For each message the test derives the sender from SHAKE256 and evaluates the signed sum and difference directly using the [affine Vélu reference](test_small_action.py). It computes each expected ciphertext and key independently of the KEM's packing and mask functions.
+
+All 44,100 encapsulations matched and produced distinct ciphertexts. Both tapes recovered the correct key in all 88,200 decapsulations. The test also checks the exact message bytes supplied to both hash calls, so agreement is checked before hashing as well. The sender coefficient was zero in 1,657 examples.
+
+| Coordinates wrapping modulo 210 during addition | Messages |
+|---|---:|
+| Neither | 13,328 |
+| First only | 7,949 |
+| Second only | 11,324 |
+| Both | 11,499 |
+
+SHA-256 of the concatenated records in ascending message order was `13c0ac3669fa60d47fd00e1947b75b7dd2ac6b033bdc9dd5927c48cc592eb1ee`. Each record contains the two message bytes, four ciphertext bytes and 32 key bytes, without separators.
+
+The test fixes the key and message draws and caches repeated calls to the test field's action and validation methods. First evaluations use the original methods. Both paths use Python's SHAKE256. Coverage is exhaustive for the messages of this one small public key under the specified hash functions. Other keys, arbitrary coin functions and full-size message spaces are outside this enumeration.
 
 ## Symbolic agreement checks
 
@@ -89,7 +108,7 @@ The [runner](check_chord_model.py) checks the labels and results in order and fa
 The following implementation checks use Python 3.10 or later and its standard library. They run independently of the optional Z3 check.
 
 ```sh
-python3 -m unittest discover -s research-isogenies/round18 -p 'test_chord.py' -v
+python3 -m unittest discover -s research-isogenies/round18 -p 'test_chord*.py' -v
 python3 -I -S research-isogenies/round18/check_primes.py
 python3 research-isogenies/round18/chord_demo.py --sizes
 python3 research-isogenies/round18/chord_demo.py
