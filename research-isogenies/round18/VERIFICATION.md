@@ -22,7 +22,7 @@ The fixed examples also passed generation, a separate replay including decapsula
 
 ## What was checked
 
-All 28 Round 18 tests passed, including the agreement check below. The full-size computations above are additional checks.
+All 31 Round 18 tests passed, including the three checks of the bounded circuit argument below. The full-size computations above are additional checks.
 
 * [Small affine reference](test_small_action.py). Direct point counting checked all 419 coefficients and found 27 valid ones. For each of these, both signs of all three prime degrees were computed with affine Vélu sums. The projective implementation agreed with the reference on 783 actions, including mixed signs and repeated prime steps.
 * [Counting checks](test_counting.py). Enumerated useful abscissas for all 162 combinations of coefficient, sign and degree in the small model. Checked all 512 high-bit prefixes with all eight low-bit choices. Compared the affine method and both projective quotient formulas on 343 additional vectors starting at the base.
@@ -90,6 +90,14 @@ An independent calculation uses the known vectors, [affine Vélu sums](test_smal
 For reproduction, concatenate the 419 records in increasing message order. Each record contains the two-byte unsigned big-endian message, five-byte ciphertext and 32-byte shared key. The SHA-256 digest of these 16,341 bytes is `5f40f478338ba2eed0ac0dfd33679a711ea8d17e8e917c5eaec06227c867a390`. The coverage is exhaustive only over messages and these four sign choices for one small recipient.
 
 From the repository root, run `python3 -m unittest discover -s research-isogenies/round18 -p 'test_agreement.py' -v`.
+
+## Public encryption circuit lemma on 26 December 2026
+
+The [advice tests](test_advice.py) verified the integer useful-point counts and the one-third lower bound for all 310 listed prime positions. They checked both sides of the [length threshold](ARITHMETIC.md#exact-lengths-for-the-advice-list) for each profile. Under the stated counting hypotheses, lists of 901, 1,341 and 1,774 entries respectively suffice for the existence argument.
+
+For the small field only, a single 12-entry list covered all 162 coefficient, sign and degree combinations. The first useful entry in each scan agreed with affine point enumeration and repeated addition. Every selected quotient agreed with the affine Vélu calculation. Reusing these checked transitions, the eight-slot model matched all 1,296 combinations of starting coefficient, prime and signed exponent. This check constructs no full-size advice and implements no quantum circuit. The [conditional proof](SECURITY.md) still requires its nonuniform resource qualification when using this lemma.
+
+From the repository root, run `python3 -m unittest discover -s research-isogenies/round18 -p 'test_advice.py' -v`.
 
 ## Reproduce from the repository root
 

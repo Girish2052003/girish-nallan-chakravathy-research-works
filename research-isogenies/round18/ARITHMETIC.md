@@ -87,3 +87,25 @@ $$
 this is below $2^{-s}$ because $(2/3)^2<1/2$. Taking $s=0$ proves the existence of a single list covering **every** triple. Fix one such list as advice. For each prime reserve eight steps, including inactive steps, scan the list to select the first useful kernel, and apply the quotient when required. An encryption uses ten actions and at most $80n$ reserved steps. The scan and point operations take polynomially many bit operations in $n,\log p,\max\ell_i$ and $k$. A reversible circuit can retain intermediate values, copy out the result and uncompute. The honest recipient key is fixed, so the encryption circuit need not validate arbitrary recipient keys.
 
 This proves a size bound with advice independent of the key. It gives no practical circuit cost, efficient deterministic algorithm for finding universal advice or constant-time guarantee. The [conditional theorem](SECURITY.md) must charge the circuit cost and allow nonuniform resources if this implementation is used. Alternatively exhaustive coefficient-specific point selection gives a finite uniform evaluator at its full cost. The Python program uses neither circuit.
+
+### Exact lengths for the advice list
+
+For existence alone, the union bound above only needs to be strictly below one. Let $k_0$ be the first nonnegative integer for which
+
+$$
+2np\,2^{k_0}<3^{k_0}.
+$$
+
+The ratio of successive bounds is $2/3$. Thus it suffices to check this inequality at $k_0$ and its failure at $k_0-1$. The [integer tests](test_advice.py) do both without rounding. The resulting lengths improve the sufficient values from the bit-length formula at $s=0$. Shorter covering lists may exist.
+
+| Label | Bit-length formula | $k_0$ | Reserved quotient slots | Candidate inspections |
+|---:|---:|---:|---:|---:|
+| 128 | 1,056 | 901 | 6,000 | 5,406,000 |
+| 192 | 1,570 | 1,341 | 8,320 | 11,157,120 |
+| 256 | 2,078 | 1,774 | 10,480 | 18,591,520 |
+
+The two actions for the sender pair and two per cell for four cells give ten actions. Each has $n$ coordinates and each exponent has magnitude at most eight. This gives $80n$ slots. Scanning the same $k_0$ entries once per slot gives the last column. These are counts for this mathematical schedule before uncomputation. They exclude validation of the fixed recipient key. No full-size advice list, gate count or timing estimate is supplied.
+
+**Making inactive slots well defined.** For exponent $e$ choose the negative direction if $e<0$ and the positive direction otherwise. At each slot scan all entries, keeping the first with the required sign and a nonzero cofactor multiple. Here nonzero means a point other than infinity. Abscissa zero can be discarded since it gives a point of order two. A covering list guarantees a valid kernel even for $e=0$. Compute the quotient from that selected kernel, then keep the new coefficient exactly when the slot index starting at zero is less than $|e|$. Both possible coefficients are valid. Induction over the eight slots gives precisely the required number of signed steps. The same argument applies successively to every prime because coverage holds for every intermediate coefficient.
+
+**Finite witness.** At $p=419$ the ordered list $2,3,\ldots,13$ covers all 27 valid coefficients, both signs and all three primes. For $(A,\mathrm{sign},\ell)=(9,+1,7)$ and $(40,-1,3)$ the first useful entry is 13. This shows why dropping the final entry of this particular list would fail. The [finite check](test_advice.py) compares selection and quotient results with independent affine calculations and models slot decisions for every possible nibble. It exercises a finite classical computation only.
