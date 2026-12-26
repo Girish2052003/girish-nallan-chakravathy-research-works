@@ -30,6 +30,25 @@ For each profile, apply SHAKE256 to ASCII `public-test-only/` followed by the [C
 
 [check_chord.py](check_chord.py) derives all six fields from the profile and public seed. It imports the [sieve](check_primes.py) and [alternate Montgomery arithmetic](check_vectors.py) but neither KEM implementation. It computes the endpoints directly on the known sum and difference vectors, halves by first taking an even representative and assembles the ciphertext by powers of the radix. The KEM uses private actions on the two lifts, multiplies by the inverse of two and packs by successive multiply-adds. Both computations use Python's SHAKE256 and the same specification. This is implementation cross-checking within one project.
 
+## Cross-language wire verification
+
+The [public action records](chord_endpoints.json) let a second implementation check the full Chord wire format without implementing curve arithmetic. They contain only data derived from the three public test seeds. Never collect these values from live exchanges. The file's SHA-256 is `b51706cb4d236f1d5c032ca25769cf524be858830078587c652cafb14daf4610`.
+
+Each profile has six lowercase hex strings. The first two, `a` and `b`, store the recipient and sender vectors in prime order, one signed two's-complement byte per exponent. The other four, `recipient`, `sender`, `sum` and `difference`, store $A(a)$, $A(b)$, $A(a+b)$ and $A(a-b)$ **before folding**, in $W(p)$ unsigned big-endian bytes each. For profile 192, an unfolded value takes 98 bytes while its folded public encoding takes 97.
+
+The [Python checker](check_chord.py) recomputes these records from scratch and compares them with the file. The [Node.js checker](check_chord_wire.mjs) independently derives the prime products, widths, public sample messages, signed tapes and salts. It uses the four recorded action results to reconstruct the complete public vectors. For each reduced sum or difference $z$, exactly one of $z,p-z$ is even. Its ordinary half lies in $[0,(p-1)/2]$ and represents one sign of the modular half. This gives the folded coordinate directly. The checker also unpacks each stored ciphertext by successive divisions, subtracts the two mask digits separately and checks the recovered message bytes.
+
+Run both checks from the repository root. The JavaScript check uses only built-in Node.js modules.
+
+```sh
+python3 -I -S research-isogenies/round18/check_chord.py
+node research-isogenies/round18/check_chord_wire.mjs
+```
+
+On 26 December 2026, CPython 3.12.16 regenerated all three sets of action inputs and outputs. Node.js 24.24.0 matched all six fields of each original fixture, including every ciphertext byte. The unchanged KEM from [6a68f55](https://github.com/Girish2052003/girish-nallan-chakravathy-research-works/commit/6a68f556cad11a009ef35829b4a51309d1468c61) also repeated all three fresh exchanges and three public replays with the sizes above and rejected each changed salt. The ten focused Chord tests passed.
+
+JavaScript relies on the recorded action results and does not check curve membership or perform private decapsulation. The runtimes may share a SHAKE256 backend.
+
 ## Finite evidence
 
 All ten [Chord tests](test_chord.py) and all 42 tests in the combined Round 18 suite passed. The independent certificate checker also verified the three field moduli.
@@ -78,6 +97,6 @@ python3 research-isogenies/round18/chord_demo.py --vectors
 python3 -I -S research-isogenies/round18/check_chord.py
 ```
 
-Append a label to either Chord script to select one profile. The last three commands can take several minutes. The alternate checker needs its two sibling arithmetic files. For all Round 18 unit tests, omit the filename filter from the first command.
+Append a label to either Chord script to select one profile. The last three commands can take several minutes. The alternate checker needs its two sibling arithmetic files and the public action records. For all Round 18 unit tests, omit the filename filter from the first command.
 
 These results concern functionality and reproducibility. The symbolic checks rely on Z3 and the stated model. No independently checked proof certificate, external review, practical security rating or constant-time certification is claimed.

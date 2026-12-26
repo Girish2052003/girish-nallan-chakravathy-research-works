@@ -34,7 +34,7 @@ def folded_half(z, p):
     return min(half, p - half)
 
 
-def rebuild(label):
+def rebuild(label, *, endpoints=None):
     primes = factors(label)
     p = 4*prod(primes) - 1
     n, base = len(primes), (p+1)//2
@@ -64,6 +64,14 @@ def rebuild(label):
     # Neither party's public lift nor its choice of sign enters this path.
     u = from_zero([x+y for x, y in zip(a, b)], primes, p)
     v = from_zero([x-y for x, y in zip(a, b)], primes, p)
+    if endpoints is not None:
+        # Public examples only. Record the signed inputs and unfolded outputs
+        # of the action so another runtime can check the entire wire layer.
+        endpoints["a"] = bytes(x % 256 for x in a).hex()
+        endpoints["b"] = bytes(x % 256 for x in b).hex()
+        for name, value in (("recipient", recipient), ("sender", sender),
+                            ("sum", u), ("difference", v)):
+            endpoints[name] = value.to_bytes(width(p), "big").hex()
     high, low = divmod(m, base)
     d0 = (high + folded_half(u + v, p)) % base
     d1 = (low + folded_half(u - v, p)) % base
@@ -81,10 +89,10 @@ def unique_fields(pairs):
     return record
 
 
-def verify(label):
+def verify(label, *, endpoints=None):
     path = Path(__file__).with_name(f"chord_{label}.json")
     saved = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_fields)
-    expected = rebuild(label)
+    expected = rebuild(label, endpoints=endpoints)
     if not isinstance(saved, dict) or saved.keys() != expected.keys():
         raise ValueError(f"{path.name} has unexpected fields")
     for field, value in expected.items():
@@ -98,5 +106,13 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("profile", type=int, nargs="?", choices=labels)
     selected = parser.parse_args().profile
+    table = json.loads(Path(__file__).with_name("chord_endpoints.json").read_bytes(),
+                       object_pairs_hook=unique_fields)
+    if not isinstance(table, dict) or set(table) != set(map(str, labels)):
+        raise ValueError("unexpected endpoint profiles")
     for label in labels if selected is None else (selected,):
-        verify(label)
+        endpoints = {}
+        verify(label, endpoints=endpoints)
+        if endpoints != table[str(label)]:
+            raise ValueError(f"{label} public action input or endpoint mismatch")
+        print(f"{label} public action inputs and endpoints OK", flush=True)
