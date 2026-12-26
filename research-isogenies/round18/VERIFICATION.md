@@ -22,7 +22,7 @@ The fixed examples also passed generation, a separate replay including decapsula
 
 ## What was checked
 
-All 32 Round 18 tests passed, including the constant-output test below. The full-size computations above are additional checks.
+All 32 tests in the Cycle revision passed, including the constant-output test below. The [separate Chord record](CHORD_VERIFICATION.md) covers the additional tests and combined suite. The full-size computations above are additional checks.
 
 * [Small affine reference](test_small_action.py). Direct point counting checked all 419 coefficients and found 27 valid ones. For each of these, both signs of all three prime degrees were computed with affine Vélu sums. The projective implementation agreed with the reference on 783 actions, including mixed signs and repeated prime steps.
 * [Counting checks](test_counting.py). Enumerated useful abscissas for all 162 combinations of coefficient, sign and degree in the small model. Checked all 512 high-bit prefixes with all eight low-bit choices. Compared the affine method and both projective quotient formulas on 343 additional vectors starting at the base.

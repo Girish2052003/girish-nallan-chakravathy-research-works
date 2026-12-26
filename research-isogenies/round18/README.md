@@ -12,6 +12,10 @@ Round 17 used a ternary decoder and had a 7,088,151,760-byte public key at its m
 
 These counts come from serialized full-size exchanges. Both parties must know which profile is in use. The private key stores the two exponent vectors and regenerates the public key when needed. The compact wire format costs time. One fresh 192 exchange took about 68 seconds in the variable-time Python reference.
 
+## Separate candidate · Chord v1
+
+[SG-DIFRA Chord](CHORD.md) uses one public coefficient per party and an ordered pair of folded field values. Its 192 profile measured 97 public-key bytes, 52 private-key bytes and 374 ciphertext bytes. [The proof](CHORD_PROOFS.md) gives a private inverse and conditional IND-CPA and IND-CCA bounds for a different prediction problem. [All three profiles ran end to end](CHORD_VERIFICATION.md). Chord has its own formats and test vectors. The remaining instructions on this page refer to Cycle.
+
 ## How both sides get the same answer
 
 The recipient keeps two private actions and publishes two curve coefficients. The sender does the same with a fresh pair. Each public coefficient loses its sign. Both people can use their own actions to fill a two-by-two table of number pairs. They may disagree about the order of the numbers in a whole row or column.
