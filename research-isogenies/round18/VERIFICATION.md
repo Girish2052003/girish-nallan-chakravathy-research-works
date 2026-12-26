@@ -22,12 +22,22 @@ The fixed examples also passed generation, a separate replay including decapsula
 
 ## What was checked
 
-The 15 unit tests passed. The full-size computations above are additional checks.
+The original 15 unit tests and the added standalone ladder test passed (16 total). The full-size computations above are additional checks.
 
 * [Small affine reference](test_small_action.py). Direct point counting checked all 419 coefficients and found 27 valid ones. For each of these, both signs of all three prime degrees were computed with affine Vélu sums. The projective implementation agreed with the reference on 783 actions, including mixed signs and repeated prime steps.
 * [Counting checks](test_counting.py). Enumerated useful abscissas for all 162 combinations of coefficient, sign and degree in the small model. Checked all 512 high-bit prefixes with all eight low-bit choices. Compared the affine method and both projective quotient formulas on 343 additional vectors starting at the base.
 * [Cycle tests](test_cycle.py). Checked 6,561 formal arrays over the ternary field. Explicit row and column switches and the nine coefficients each classified the arrays into the same 1,377 orbits. The independent count from Burnside's formula is $(3^8+6\cdot3^6+3^4)/8=1377$. The ternary field here is a finite test fixture only. Tests also cover all lift choices in the worked example, degenerate sender tapes, recipient retries, malformed lengths, out-of-range values, wrong keys and comparison to full re-encryption. The profile checks verify all three prime certificates, the serialization lengths and the published header and key hash inputs.
-* [Full-size alternate computation](check_vectors.py). Rebuilt every published field of all three examples from the test seed. The second program uses direct sums and differences of the known vectors, a different isogeny formula, different batch sizes and a separate transcript implementation. It shares the low-level projective point functions and Python's SHAKE256 implementation. The small affine reference is independent of those point functions.
+* [Full-size alternate computation](check_vectors.py). Rebuilt every published field of all three examples from the test seed. The second program uses direct sums and differences of the known vectors, a different isogeny formula, different batch sizes and a separate transcript implementation. The first version shared the project's point functions. The standalone version now implements its own projective operations and imports only the standard library. The checker and KEM still use Python's SHAKE256 implementation and the same mathematical specification.
+
+## Standalone verification on 26 December 2026
+
+A repeat using the unchanged KEM and fixture bytes from [f64eb49c](https://github.com/Girish2052003/girish-nallan-chakravathy-research-works/commit/f64eb49c4ae8bc3c43e2cb609a5af4aecd4042e9) completed one fresh exchange and one deterministic replay per profile. All six exchanges agreed, matched the byte counts above and rejected the changed body. The three JSON digests also matched the table. The new checker ran in isolated Python mode with site initialization disabled and reproduced all six fields of each published fixture, including the complete ciphertext and shared key. This checks interoperability on published examples. It does not provide an independent security evaluation.
+
+### Standalone ladder check
+
+The checker can run with only its source file and the public JSON fixtures. It uses [direct coordinate formulas](ARITHMETIC.md#point-arithmetic-in-the-standalone-checker) and starts its ladder at infinity. This addresses a gap in the original comparison, where the KEM and vector verifier could agree because both called the same point code.
+
+The small-field test checks all 419 abscissas for each of 27 valid coefficients. It chooses one affine lift on the curve or its twist, since opposite lifts have the same abscissa after multiplication. For each lift the test compares 15 scalar multiples against repeated affine addition, including zero, the group order and the adjacent scalars. All **169,695 comparisons** agreed. The check rejects an invalid projective pair even when the expected result is infinity.
 
 ## Reproduce from the repository root
 
@@ -36,7 +46,7 @@ python3 -m unittest discover -s research-isogenies/round18 -v
 python3 research-isogenies/round18/demo.py --sizes
 python3 research-isogenies/round18/demo.py
 python3 research-isogenies/round18/demo.py --vectors
-python3 research-isogenies/round18/check_vectors.py
+python3 -I -S research-isogenies/round18/check_vectors.py
 ```
 
 Running the full sequence serially can take several minutes. Supply one label to either program to limit it to that profile. The unit tests alone do not recompute the expensive full-size actions. The last three commands do.

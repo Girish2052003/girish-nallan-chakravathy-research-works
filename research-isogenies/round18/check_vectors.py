@@ -1,7 +1,7 @@
 """Rebuild Round 18 public fixtures with a second quotient and transcript.
 
 Run 'python3 check_vectors.py 128' for one fixture or omit the label for all.
-Only the projective point operations are shared with the KEM. This slow,
+The verifier uses only the standard library, including SHAKE256. This slow,
 variable-time check uses public demo tapes exclusively.
 """
 import argparse
@@ -10,13 +10,45 @@ from hashlib import shake_256
 from math import isqrt, prod
 from pathlib import Path
 
-from action import _add, _dbl, _mul
-
 
 PARAMS = {128: (379, 701), 192: (569, 607), 256: (739, 911)}
 
 
-def step(a, a24, ell, kernel, point, p):
+def double(point, a, p):
+    """x(2P) in homogeneous coordinates using the curve coefficient directly."""
+    x, z = point
+    xx, xz, zz = x*x % p, x*z % p, z*z % p
+    return (xx-zz)**2 % p, 4*xz*((xx + a*xz + zz) % p) % p
+
+
+def add_known_difference(left, right, difference, p):
+    """Obtain x(P+Q) given x(P-Q) finite and nonzero."""
+    x, z = left
+    u, v = right
+    dx, dz = difference
+    top, bottom = (x*u - z*v) % p, (x*v - z*u) % p
+    return dz*(top**2 % p) % p, dx*(bottom**2 % p) % p
+
+
+def multiple(point, scalar, a, p):
+    """x(kP) for public fixture scalars, starting from infinity and P."""
+    if scalar < 0:
+        raise ValueError("expected nonnegative scalar")
+    infinity = (1, 0)
+    if point[1] == 0 or scalar == 0:
+        return infinity
+    if point[0] == 0:  # (0,0) on the curve has order two.
+        return point if scalar % 2 else infinity
+    pair = [infinity, point]
+    for bit in range(scalar.bit_length()-1, -1, -1):
+        selected = (scalar >> bit) & 1
+        # The pair holds consecutive multiples indexed by the prefix read.
+        pair[1-selected] = add_known_difference(pair[0], pair[1], point, p)
+        pair[selected] = double(pair[selected], a, p)
+    return pair[0]
+
+
+def step(a, ell, kernel, point, p):
     """CSIDH, p. 26, tau(A - 3 sigma), https://joostrenes.nl/publications/csidh.pdf"""
     # One representative (u:v) of each +/- pair in the nonzero kernel.
     # U = product u, V = product v, C/U = sum v/u, D/V = sum u/v.
@@ -32,7 +64,7 @@ def step(a, a24, ell, kernel, point, p):
         num = num * ((x*u - z*v) % p) % p
         den = den * ((x*v - z*u) % p) % p
         if i < (ell - 1) // 2:
-            nxt = _dbl(kernel, a24, p) if i == 1 else _add(current, kernel, prev, p)
+            nxt = double(kernel, a, p) if i == 1 else add_known_difference(current, kernel, prev, p)
             prev, current = current, nxt
 
     # tau = (U/V)^2, sigma = 2(D/V - C/U). Clear denominators once.
@@ -47,20 +79,18 @@ def positive(a, counts, primes, p):
         degrees = sorted(remaining, key=lambda q: (remaining[q], q), reverse=True)
         batch = [ell for ell in degrees[:16] if remaining[ell]]
         k = prod(batch)
-        a24 = (a + 2) * ((p + 1) // 4) % p
         for x in range(2, p):
             if pow((x**3 + a*x*x + x) % p, (p-1)//2, p) == 1:
-                point = _mul((x, 1), (p+1)//k, a24, p)
+                point = multiple((x, 1), (p+1)//k, a, p)
                 if point[1]:
                     break
         else:
             raise ArithmeticError("No rational point for the public fixture")
         for ell in batch:
             k //= ell
-            kernel = _mul(point, k, a24, p)
+            kernel = multiple(point, k, a, p)
             if kernel[1]:
-                a, point = step(a, a24, ell, kernel, point, p)
-                a24 = (a + 2) * ((p + 1) // 4) % p
+                a, point = step(a, ell, kernel, point, p)
                 remaining[ell] -= 1
     return a
 

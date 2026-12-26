@@ -34,10 +34,10 @@ The second command generates fresh keys, checks agreement and modifies a correct
 ```sh
 python3 -m unittest discover -s research-isogenies/round18 -v
 python3 research-isogenies/round18/demo.py --vectors
-python3 research-isogenies/round18/check_vectors.py
+python3 -I -S research-isogenies/round18/check_vectors.py
 ```
 
-The first command runs finite checks. The other two independently exercise the published examples and can take several minutes. The [verification record](VERIFICATION.md) describes the arithmetic each one shares.
+The first command runs finite checks. The second replays the examples through the KEM. The third rebuilds every published field using a standalone implementation with only the Python standard library. The flags isolate the checker from the project import path and site packages. Both full-size checks can take several minutes. See the [verification record](VERIFICATION.md) for what they establish.
 
 ## Read the work
 

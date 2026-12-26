@@ -35,8 +35,24 @@ For each odd $\ell_i$ the positive ideal is $(\ell_i,\pi-1)$ with Frobenius $\pi
 The twist of $E_A$ is represented by $E_{-A}$ since $-1$ is a nonsquare. Twisting interchanges the two Frobenius directions and fixes the base coefficient zero. Thus $A(-g)=-A(g)$, including at the base. See [Sanso, Lemma 2.1](https://eprint.iacr.org/2022/847.pdf#page=2).
 
 * [action.py](action.py) uses the Edwards ratio $d=(A-2)/(A+2)$. With one projective abscissa $(X_i:Z_i)$ per opposite pair in the nonzero kernel, its image is $d^\ell(\prod_i (X_i-Z_i)/(X_i+Z_i))^8$. See [How to Construct CSIDH on Edwards Curves](https://eprint.iacr.org/2019/843.pdf).
-* [check_vectors.py](check_vectors.py) uses the Montgomery expression $\tau(A-3\sigma)$ from [CSIDH, p. 26](https://joostrenes.nl/publications/csidh.pdf#page=26), deterministic rational kernels, and twisting for negative exponents. It starts at the base with known sums and differences of the **published test vectors**. It shares the low-level projective ladder and point arithmetic with the reference.
+* [check_vectors.py](check_vectors.py) uses the Montgomery expression $\tau(A-3\sigma)$ from [CSIDH, p. 26](https://joostrenes.nl/publications/csidh.pdf#page=26), deterministic rational kernels, and twisting for negative exponents. It starts at the base with known sums and differences of the **published test vectors**. Its own projective ladder starts with infinity and the input point. It uses the direct coefficient $A$ for doubling and the coordinate products for differential addition, as detailed below.
 * [test_small_action.py](test_small_action.py) uses neither ladder nor ratio. It enumerates affine points, evaluates Vélu sums on both signs and fits the quotient equation on the images. These tests are confined to $p=419$.
+
+### Point arithmetic in the standalone checker
+
+For $P=(X:Z)$ in projective abscissas, the checker doubles using
+
+$$
+x(2P)=\big((X^2-Z^2)^2 : 4XZ(X^2+AXZ+Z^2)\big).
+$$
+
+For $Q=(U:V)$ and a known finite, nonzero difference abscissa $x(P-Q)=(D:E)$, it computes
+
+$$
+x(P+Q)=\big(E(XU-ZV)^2 : D(XV-ZU)^2\big).
+$$
+
+These are the Montgomery doubling and differential addition identities written without the reference code's intermediate sums and differences. The first follows by substituting the tangent slope in the affine group law. The second follows from multiplying the abscissas obtained with the two signs of the chord slope and clearing denominators. The ladder retains consecutive multiples of the input point. A zero bit sends their indices $(j,j+1)$ to $(2j,2j+1)$ and a one bit to $(2j+1,2j+2)$. Infinity and the point of order two are handled before the loop. The [small-field comparison](test_counting.py) checks this computation against repeated affine addition with non-unit projective scales.
 
 ## A bounded circuit for the public encryption function
 
