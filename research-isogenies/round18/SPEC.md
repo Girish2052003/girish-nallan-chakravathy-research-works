@@ -57,3 +57,16 @@ Apply SHAKE256 to this concatenation. For $G$ read $n+h$ bytes. For $H$ read 32 
 ## Test fixtures
 
 Each `vector_*.json` contains public example data only. Derive its bytes by SHAKE256 on ASCII `public-test-only/` followed by the domain including the zero byte and two-byte profile. Read $n+w$ bytes. The first $n$ give the example private tape and the final $w$ give an integer reduced modulo $p$ for the example message. The reduction only fixes a reproducible fixture. The fresh API uses `secrets.randbelow(p)` for exact uniform sampling. The integer `m` is shown in hexadecimal, and all byte strings are lower-case hex preserving leading zeros. Never use these tapes as real keys.
+
+## Decoded transcript for interoperability tests
+
+[wire_digests.json](wire_digests.json) gives the lowercase hexadecimal SHA-256 digest of one decoded transcript per public example. This test includes the example's private exponents and shared key. Use only the published fixtures. The transcript never enters the KEM or its wire format.
+
+Concatenate the following parts in order without separators. Use fixed-width unsigned big-endian integers except for the signed exponent bytes.
+
+1. Encode $t$ in two bytes.
+2. Encode $p,U_0,U_1,V_0,V_1$ in $w$ bytes each. Unpack each pair first and keep its entry order.
+3. Append the complete vectors $a_0,a_1,b_0,b_1$ in that order. Each occupies $n$ bytes in prime list order. Split the example private tape and the first $n$ bytes of $G(m)$ as specified above. Write each resulting exponent as a single signed byte in two's complement.
+4. Append the $h$ challenge bytes, then $D$ and $m$ in $w$ bytes each, then the 32 bytes of the example shared key.
+
+The input to SHA-256 has $2+7w+4n+h+32$ bytes. This check is independent of JSON whitespace and line endings.

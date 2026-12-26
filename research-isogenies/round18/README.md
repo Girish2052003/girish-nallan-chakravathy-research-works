@@ -46,6 +46,7 @@ The first command runs finite checks. The second replays the examples through th
 |---|---|
 | What exactly is the proposed problem and why do signs cancel? | [Definition, example and proofs](PROBLEM.md) |
 | What does each byte mean? | [Protocol specification](SPEC.md) |
+| Do Python and JavaScript read the examples the same way? | [Serialization checks](VERIFICATION.md#serialization-and-hash-inputs-on-26-december-2026) |
 | Where do the security implications stop? | [Conditional ROM and QROM results](SECURITY.md) |
 | Why are the moduli prime and the accepted curves valid? | [Arithmetic and circuit argument](ARITHMETIC.md) |
 | Which ideas appeared previously? | [Prior work and limits of the originality claim](RELATED.md) |

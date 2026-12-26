@@ -22,7 +22,7 @@ The fixed examples also passed generation, a separate replay including decapsula
 
 ## What was checked
 
-All 23 Round 18 tests passed, including the three signed-orbit and polynomial checks below. The full-size computations above are additional checks.
+All 27 Round 18 tests passed, including the four serialization checks below. The full-size computations above are additional checks.
 
 * [Small affine reference](test_small_action.py). Direct point counting checked all 419 coefficients and found 27 valid ones. For each of these, both signs of all three prime degrees were computed with affine Vélu sums. The projective implementation agreed with the reference on 783 actions, including mixed signs and repeated prime steps.
 * [Counting checks](test_counting.py). Enumerated useful abscissas for all 162 combinations of coefficient, sign and degree in the small model. Checked all 512 high-bit prefixes with all eight low-bit choices. Compared the affine method and both projective quotient formulas on 343 additional vectors starting at the base.
@@ -53,7 +53,7 @@ The [four added tests](test_primes.py) compare the actual KEM parameters and all
 
 ## Signed orbits and polynomial identities on 26 December 2026
 
-The [three new tests](test_orbits.py) passed. The full Round 18 suite now has 23 passing tests. The table counts connected components under the four individual row and column flips. Here $k$ is the number of cells containing unequal values.
+The [three new tests](test_orbits.py) passed. The suite had 23 passing tests at that stage. The table counts connected components under the four individual row and column flips. Here $k$ is the number of cells containing unequal values.
 
 | Field size | Arrays | $k=0$ | $k=1$ | $k=2$ | $k=3$ | $k=4$ | Total orbits |
 |---:|---:|---:|---:|---:|---:|---:|---:|
@@ -65,6 +65,21 @@ Every array belonged to exactly one visited component. Every component had the p
 Each of the three profile fields also passed 2,304 comparisons of direct polynomial evaluation with the KEM's coefficient construction and evaluation, plus 6,561 checks of the discriminant identity. The [grid argument and its degree assumptions](PROBLEM.md#finite-grids-over-the-three-profile-fields) explain the scope of these checks.
 
 To repeat just these checks from the repository root, run `python3 -m unittest discover -s research-isogenies/round18 -p 'test_orbits.py' -v`.
+
+## Serialization and hash inputs on 26 December 2026
+
+The [Python tests](test_wire.py) compared both roles of the pair decoder against a list built by direct point counts and lexicographic enumeration at $p=419$. All 65,536 two-byte strings were checked in each role, including re-encoding every accepted pair. The 14 valid sign representatives gave 196 sender pairs and 156 recipient pairs. Only recipients require two distinct nonzero entries.
+
+Across the three full profiles, each tape position round-tripped all 256 byte values, giving 79,360 position checks. The tests also covered pair and field boundaries, every strict prefix of each example ciphertext and one appended zero byte per example.
+
+The [standalone JavaScript checker](check_wire.mjs) rebuilt the field widths, public test tapes and messages. It unpacked and re-encoded the ordered pairs, checked ranges and recipient restrictions, and reproduced the SHAKE256 challenge and shared key. Python and Node.js 24.24.0 agreed on the [decoded transcript](SPEC.md#decoded-transcript-for-interoperability-tests) digests for all three examples. Transcript lengths were 853, 1,232 and 1,589 bytes respectively. JavaScript does no curve membership checks, action computation or decapsulation. The runtimes may share a cryptographic library.
+
+To repeat these checks from the repository root, run the following commands. The second uses only built-in Node.js modules and is optional for Python users.
+
+```sh
+python3 -m unittest discover -s research-isogenies/round18 -p 'test_wire.py' -v
+node research-isogenies/round18/check_wire.mjs
+```
 
 ## Reproduce from the repository root
 
