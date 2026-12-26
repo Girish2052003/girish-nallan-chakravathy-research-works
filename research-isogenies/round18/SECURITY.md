@@ -6,7 +6,7 @@
 
 Use a single honest recipient. A challenger samples a fresh key pair and encapsulation, then supplies the public key, challenge ciphertext and either the encapsulated key or an independent uniform 32-byte string with equal probabilities. Measure advantage as absolute guessing bias above $1/2$. For IND-CCA the observer can adaptively request classical decapsulations of any other byte string. For IND-CPA omit these requests. This is the game of Hövelmanns, Hülsing and Majenz (HHM), [Definition 3 and Figure 5](https://arxiv.org/pdf/2203.10182#page=8).
 
-The ideal functions $G$ (coins) and $H$ (key) are independent random functions on $\mathbb F_p$ for the given profile and recipient. In the quantum random-oracle model (QROM) queries to them may be in superposition. Lengths and prefixes in the [specification](SPEC.md) distinguish their domains. For this single-key theorem one can fix the honest public key and use its two oracle slices. Independent unused slices contribute no information about either. The proof does not treat the real SHAKE256 function as a proven random oracle.
+The ideal functions $G$ (coins) and $H$ (key) are independent random functions on $\mathbb F_p$ for the given profile and recipient. In the quantum random-oracle model (QROM) queries to them may be in superposition. Lengths and prefixes in the [specification](SPEC.md) distinguish their domains. The oracle interface in this theorem consists of the two named functions for the sampled public key. For each fixed key, the message encoding is injective and the purpose bytes differ. Hence restricting an ideal random function with independent output streams per input to those two sets of inputs gives exactly the required joint law. The game still averages over key generation. A different interface allowing a single quantum query across multiple purposes, profiles or recipients would require its own query accounting. The proof does not treat the real SHAKE256 function as a proven random oracle.
 
 ## Step 1. Randomized encryption and the prediction experiment
 
@@ -55,11 +55,31 @@ $$
 +24q_D(q_G+4q_D)\,2^{-\gamma/2}.
 $$
 
-For a bound covering no oracle calls one may always pad a distinguisher with one ignored query. Bounds can be capped at $1/2$. In either formula, putting $q_D=0$ gives the corresponding IND-CPA implication. In particular the quantum claim does not allow coherent decapsulation.
+Use these formulas for $q_H>0$. The case $q_H=0$ has zero bias by the direct argument below. Bounds can be capped at $1/2$. In either formula, putting $q_D=0$ gives the corresponding IND-CPA implication. In particular the quantum claim does not allow coherent decapsulation.
 
 *Justification.* Step 1 sets HHM's failure term to zero. Step 2 supplies their every-key spread hypothesis. The one-way success term is at most the cycle prediction success at the resources of the reduction by the exact distribution identity in Step 1. Substitution gives the two expressions. The values $\epsilon_{\rm cl}$ and $\epsilon_{\rm qu}$ are separate premises for the specified computational models. The theorem makes no claim that either is small for any of the three fixed profiles.
 
 **Resource accounting matters.** Include all public encryption, simulation and memory costs in the predictor's budget. In the QROM this includes the extractable compressed-oracle simulation in HHM Corollary 8 with $q_G+q_H+q_D$ queries and its reversible evaluations of encryption. Encryption for fixed coins denotes the unique mathematical function. The [bounded circuit lemma](ARITHMETIC.md) gives an exact nonuniform evaluator with polynomial size in the stated parameters, using fixed public advice. Charge its full cost and allow nonuniform resources in the prediction premise when using this route. An exact uniform circuit can instead use exhaustive point selection at its full cost. No gate count or efficient uniform simulation is claimed. The classical and quantum statements are therefore implications at the resources of the cited reductions. They give no numerical security estimate for SHAKE256 or for the implementation.
+
+### Checking the reduction against the source
+
+Page references here use [HHM, arXiv:2203.10182v1](https://arxiv.org/abs/2203.10182), the 52-page preprint. The two displayed bounds use only the OW-CPA alternatives. The following details matter when reproducing the substitution.
+
+| Source | Round 18 interpretation |
+|---|---|
+| [Section 2.1 and Figure 2, pp. 6–7](https://arxiv.org/pdf/2203.10182#page=6) | The message set has $p$ elements. $G$ returns $8n+4t$ bits, while $H$ returns 256 bits. HHM returns key then ciphertext. The Python API returns ciphertext then key. This public permutation preserves the game. |
+| [Definitions 1–3 and Figures 4–5, pp. 7–8](https://arxiv.org/pdf/2203.10182#page=7) | Spread quantifies over each key pair in the support of key generation and each fixed message before derandomization. OW-CPA uses success probability. KEM advantage uses absolute bias, so no factor of two is introduced. |
+| [Definition 4 and Figure 6, pp. 9–10](https://arxiv.org/pdf/2203.10182#page=9) | The failing-plaintext test uses the message output by the game participant. For every such message and every possible coin string, honest decryption returns that message. Re-encrypting with the same coins succeeds. The failure probability is zero even with the extractable oracle in Corollary 8, so multiplying it by $q_D+1$ still gives zero. |
+| [Corollary 2, p. 14](https://arxiv.org/pdf/2203.10182#page=14) | Substitute $q_{RO}=q_G+q_H$ in the one-way multiplier. The spread term retains the factor $2q_D$. |
+| [Corollary 8, equations (69)–(70), p. 37](https://arxiv.org/pdf/2203.10182#page=37) and [continuation, p. 38](https://arxiv.org/pdf/2203.10182#page=38) | Width $w$ is inside the square root and depth $d+q_D$ is outside. The additive term uses $q_G$ alone alongside $4q_D$. The oracle simulation cost uses the combined count $q_G+q_H+q_D$. |
+
+### No direct queries to the key oracle
+
+Fix the generated key pair and the coin function $G$. Write $C_G(m)$ for the canonical encryption using those coins. Exact decryption gives a left inverse, so distinct messages have distinct ciphertexts even when their coin strings coincide. Conversely, [the re-encryption check](SPEC.md#decapsulation) ensures that any accepted input recovering $m$ equals $C_G(m)$ byte for byte.
+
+Let $m^*$ be the challenge message. The game excludes $C_G(m^*)$ from classical decapsulation. Therefore no permitted accepted query returns a key by evaluating $H$ at $m^*$. Rejections reveal only the rejection symbol. If $q_H=0$, couple the two games by using the same uniform challenge key, the same $G$ and the same $H$ values at every other message. In the real game set $H(m^*)$ to the challenge key. In the random game sample that entry independently. All permitted replies agree in the two games, including on adaptive queries. Quantum access to $G$ also agrees because it is the same function in both games. This gives exactly zero guessing bias for this case. It does not require distinct outputs of $H$.
+
+The [finite test](test_agreement.py) checks message recovery with constant functions for both purposes, so comparing shared keys alone could miss a wrong recovered message. It records the actual arguments to both hash calls. This tests the correctness premise only.
 
 ## Scope left open
 

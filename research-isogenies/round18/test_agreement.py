@@ -73,3 +73,33 @@ class AgreementTests(TestCase):
         self.assertEqual((wraps, zeros, repeats), (204, 28, 36))
         self.assertEqual(digest.hexdigest(),
                          "5f40f478338ba2eed0ac0dfd33679a711ea8d17e8e917c5eaec06227c867a390")
+
+    def test_fixed_oracle_outputs(self):
+        """Check the recovered message even when all shared keys are equal."""
+        kem = CycleKEM.__new__(CycleKEM)
+        kem._init(Field(DEGREES), 0, 1)
+        # The worked sender has columns (0,0,1), (1,-1,1) and r=37.
+        # Its fixed header represents (75,144), and its field mask is 10.
+        coins = bytes.fromhex("89879925")
+        header = pack(">HB", 210*75 + 144, 37)
+        key = bytes(32)
+        calls = []
+
+        def constant_oracle(tag, pk, m, length):
+            calls.append((tag, pk, m, length))
+            return {b"G": coins, b"H": key}[tag]
+
+        bodies = set()
+        with patch.object(kem, "_hash", constant_oracle):
+            for m in range(P):
+                with self.subTest(message=m):
+                    expected = [(b"G", PK, m, 4), (b"H", PK, m, 32)]
+                    calls.clear()
+                    ct, shared = kem._encaps_with_message(PK, m)
+                    self.assertEqual(calls, expected)
+                    self.assertEqual((ct, shared), (header + pack(">H", (m+10) % P), key))
+                    bodies.add(ct[len(header):])
+                    calls.clear()
+                    self.assertEqual(kem.decaps(TAPES[0], ct), key)
+                    self.assertEqual(calls, expected)
+        self.assertEqual(len(bodies), P)

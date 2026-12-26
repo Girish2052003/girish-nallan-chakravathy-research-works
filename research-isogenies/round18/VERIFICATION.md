@@ -22,7 +22,7 @@ The fixed examples also passed generation, a separate replay including decapsula
 
 ## What was checked
 
-All 31 Round 18 tests passed, including the three checks of the bounded circuit argument below. The full-size computations above are additional checks.
+All 32 Round 18 tests passed, including the constant-output test below. The full-size computations above are additional checks.
 
 * [Small affine reference](test_small_action.py). Direct point counting checked all 419 coefficients and found 27 valid ones. For each of these, both signs of all three prime degrees were computed with affine Vélu sums. The projective implementation agreed with the reference on 783 actions, including mixed signs and repeated prime steps.
 * [Counting checks](test_counting.py). Enumerated useful abscissas for all 162 combinations of coefficient, sign and degree in the small model. Checked all 512 high-bit prefixes with all eight low-bit choices. Compared the affine method and both projective quotient formulas on 343 additional vectors starting at the base.
@@ -98,6 +98,14 @@ The [advice tests](test_advice.py) verified the integer useful-point counts and 
 For the small field only, a single 12-entry list covered all 162 coefficient, sign and degree combinations. The first useful entry in each scan agreed with affine point enumeration and repeated addition. Every selected quotient agreed with the affine Vélu calculation. Reusing these checked transitions, the eight-slot model matched all 1,296 combinations of starting coefficient, prime and signed exponent. This check constructs no full-size advice and implements no quantum circuit. The [conditional proof](SECURITY.md) still requires its nonuniform resource qualification when using this lemma.
 
 From the repository root, run `python3 -m unittest discover -s research-isogenies/round18 -p 'test_advice.py' -v`.
+
+## Transform hypotheses and constants on 26 December 2026
+
+The [source comparison](SECURITY.md#checking-the-reduction-against-the-source) records the definitions, advantage conventions and OW-CPA branches used from Hövelmanns, Hülsing and Majenz, arXiv:2203.10182v1. Both displayed bounds matched the cited corollaries after setting the failure term to zero. A [separate argument](SECURITY.md#no-direct-queries-to-the-key-oracle) covers the case of no direct key-oracle queries in the stated single-recipient ideal model.
+
+The [constant-output test](test_agreement.py) supplied the same sender tape and challenge for all 419 messages of the small worked recipient. It also returned the same 32-byte key every time. All ciphertexts shared one header and had distinct bodies. Both encapsulation and decapsulation called the coin and key functions with the expected message, public key and output lengths in every case. This checks message recovery even when the key bytes cannot distinguish messages. The test substitutes both functions deliberately. It does not model quantum queries or establish the prediction premise.
+
+From the repository root, run `python3 -m unittest discover -s research-isogenies/round18 -p 'test_agreement.py' -v`.
 
 ## Reproduce from the repository root
 
