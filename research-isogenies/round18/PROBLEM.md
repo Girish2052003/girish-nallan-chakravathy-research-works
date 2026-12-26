@@ -66,6 +66,31 @@ The same argument on a bipartite graph says the edges with odd exponents must ha
 
 These propositions distinguish formal data and prove agreement. They give no bound on predicting $T$ from $U,V,r$. A single evaluation need not preserve the whole orbit, and no entropy or independence assumption about the nine coefficients follows from this analysis.
 
+## Counting the orbits and checking the formulas
+
+For a field of odd size $Q$, let $k$ count the cells whose two entries differ. There are $Q$ choices for an equal pair and $D=\binom{Q}{2}$ choices for an unordered unequal pair. The number of orbits in each stratum is
+
+$$
+N_k=\binom{4}{k} Q^{4-k}D^k
+\begin{cases}
+1 & 0\le k<4,\\
+2 & k=4.
+\end{cases}
+$$
+
+To see this, fix the positions of the $k$ unequal cells and all four unordered pairs. If any cell has equal entries, a swap there leaves the array unchanged. It can therefore restore even swap parity for any desired orientation of the unequal cells. All $2^k$ orientations lie in one orbit. When all four cells have unequal entries, the 16 orientations split into two orbits of size eight by parity. This uses the row and column generators alone. It does not depend on the polynomial coefficients.
+
+Thus every orbit at index $k$ has size $2^{\min(k,3)}$. Summing the $N_k$ gives $(Q^8+6Q^6+Q^4)/8$. This also follows by averaging the fixed-array counts of the identity, the six two-cell swaps and the four-cell swap. The [orbit tests](test_orbits.py) independently traverse connected components using only the two row and two column flips. They then check that the coefficient tuple labels each component uniquely.
+
+### Finite grids over the three profile fields
+
+There is a way to check the polynomial identities over each large field without enumerating every formal array. For two polynomials with individual variable degrees bounded by $d_1,\ldots,d_n$, equality on a Cartesian grid of $d_i+1$ distinct values per variable implies equality everywhere. Indeed, fix all but one variable at grid points. The difference vanishes identically in the remaining variable by the univariate root bound. Extend one coordinate at a time until the entire domain is covered.
+
+* Each of the eight cell entries has degree at most one in the displayed $P(r)$ and in the reference implementation's product, sums and Horner evaluation. The challenge has degree at most eight. Compare the direct sum of powers to the implementation on $\{0,1\}^8\times\{0,\ldots,8\}$, giving 2,304 evaluations per field.
+* In the relation $C^2=\prod_e(s_e^2-4q_e)$ each entry has degree at most two on each side. Check it on $\{0,1,-1\}^8$, giving 6,561 evaluations per field.
+
+These degree statements follow by inspection of [the current arithmetic](cycle_kem.py). The grid argument relies on those degree bounds and field arithmetic. A future implementation with data-dependent branches or different formulas would require reviewing them again. These tests cover the formal polynomial identities only. They do not prove the distributional security assumption or verify the entire implementation.
+
 ## Small worked example
 
 Take $p=419$ with the primes $3,5,7$. All arithmetic below is modulo 419. The recipient uses $(1,0,0)$ and $(0,1,0)$. The sender uses $(0,0,1)$ and $(1,-1,1)$. Their raw coefficients are $(158,199)$ and $(75,275)$. Only the last changes under sign encoding, because $419-275=144$. The two public pairs are therefore $(158,199)$ and $(75,144)$.

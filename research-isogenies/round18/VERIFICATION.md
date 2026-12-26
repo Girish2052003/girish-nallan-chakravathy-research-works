@@ -22,7 +22,7 @@ The fixed examples also passed generation, a separate replay including decapsula
 
 ## What was checked
 
-The original 15 tests, the standalone ladder test and four field certificate tests passed (20 total). The full-size computations above are additional checks.
+All 23 Round 18 tests passed, including the three signed-orbit and polynomial checks below. The full-size computations above are additional checks.
 
 * [Small affine reference](test_small_action.py). Direct point counting checked all 419 coefficients and found 27 valid ones. For each of these, both signs of all three prime degrees were computed with affine Vélu sums. The projective implementation agreed with the reference on 783 actions, including mixed signs and repeated prime steps.
 * [Counting checks](test_counting.py). Enumerated useful abscissas for all 162 combinations of coefficient, sign and degree in the small model. Checked all 512 high-bit prefixes with all eight low-bit choices. Compared the affine method and both projective quotient formulas on 343 additional vectors starting at the base.
@@ -49,7 +49,22 @@ The [standalone checker](check_primes.py) proved all three field moduli prime wi
 | 192 | 101 of 104 | 762 | `7bf07cd1fa77c06f290e87000e5ca86b7e01b364cbea0aefdd4b64343a806aee` |
 | 256 | 130 of 131 | 1022 | `b91d782844ab48d8df2299680ee46e5112e83ca3ca2c6aab2fa87a1812e43f1b` |
 
-The [four added tests](test_primes.py) compare the actual KEM parameters and all 310 cofactor traces. They also check malformed lists, a composite modulus and a prime for which the new witness gives insufficient evidence. Across 286 small products, every acceptance by either verifier agreed with trial division. All 20 Round 18 unit tests passed. These checks certify the field primes only. The profile labels remain research targets.
+The [four added tests](test_primes.py) compare the actual KEM parameters and all 310 cofactor traces. They also check malformed lists, a composite modulus and a prime for which the new witness gives insufficient evidence. Across 286 small products, every acceptance by either verifier agreed with trial division. At that stage all 20 Round 18 unit tests passed. These checks certify the field primes only. The profile labels remain research targets.
+
+## Signed orbits and polynomial identities on 26 December 2026
+
+The [three new tests](test_orbits.py) passed. The full Round 18 suite now has 23 passing tests. The table counts connected components under the four individual row and column flips. Here $k$ is the number of cells containing unequal values.
+
+| Field size | Arrays | $k=0$ | $k=1$ | $k=2$ | $k=3$ | $k=4$ | Total orbits |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 3 | 6,561 | 81 | 324 | 486 | 324 | 162 | 1,377 |
+| 5 | 390,625 | 625 | 5,000 | 15,000 | 20,000 | 20,000 | 60,625 |
+
+Every array belonged to exactly one visited component. Every component had the predicted size, shared one coefficient tuple and had a different tuple from every other component in its field. These counts concern all formal arrays. They do not describe the distribution of generated curves.
+
+Each of the three profile fields also passed 2,304 comparisons of direct polynomial evaluation with the KEM's coefficient construction and evaluation, plus 6,561 checks of the discriminant identity. The [grid argument and its degree assumptions](PROBLEM.md#finite-grids-over-the-three-profile-fields) explain the scope of these checks.
+
+To repeat just these checks from the repository root, run `python3 -m unittest discover -s research-isogenies/round18 -p 'test_orbits.py' -v`.
 
 ## Reproduce from the repository root
 
