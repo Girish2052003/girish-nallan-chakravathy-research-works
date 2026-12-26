@@ -109,3 +109,9 @@ $$
 $$
 
 At $r=37$ both sides get $P(37)=10$. For the randomized encryption step only, take $m=414$. The transmitted body is $(414+10)\bmod419=5$. The receiver computes $(5-10)\bmod419=414$. This example chooses the sender tape directly to explain the mathematics. Actual encapsulation derives that tape and the challenge from $G(m)$.
+
+### The same message with the KEM hash inputs
+
+Keep the recipient and $m=414$. For this small test only, use label zero, a three-byte tape, a one-byte challenge and two bytes each for an ordered pair or a field element. Use the [specified hash inputs](SPEC.md#functions). The public key is `8263` in hex and the message encodes as `019e`. The four bytes of $G(m)$ are `1b2751c2`. Thus the sender uses $(-7,-6,-3)$ and $(3,-1,-7)$ with $r=194$.
+
+The sender pair is $(29,40)$, encoded as $210\cdot29+40=6130$, or `17f2`. The mask is now $321$. This gives $D=(414+321)\bmod419=316$ and the ciphertext `17f2c2013c`. The receiver recovers $414$ by subtracting $321$ modulo $419$. The [agreement test](test_agreement.py) checks this computation and every other message for this recipient. Label zero is reserved here for the finite example and is unavailable through the public constructor.

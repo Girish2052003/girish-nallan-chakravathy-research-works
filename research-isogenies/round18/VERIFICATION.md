@@ -22,7 +22,7 @@ The fixed examples also passed generation, a separate replay including decapsula
 
 ## What was checked
 
-All 27 Round 18 tests passed, including the four serialization checks below. The full-size computations above are additional checks.
+All 28 Round 18 tests passed, including the agreement check below. The full-size computations above are additional checks.
 
 * [Small affine reference](test_small_action.py). Direct point counting checked all 419 coefficients and found 27 valid ones. For each of these, both signs of all three prime degrees were computed with affine Vélu sums. The projective implementation agreed with the reference on 783 actions, including mixed signs and repeated prime steps.
 * [Counting checks](test_counting.py). Enumerated useful abscissas for all 162 combinations of coefficient, sign and degree in the small model. Checked all 512 high-bit prefixes with all eight low-bit choices. Compared the affine method and both projective quotient formulas on 343 additional vectors starting at the base.
@@ -80,6 +80,16 @@ To repeat these checks from the repository root, run the following commands. The
 python3 -m unittest discover -s research-isogenies/round18 -p 'test_wire.py' -v
 node research-isogenies/round18/check_wire.mjs
 ```
+
+## Honest agreement over the small message space on 26 December 2026
+
+The [agreement test](test_agreement.py) fixes the [worked recipient](PROBLEM.md#the-same-message-with-the-kem-hash-inputs) at $p=419$. It supplies each of four public example tapes to key generation, changing the signs of the two recipient vectors independently. All four gave the same ordered public key. It then supplies each message from 0 through 418 to the encapsulation API. The KEM retains its usual SHAKE256 computations and random curve point choices.
+
+An independent calculation uses the known vectors, [affine Vélu sums](test_small_action.py), direct powers and separate byte packing. It shares Python's SHAKE256 implementation with the KEM. All 419 ciphertexts and shared keys agreed byte for byte. All **1,676 decapsulations** across the four sign choices returned the expected key. The 419 cases included 204 modular wraps in the body addition, 28 sender pairs containing zero and 36 with equal entries.
+
+For reproduction, concatenate the 419 records in increasing message order. Each record contains the two-byte unsigned big-endian message, five-byte ciphertext and 32-byte shared key. The SHA-256 digest of these 16,341 bytes is `5f40f478338ba2eed0ac0dfd33679a711ea8d17e8e917c5eaec06227c867a390`. The coverage is exhaustive only over messages and these four sign choices for one small recipient.
+
+From the repository root, run `python3 -m unittest discover -s research-isogenies/round18 -p 'test_agreement.py' -v`.
 
 ## Reproduce from the repository root
 
