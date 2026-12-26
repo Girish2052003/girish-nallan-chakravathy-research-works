@@ -22,7 +22,7 @@ The fixed examples also passed generation, a separate replay including decapsula
 
 ## What was checked
 
-The original 15 unit tests and the added standalone ladder test passed (16 total). The full-size computations above are additional checks.
+The original 15 tests, the standalone ladder test and four field certificate tests passed (20 total). The full-size computations above are additional checks.
 
 * [Small affine reference](test_small_action.py). Direct point counting checked all 419 coefficients and found 27 valid ones. For each of these, both signs of all three prime degrees were computed with affine Vélu sums. The projective implementation agreed with the reference on 783 actions, including mixed signs and repeated prime steps.
 * [Counting checks](test_counting.py). Enumerated useful abscissas for all 162 combinations of coefficient, sign and degree in the small model. Checked all 512 high-bit prefixes with all eight low-bit choices. Compared the affine method and both projective quotient formulas on 343 additional vectors starting at the base.
@@ -39,16 +39,29 @@ The checker can run with only its source file and the public JSON fixtures. It u
 
 The small-field test checks all 419 abscissas for each of 27 valid coefficients. It chooses one affine lift on the curve or its twist, since opposite lifts have the same abscissa after multiplication. For each lift the test compares 15 scalar multiples against repeated affine addition, including zero, the group order and the adjacent scalars. All **169,695 comparisons** agreed. The check rejects an invalid projective pair even when the expected result is infinity.
 
+## Second primality certificate on 26 December 2026
+
+The [standalone checker](check_primes.py) proved all three field moduli prime with a [second witness](ARITHMETIC.md#a-second-witness-using-pairs-of-integers). It reconstructs the factors independently and checks the order bound using arithmetic on pairs of integers. Both proofs use the same divisor bound. The digest column identifies the exact modulus by SHA-256 of its shortest unsigned big-endian byte string.
+
+| Profile | Counted primes | Bits in their product | Modulus digest |
+|---:|---:|---:|---|
+| 128 | 74 of 75 | 516 | `ffd1a013161b6a407b4054dd139afdff3ba2aad2f84971951ea29b12af0f6bc9` |
+| 192 | 101 of 104 | 762 | `7bf07cd1fa77c06f290e87000e5ca86b7e01b364cbea0aefdd4b64343a806aee` |
+| 256 | 130 of 131 | 1022 | `b91d782844ab48d8df2299680ee46e5112e83ca3ca2c6aab2fa87a1812e43f1b` |
+
+The [four added tests](test_primes.py) compare the actual KEM parameters and all 310 cofactor traces. They also check malformed lists, a composite modulus and a prime for which the new witness gives insufficient evidence. Across 286 small products, every acceptance by either verifier agreed with trial division. All 20 Round 18 unit tests passed. These checks certify the field primes only. The profile labels remain research targets.
+
 ## Reproduce from the repository root
 
 ```sh
 python3 -m unittest discover -s research-isogenies/round18 -v
+python3 -I -S research-isogenies/round18/check_primes.py
 python3 research-isogenies/round18/demo.py --sizes
 python3 research-isogenies/round18/demo.py
 python3 research-isogenies/round18/demo.py --vectors
 python3 -I -S research-isogenies/round18/check_vectors.py
 ```
 
-Running the full sequence serially can take several minutes. Supply one label to either program to limit it to that profile. The unit tests alone do not recompute the expensive full-size actions. The last three commands do.
+Running the full sequence serially can take several minutes. Supply one label to the demo or vector checker to limit it to that profile. The unit tests alone do not recompute the expensive full-size actions. The last three commands do.
 
 These tests concern honest functionality and the specified rejection cases. The written proofs have not been machine-checked. No external review, concrete security rating, side-channel certification or claim of global originality follows from the checks.

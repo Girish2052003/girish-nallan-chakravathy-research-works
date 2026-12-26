@@ -35,9 +35,10 @@ The second command generates fresh keys, checks agreement and modifies a correct
 python3 -m unittest discover -s research-isogenies/round18 -v
 python3 research-isogenies/round18/demo.py --vectors
 python3 -I -S research-isogenies/round18/check_vectors.py
+python3 -I -S research-isogenies/round18/check_primes.py
 ```
 
-The first command runs finite checks. The second replays the examples through the KEM. The third rebuilds every published field using a standalone implementation with only the Python standard library. The flags isolate the checker from the project import path and site packages. Both full-size checks can take several minutes. See the [verification record](VERIFICATION.md) for what they establish.
+The first command runs finite checks. The second replays the examples through the KEM. The third rebuilds every published field using a standalone implementation with only the Python standard library. The fourth verifies all three field primes using a second witness and prints fingerprints of the moduli. The flags isolate the checkers from the project import path and site packages. Both full-size checks can take several minutes. See the [verification record](VERIFICATION.md) for what they establish.
 
 ## Read the work
 

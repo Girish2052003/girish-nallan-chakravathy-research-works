@@ -20,6 +20,24 @@ Stop successfully only when $M>\lfloor\sqrt N\rfloor+1$.
 
 **Why this proves primality.** For any prime divisor $s$ of $N$, the two distinct eigenvalues modulo $s$ are $\lambda,\lambda^{-1}$ in $\mathbb F_{s^2}$. The trace equals 2 exactly when $\lambda^k=1$, since $x+x^{-1}=2$ implies $(x-1)^2=0$. The order of $\lambda$ divides $N+1$ and is divisible by every counted $\ell_i$. Frobenius fixes $\lambda$ or sends it to its inverse, so its order divides $s-1$ or $s+1$. Thus $M\le s+1$ for every prime divisor $s$. A composite $N$ would have some $s\le\lfloor\sqrt N\rfloor$, a contradiction. This certificate uses only public integer arithmetic.
 
+## A second witness using pairs of integers
+
+[check_primes.py](check_primes.py) reconstructs the specified prime lists with a sieve. It uses no project imports. It works in the ring of pairs $x+iy$ modulo $N$ with $i^2=-1$ and checks a different witness
+
+$$
+g=(3+4i)/5,\qquad g\bar g=1.
+$$
+
+Here $5$ is invertible modulo each candidate. The checker verifies $g^{N+1}=1$ as a pair. It then evaluates $g^{(N+1)/q}=x_q+iy_q$ for every listed odd prime $q$. The root of the computation holds $g^4$. At each split of a list into halves, raise the parent value to the product of primes in the opposite half. The value for a sublist $S$ therefore has exponent $(N+1)/\prod_{q\in S} q$. At each leaf count the prime $q$ only when
+
+$$
+\gcd\big((x_q-1)^2+y_q^2,N\big)=1.
+$$
+
+**Proof.** Suppose $s$ is any prime divisor of $N$. It is odd. Choose a square root of $-1$ in $\mathbb F_{s^2}$ and use it to interpret the pairs in that field. Frobenius fixes this root or negates it, so it sends $g$ to itself or its inverse. Thus the order divides $s-1$ or $s+1$. The pair identity shows the order also divides $N+1$. Each counted norm is nonzero modulo $s$, so the corresponding power cannot be one. This forces every counted $q$ to divide the order. The primes are distinct. Their product exceeding $\lfloor\sqrt N\rfloor+1$ proves primality by the same divisor bound as above. Failing to reach that threshold is inconclusive.
+
+For any power $x+iy$ of this norm-one element, the trace is $2x$ and $(x-1)^2+y^2=2-2x$ modulo $N$. The [cross-check](test_primes.py) evaluates every leaf again by the original trace recurrence using the new trace $6/5\bmod N$. This comparison is separate from the standalone proof. The two certificates use the same order criterion with different witnesses and arithmetic implementations.
+
 ## Which curves are accepted
 
 For canonical $A$, require $A^2-4$ to be a nonsquare. This excludes singular curves and leaves $(0,0)$ as the only rational point of order two. For $p\equiv3\bmod 8$, the CSIDH orbit has this property. The same holds for the twist. For each tested nonzero abscissa $x$, there is a point on one of these two curves. The ladder checks that multiplication by $p+1$ kills that point.
