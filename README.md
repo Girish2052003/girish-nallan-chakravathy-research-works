@@ -1,5 +1,13 @@
 # Girish Nallan Chakravathy — Research Works
 
+## Round 18 · A compact KEM from four isogeny differences
+
+This separate research candidate uses two pairs of sign classes in a CSIDH-style group action. The sender and receiver compute the same polynomial value even when their chosen signs differ. All three profiles ran end to end. At the 192 target, the public key occupies 194 bytes, the private key 104 bytes and the ciphertext 388 bytes.
+
+**Research only.** The IND-CPA and IND-CCA results require an unverified cycle prediction assumption and ideal hashes. The 128, 192 and 256 labels are design targets. No concrete security level or global originality has been established.
+
+[Run the KEM](research-isogenies/round18/README.md) · [Problem and proofs](research-isogenies/round18/PROBLEM.md) · [Security conditions](research-isogenies/round18/SECURITY.md) · [Full-size verification](research-isogenies/round18/VERIFICATION.md) · [Prior work](research-isogenies/round18/RELATED.md)
+
 ## Round 17 · Standalone ternary KEM with fixed-width ciphertexts
 
 The systematic construction uses SG-DIFRA's private decoder and compresses away every public masking row. Its single-recipient IND-CPA and IND-CCA security is conditional on a generated ternary decoding problem and ideal hashes. At the 192 research target the primary layout has a 7,088,151,760-byte public key, a 96-byte private key and a 1,871,132-byte ciphertext. We proved an honest decoding-failure bound and evaluated three published classical decoding cost models. The concrete $2^{191}$ KEM security claim remains open.
