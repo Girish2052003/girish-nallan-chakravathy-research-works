@@ -46,6 +46,8 @@ For instance $b\star(-A(a))=A(b-a)=-v$. Negating this result gives the sender's 
 
 **Trapdoor injection.** Fix the public key and any coin function $G$ on $M$. The public map $E_G$ sends a message to its canonical ciphertext using $G(m)$. The private operation above is a left inverse, so $E_G$ is injective. Re-encryption checks membership in its image. This is the precise trapdoor functionality. It is an injection into a larger space. The left inverse alone does not establish one-wayness.
 
+The [symbolic agreement checks](CHORD_VERIFICATION.md#symbolic-agreement-checks) cover the orbit equivalence and surjectivity in Section 2 and the algebra of Section 3 given the action table and canonical decoding. The model states its assumptions separately from the security premises below.
+
 ## 4. Security premises and distribution identities
 
 Write $\epsilon_C$ for a bound on total success in Section 1 at the resources of the reduction. One may use an alternative premise $\epsilon_A$ bounding success in the **generated oriented action** experiment. This second experiment uses exactly the same sampling, provides $A(a),A(b)$ with signs intact, and asks for $A(a+b)$. The nonzero recipient condition is part of both definitions. These are separate classical or quantum premises as appropriate. No numerical value is claimed for either.

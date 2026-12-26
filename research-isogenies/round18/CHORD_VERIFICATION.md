@@ -14,6 +14,8 @@ Each profile completed a fresh exchange using operating-system randomness, then 
 
 Individual runs overlapped. These wall-clock times are observations from one run of each kind per profile. No fresh private or session key was saved.
 
+A second run at [7dc6f28](https://github.com/Girish2052003/girish-nallan-chakravathy-research-works/commit/7dc6f28f674d919ec9c3207e80f306240965530b) reproduced all three fresh exchanges and all three public replays, including salt rejection and the byte counts above. The alternate computation matched every fixture again, the three file digests were unchanged and all ten focused Chord tests passed. The timing table retains the original measurements.
+
 ## Public examples
 
 All key and message material in these examples is deliberately public. Never use it to protect data. The digest covers the UTF-8 JSON file including the final LF.
@@ -38,9 +40,34 @@ All ten [Chord tests](test_chord.py) and all 42 tests in the combined Round 18 s
 * Three masks, including zero and the maximum coordinate pair, each permuted all 44,100 messages with exact recovery. Further checks cover resampling, the worked example, identity senders, salt binding, malformed encodings, field validation and the ordering of the two coordinates.
 * For every full profile the tests checked widths, the live parameters against the sieve, all 16 corners of the four packed components, unused hash bits and the published transcript. Full-size action replays are separate from the unit tests.
 
+## Symbolic agreement checks
+
+[chord_agreement.smt2](chord_agreement.smt2) uses unbounded integers with $h\ge 1$, $p=2h+1$ and $B=h+1$. The algebra here works for every odd modulus at least three. The model makes no claim that arbitrary odd moduli support the curve action. It checks each statement by asking whether its negation can hold under the listed constraints.
+
+| Checks | Statement in the model |
+|---|---|
+| T1, T2 | Folding gives a digit and identifies exactly the two signs. Doubling a halved residue recovers it, and the sum and difference coordinates invert. |
+| T3a, T3b | Two formal pairs have the same ordered label exactly when related by swap and common negation. Every digit pair has a preimage. |
+| T4 | Given the [action and twist table](CHORD_PROOFS.md#3-agreement-and-the-private-inverse), either lift on each side gives the same two mask digits. |
+| T5, T6 | Translation permutes the digit alphabet. The recipient recovers both message digits by subtraction. |
+| T7 | Honest body digits are in range, re-encryption accepts and both parties obtain the same deterministic key. |
+| T8 | For a decoded ciphertext with a valid mask, acceptance gives a message that re-encrypts to it. Any message producing that ciphertext equals the recovered one and implies acceptance. |
+
+For canonical residues, sums, differences, negations and doubles lie in $[-p,2p)$. One correction by $p$ suffices. The model halves an odd residue by adding $p$ before integer division by two. This yields the unique residue whose double reduces to the input, equivalent to multiplication by $(p+1)/2$ in Python. Digit addition and subtraction similarly use one correction by $B$.
+
+T7 and T8 fix a generated key and represent the salt and sender coefficient together by one header. They assume a deterministic header per message, a common pair of mask digits per relevant header and a deterministic key per message. They allow different messages to have identical headers. Equality of decoded triples stands for byte equality under canonical packing. The model assumes honest validation succeeds. It does not derive the action laws, implement the parser or hashes, verify Python execution, or check the security reductions.
+
+Z3 4.13.3.0 returned `unsat` on all nine negations. Both controls returned `sat`. C1 admits an honest exchange with distinct inputs and both body digits changed. C2 admits formal inputs with different labels. To repeat from the repository root with the Z3 shared library installed, run
+
+```sh
+python3 -I -S research-isogenies/round18/check_chord_model.py
+```
+
+The [runner](check_chord_model.py) checks the labels and results in order and fails on missing, extra or unknown answers. The SMT-LIB file also stands alone for use with a solver.
+
 ## Reproduce from the repository root
 
-Use Python 3.10 or later. No third-party packages are needed.
+The following implementation checks use Python 3.10 or later and its standard library. They run independently of the optional Z3 check.
 
 ```sh
 python3 -m unittest discover -s research-isogenies/round18 -p 'test_chord.py' -v
@@ -53,4 +80,4 @@ python3 -I -S research-isogenies/round18/check_chord.py
 
 Append a label to either Chord script to select one profile. The last three commands can take several minutes. The alternate checker needs its two sibling arithmetic files. For all Round 18 unit tests, omit the filename filter from the first command.
 
-These results concern functionality and reproducibility. The proofs are written arguments. No proof assistant, independent external review, practical security rating or constant-time certification is claimed.
+These results concern functionality and reproducibility. The symbolic checks rely on Z3 and the stated model. No independently checked proof certificate, external review, practical security rating or constant-time certification is claimed.
