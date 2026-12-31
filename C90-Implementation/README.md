@@ -25,6 +25,8 @@ python3 -IBS ../research-isogenies/round18/check_primes.py
 sh assurance/standalone/check.sh
 sh assurance/fields/check.sh
 sh assurance/sampling/check.sh
+sh assurance/codec/check.sh
+sh c90/verification/lanes/check.sh
 sh c90/verification/control/check.sh
 sh c90/verification/arithmetic/check.sh
 sh c90/verification/ct/run.sh
@@ -40,11 +42,15 @@ sh c90/verification/ct/run.sh
 
 ## Evidence and open obligations
 
+[All three full-size C90 known-answer tests](evidence/full-size.txt) matched the published keys and ciphertexts byte for byte. The [evidence index](evidence/README.md) records the inputs, tool versions, scope and commands.
+
 The [field certificate proofs](assurance/fields/README.md) establish primality of the three exact moduli in Lean without taking primality as a hypothesis. [The certificate replay](assurance/fields/CHECKS.txt) checks the general certificate theorem and each witness.
 
 The [six-module Lean replay](assurance/standalone/CHECKS.txt) checks T1–T8, canonical byte encoding, transcript layout, concrete profile sizes and deterministic API agreement and acceptance. The model assumes composition, commutation and sign laws of the action, correct validation of honest coefficients and a deterministic XOF. It does not interpret the C memory model or prove that the physical isogeny implementation realizes those laws.
 
 [Build and small exchange](evidence/c90.txt) · [Arithmetic comparisons](evidence/FIELD.txt) · [Packing and SHAKE](evidence/CODEC.txt) · [Affine comparisons](evidence/AFFINE.txt) · [Exhaustive actions](evidence/ACTIONS.txt) · [Prime certificates](evidence/primes.txt) · [Sanitizers](evidence/sanitizers.txt) · [Memcheck](evidence/memcheck.txt)
+
+The [byte loop proofs](assurance/codec/README.md) relate the model of the C accumulator, quotient loop and salt check to the canonical parser. [SHAKE256 word proofs](c90/verification/lanes/README.md) cover split-word rotation, XOR, χ and lane indexing.
 
 The [bounded control model](c90/verification/control/README.md) checks selection, failure priorities, output clearing and re-encryption comparison under its caller contracts. The [Montgomery model](c90/verification/arithmetic/README.md) proves digit and reduction identities and checks the actual C context constants. The [finite sampling proofs](assurance/sampling/README.md) establish equal counts of eligible first choices for uniform tapes.
 

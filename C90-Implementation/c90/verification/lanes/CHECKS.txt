@@ -1,0 +1,10 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+'Chord.C90.Lanes.wide' depends on axioms: [propext, Quot.sound]
+'Chord.C90.Lanes.bit' depends on axioms: [propext, Quot.sound]
+'Chord.C90.Lanes.half_zero' depends on axioms: [propext, Quot.sound]
+'Chord.C90.Lanes.rotate_exact' depends on axioms: [propext, Quot.sound]
+'Chord.C90.Lanes.xor_exact' depends on axioms: [propext, Quot.sound]
+'Chord.C90.Lanes.chi_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.C90.Lanes.destination_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.C90.Lanes.permutation' does not depend on any axioms
+'Chord.C90.Lanes.rate_address' depends on axioms: [propext, Classical.choice, Quot.sound]

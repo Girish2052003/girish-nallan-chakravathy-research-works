@@ -1,0 +1,25 @@
+# Evidence index
+
+The records here are outputs from the reconstruction. See [provenance](../RECOVERY.md) for what could be compared with the earlier build. Commands below run from the parent `C90-Implementation` directory.
+
+| Record | Replay | What the result means |
+| --- | --- | --- |
+| [Strict C90 builds](c90.txt) | `make -C c90 check fixtures` | GCC accepted the module and single-file builds under `-std=c90 -pedantic-errors -Wall -Wextra -Werror`. Includes small-field exchanges, errors and fixture checks |
+| [Full-size exchanges](full-size.txt) | `make -C c90 full` | Each profile matched the public fixture for the generated public and secret keys, ciphertext and shared key. The receiver agreed. The saved lines are the full-size checks from individual profile runs |
+| [Field comparisons](FIELD.txt) | `python3 -IBS c90/tests/check_field.py` | 3,534 operand pairs across both widths, with independent Python integer checks |
+| [Byte and hash comparisons](CODEC.txt) | `python3 -IBS c90/tests/check_codec.py` | SHAKE256 comparisons against `hashlib`, packing, splitting, sampling, translations, decapsulation parser decisions and folding |
+| [Affine scalar comparisons](AFFINE.txt) | `make -C c90 affine` | 417 nonsingular coefficients × 420 inputs including infinity × 26 scalars × 2 representations on each limb width |
+| [Action comparisons](ACTIONS.txt) | `make -C c90 actions` | 419 validator decisions and 27 admissible coefficients × 4,096 signed tapes per limb width. The test table is generated from the independent affine Vélu code |
+| [Prime checks](primes.txt) | `python3 -IBS ../research-isogenies/round18/check_primes.py` | Independent executable certificate replay. The [Lean proof](../assurance/fields/README.md) has its own witnesses and soundness theorem |
+| [ASan and UBSan](sanitizers.txt) | `make -C c90 sanitize` | No diagnostic on the light suite in the two builds |
+| [Memcheck](memcheck.txt) | `sh c90/verification/ct/run.sh` | No Memcheck error on the two tiny-profile executions with marked entropy, secret input and declassification at API return |
+
+## Known-answer test details
+
+[The fixture generator](../c90/tests/vectors.py) reads the profile JSON files from [Round 18](../../research-isogenies/round18/) and checks H with `hashlib.shake_256`. The tiny example has a separate fixed record. [The C harness](../c90/tests/kat.c) uses deterministic callbacks that repeat the public test tape on each of the two draws and the chosen message on each of the 256 draws. It checks all field lengths and uses byte comparisons on the complete serialized objects. The fixture header remains usable without Python.
+
+The first full-size executions preceded a comment edit in `chord.c` and a test-command argument check in `kat.c`. The follow-up instrumented executions use the updated source. The direct full-size comparisons establish interoperability on these public examples, without a distributional or security inference.
+
+## Host and instrumentation
+
+The C build used GCC 14.2 on x86-64 Linux with eight-bit bytes and LP64. The `CH_SMALL` switch exercises the 16-bit digit implementation on this host. For the Memcheck runs, Valgrind 3.24.0 and the matching local Debian glibc loader and debug-symbol packages were used. The runtime search paths were local to that build. The report retains the compiler and Valgrind versions. The checker uses Memcheck's undefined-value tracking, so the results depend on that analysis and the exercised paths. No timing distribution or latency claim is made.
