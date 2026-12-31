@@ -39,6 +39,7 @@ case "${1:-fast}" in
         sh c90/verification/zmod/check-lean.sh
         sh c90/verification/validation/check.sh
         sh c90/verification/geometry/check.sh
+        sh c90/verification/abscissa/check.sh
         ;;
     helpers)
         (cd assurance/formal && python3 -IBS ../helper_audit.py std)

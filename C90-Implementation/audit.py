@@ -31,6 +31,7 @@ def proof_inventory():
         (A/"spread-certificate/CHECKS.txt", [A/"spread-certificate"]),
         (V/"lanes/CHECKS.txt", [V/"lanes"]),
         (V/"keccak/CHECKS.txt", [V/"keccak"]),
+        (V/"abscissa/CHECKS.txt", [V/"abscissa"]),
         (V/"stack-use/CHECKS.txt", [V/"stack-use"]),
         (V/"ranges/CHECKS.txt", [V/"ranges"]),
         (V/"radix/CHECKS.txt", [V/"radix"]),
@@ -116,10 +117,11 @@ def execution_records():
     require((count,slots,batches)==(33,68508,4224),"Unexpected schedule")
     print(f"{count} recorded actions, {slots} visits, {batches} batches")
     for folder, script, expected in [(visits,"witness.py","Data.lean"),
-                                      (V/"projective","derive.py","LadderCode.lean")]:
+                                      (V/"projective","derive.py","LadderCode.lean"),
+                                      (V/"abscissa","source.py","ArraySource.lean")]:
         out = subprocess.check_output([sys.executable,"-B",script],cwd=folder)
         require(out==(folder/expected).read_bytes(), expected)
-    print("Both generated Lean sources match")
+    print("Generated visits, ladder and public validation sources match")
     eva = V/"eva"
     cases = set()
     for f in ("core.txt","group-hash.txt","wire.txt"):
