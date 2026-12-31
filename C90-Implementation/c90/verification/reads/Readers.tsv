@@ -1,0 +1,27 @@
+mode	symbol	pc	line	kind	extent	evidence	input	theorem	instruction
+32	append	3b	53	ch_write	variable	paths	-	safe_append_32	call ch_write
+32	append	5c	55	ch_write	variable	paths	-	safe_append_32	call ch_write
+32	encrypt	744	105	ch_write	variable	paths	-	safe_encrypt_32	call ch_write
+32	encrypt	7e3	201	ch_shake	variable	paths	-	safe_encrypt_32	call ch_shake
+32	encrypt	aa3	201	ch_shake	variable	paths	-	safe_encrypt_32	call ch_shake
+32	ch_keygen	d86	267	ch_write	variable	paths	-	safe_ch_keygen_32	call ch_write
+32	ch_encaps	1060	324	ch_read	variable	paths	-	safe_ch_encaps_32	call ch_read
+32	ch_encaps	10ef	286	ch_write	variable	paths	-	safe_ch_encaps_32	call ch_write
+32	ch_encaps	12a1	305	ch_read	variable	paths	-	safe_ch_encaps_32	call ch_read
+32	ch_decaps	1909	385	ch_write	variable	paths	-	safe_ch_decaps_32	call ch_write
+32	ch_param	a3	27	ch_write	variable	paths	-	safe_ch_param_32	call ch_write
+32	ch_param	c7	31	ch_shake	variable	paths	-	safe_ch_param_32	call ch_shake
+32	ch_param	f2	33	ch_read	variable	paths	-	safe_ch_param_32	call ch_read
+16	append	3b	53	ch_write	variable	paths	-	safe_append_16	call ch_write
+16	append	5c	55	ch_write	variable	paths	-	safe_append_16	call ch_write
+16	encrypt	744	105	ch_write	variable	paths	-	safe_encrypt_16	call ch_write
+16	encrypt	7e3	201	ch_shake	variable	paths	-	safe_encrypt_16	call ch_shake
+16	encrypt	ab8	201	ch_shake	variable	paths	-	safe_encrypt_16	call ch_shake
+16	ch_keygen	d96	267	ch_write	variable	paths	-	safe_ch_keygen_16	call ch_write
+16	ch_encaps	1060	324	ch_read	variable	paths	-	safe_ch_encaps_16	call ch_read
+16	ch_encaps	10ef	286	ch_write	variable	paths	-	safe_ch_encaps_16	call ch_write
+16	ch_encaps	12a1	305	ch_read	variable	paths	-	safe_ch_encaps_16	call ch_read
+16	ch_decaps	1909	385	ch_write	variable	paths	-	safe_ch_decaps_16	call ch_write
+16	ch_param	a3	27	ch_write	variable	paths	-	safe_ch_param_16	call ch_write
+16	ch_param	c7	31	ch_shake	variable	paths	-	safe_ch_param_16	call ch_shake
+16	ch_param	f2	33	ch_read	variable	paths	-	safe_ch_param_16	call ch_read

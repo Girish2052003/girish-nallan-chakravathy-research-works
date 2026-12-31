@@ -1,4 +1,4 @@
-172 local Lean files, 1359 source dependency-report requests covered
+186 local Lean files, 1414 source dependency-report requests covered
 123 additional helper reports checked
 Dependency logs contain only propext, Quot.sound, Classical.choice or no axioms
 11 input hashes match. 40 recorded reports agree with the summary.
@@ -14,4 +14,6 @@ Generated visits, ladder and public validation sources match
 751 stack site records for 12 conditional API bounds
 Both single-file builds regenerated, GCC and Clang package test results agree
 1 extended core exchange records match, 2 checked Memcheck records
+2795 read sites including 22 excluded tails, 592 call and tail sites agree with the stack analysis
+50 C files and headers assigned to replay groups, four change controls rejected
 Evidence consistency checks passed. Run replay.sh to repeat the verification.

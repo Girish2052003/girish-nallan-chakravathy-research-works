@@ -13,7 +13,7 @@ Use a fresh checkout of this repository. Keep the `research-isogenies/round18` f
 | `sh replay.sh tools` | Core and checked-interface runs with GCC, AddressSanitizer and UndefinedBehaviorSanitizer, Valgrind 3.24.0 with headers, the [pinned GCC and binutils](c90/verification/binary/README.md), Lean 4.19.0, [Frama-C Eva](c90/verification/eva/README.md), [CBMC 6.11.0](c90/verification/bmc/README.md) and appropriate development headers for both ABIs |
 | `sh replay.sh inventory` | Check the publication manifest and stored proof records, regenerate the summary and compare it with the published inventory |
 | `sh replay.sh easycrypt` | Replay all three classical game files with [EasyCrypt and Why3](assurance/easycrypt/README.md) and check that a false lemma fails |
-| `sh replay.sh objects` | Rebuild and compare the optimized x86-64 [library](c90/verification/trace/README.md) and [checked wrappers](c90/verification/checked-trace/README.md), regenerate Lean certificates and check both sets, including the [write ranges and profile contexts](c90/verification/ranges/README.md) and [stack-use bounds](c90/verification/stack-use/README.md) |
+| `sh replay.sh objects` | Rebuild and compare the optimized x86-64 [library](c90/verification/trace/README.md) and [checked wrappers](c90/verification/checked-trace/README.md), regenerate Lean certificates and check both sets, including the [write ranges and profile contexts](c90/verification/ranges/README.md), [stack-use bounds](c90/verification/stack-use/README.md) and [read and argument checks](c90/verification/reads/README.md) |
 | `sh replay.sh calls` | Check wrapper, [guard](c90/verification/guards/README.md), [dispatch](c90/verification/dispatch/README.md), [paired H results](c90/verification/decision/README.md), [framing](c90/verification/framing/README.md), round and sponge drivers. Use CBMC 6.11.0, Z3 4.12.6 and GCC multilib headers |
 | `sh replay.sh composition` | Recompute the [API and group action analyses](c90/verification/composition/README.md) with Frama-C Eva 25.0-beta and the compact index step with CBMC 6.11.0 |
 | `sh replay.sh radix` | Replay [radix conversion](c90/verification/radix/README.md) with the arithmetic toolchain and Frama-C Eva 25.0-beta. Compare the raw results, including the i386 library specification diagnostics |
@@ -21,6 +21,12 @@ Use a fresh checkout of this repository. Keep the `research-isogenies/round18` f
 | `sh replay.sh all` | Run every group serially. Allow several hours, especially for full-size exchanges, proof compilation and solver runs |
 
 The scripts stop on a failing command. No script turns a missing tool into a passing result. To replay a single proof, use the relevant `check.sh` listed in its directory. Proof groups have separate namespaces and paths. In particular, the two `Chord.lean` models use different representations, so do not place both on the same Lean search path.
+
+## C source coverage
+
+Run `python3 -IB assurance/c_inputs.py` to list each C unit and header, its role and the relevant replay groups. The [coverage inventory](assurance/c_inputs.py) checks every listed file against the publication manifest and separately matches the library and wrapper inputs with their pinned object reviews. Four negative controls run only on temporary copies. They introduce an extra source file, change the wrapper, update the manifest without updating the object review, and remove a required source. Each must be rejected. This detects drift. A new source needs its own mapping and an actual successful replay before it can inherit a result.
+
+For long replays, use a fixed commit in a separate checkout. Updating a script or its inputs while a shell is reading them can invalidate a run. Rebuild and compare the logs for the updated source in a fresh directory.
 
 ## Matching the recorded tools
 

@@ -1,0 +1,23 @@
+mode	symbol	pc	necessary-remainder
+32	ch_decaps	1645	prefix mod 16 >= 8
+32	ch_decaps	16fa	prefix mod 8 >= 4
+32	ch_decaps	170d	prefix mod 8 >= 5
+32	ch_decaps	1720	prefix mod 8 >= 6
+32	ch_decaps	1733	prefix mod 8 >= 7
+32	ch_decaps	1b49	ct mod 8 >= 7
+32	ch_decaps	1b4f	ct mod 8 >= 7
+32	ch_act	1f12	count mod 8 >= 4
+32	ch_act	1f2b	count mod 8 >= 5
+32	ch_act	1f44	count mod 8 >= 6
+32	ch_act	1f5d	count mod 8 >= 7
+16	ch_decaps	1645	prefix mod 16 >= 8
+16	ch_decaps	16fa	prefix mod 8 >= 4
+16	ch_decaps	170d	prefix mod 8 >= 5
+16	ch_decaps	1720	prefix mod 8 >= 6
+16	ch_decaps	1733	prefix mod 8 >= 7
+16	ch_decaps	1b49	ct mod 8 >= 7
+16	ch_decaps	1b4f	ct mod 8 >= 7
+16	ch_act	1fbf	count mod 8 >= 4
+16	ch_act	1fd8	count mod 8 >= 5
+16	ch_act	1ff1	count mod 8 >= 6
+16	ch_act	200a	count mod 8 >= 7

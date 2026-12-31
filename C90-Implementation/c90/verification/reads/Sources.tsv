@@ -1,0 +1,163 @@
+mode	site	input	status	object
+32	append@21:memory	profile	metadata	ctx.pk
+32	encrypt@6c7:memory	profile	metadata	ctx.ct
+32	encrypt@6ce:memory	profile	metadata	ctx.msg
+32	encrypt@6ef:memory	profile	metadata	ctx.salt
+32	encrypt@6ff:memory	profile	metadata	ctx.n
+32	encrypt@731:memory	profile	metadata	ctx.pk
+32	encrypt@784:memory	profile	metadata	ctx.pk
+32	encrypt@7c5:memory	profile	metadata	ctx.msg
+32	encrypt@7f5:memory	profile	metadata	ctx.n
+32	encrypt@7f8:memory	profile	metadata	ctx.salt
+32	encrypt@9df:memory	profile	metadata	ctx.salt
+32	encrypt@a47:memory	profile	metadata	ctx.pk
+32	encrypt@a83:memory	profile	metadata	ctx.msg
+32	ch_keygen@b28:memory	profile	metadata	ctx.pk
+32	ch_keygen@b3b:memory	profile	metadata	ctx.sk
+32	ch_keygen@b6e:memory	profile	metadata	ctx.pk
+32	ch_keygen@b7c:memory	profile	metadata	ctx.sk
+32	ch_keygen@be5:memory	profile	metadata	ctx.n
+32	ch_encaps@fc4:memory	profile	metadata	ctx.ct
+32	ch_encaps@102a:memory	profile	metadata	ctx.ct
+32	ch_encaps@1042:memory	profile	metadata	ctx.pk
+32	ch_encaps@10be:memory	profile	metadata	ctx.msg
+32	ch_encaps@10db:memory	profile	metadata	ctx.pk
+32	ch_encaps@111f:memory	bound-byte	draw	local storage
+32	ch_encaps@1286:memory	profile	metadata	ctx.pk
+32	ch_decaps@14f1:memory	profile	metadata	ctx.sk
+32	ch_decaps@14ff:memory	profile	metadata	ctx.ct
+32	ch_decaps@1575:memory	profile	metadata	ctx.salt
+32	ch_decaps@15c0:memory	ciphertext	quotient	ciphertext copy
+32	ch_decaps@1645:memory	ciphertext	skipped	-
+32	ch_decaps@16c1:memory	ciphertext	quotient	ciphertext copy
+32	ch_decaps@16d4:memory	ciphertext	quotient	ciphertext copy
+32	ch_decaps@16e7:memory	ciphertext	quotient	ciphertext copy
+32	ch_decaps@16fa:memory	ciphertext	skipped	-
+32	ch_decaps@170d:memory	ciphertext	skipped	-
+32	ch_decaps@1720:memory	ciphertext	skipped	-
+32	ch_decaps@1733:memory	ciphertext	skipped	-
+32	ch_decaps@1741:memory	ciphertext	quotient	ciphertext copy
+32	ch_decaps@1797:memory	profile	metadata	ctx.n
+32	ch_decaps@18ec:memory	profile	metadata	ctx.pk
+32	collect@6a8:memory	validation	seen/index	first index
+32	collect@6ae:memory	validation	seen/index	caller buffer
+32	collect@6d4:memory	validation	degree	ctx.primes
+32	collect@740:memory	validation	seen/index	caller buffer
+32	collect@74a:memory	validation	degree	ctx.primes
+32	collect@800:memory	validation	seen/index	caller buffer
+32	collect@80a:memory	validation	degree	ctx.primes
+32	ch_act@897:memory	profile	metadata	ctx.n
+32	ch_act@974:memory	profile	metadata	ctx.n
+32	ch_act@f70:memory	prime	degree	ctx.primes
+32	ch_act@f81:memory	prime	degree	ctx.primes
+32	ch_act@10f0:memory	prime	degree	ctx.primes
+32	ch_act@1105:memory	prime	degree	ctx.primes
+32	ch_act@1b02:memory	profile	metadata	ctx.n
+32	ch_valid@2130:memory	validation	metadata	ctx.n
+32	ch_valid@220b:memory	validation	metadata	ctx.n
+32	ch_valid@250c:memory	validation	metadata	ctx.n
+32	ch_valid@2540:memory	validation	seen/index	seen
+32	ch_bits@368:memory	public-scalar	scalar	number
+32	ch_bits@376:memory	public-scalar	scalar	number
+32	ch_div@500:memory	public-scalar	scalar	number
+32	ch_add@5bc:memory	profile	metadata	ctx.words
+32	ch_sub@869:memory	profile	metadata	ctx.words
+32	ch_half@b11:memory	profile	metadata	ctx.words
+32	ch_mul@dac:memory	profile	metadata	ctx.words
+32	power@12c8:memory	public-scalar	scalar	number
+32	power@12d6:memory	public-scalar	scalar	number
+32	power@1311:memory	public-scalar	scalar	number
+32	ch_init@1ced:memory	initialization	settled	ctx.p
+32	ch_init@1cfe:memory	initialization	settled	ctx.p
+32	ch_init@1d4c:memory	initialization	settled	ctx.p
+32	ch_init@1d5a:memory	initialization	settled	ctx.p
+32	ch_init@20e8:memory	initialization	settled	ctx.words
+32	ch_bound@2711:memory	validation	comparison	square
+32	ch_bound@274a:memory	validation	comparison	square
+32	ch_bound@274e:memory	validation	comparison	target
+32	permute@3fe:memory	rotation	rotation	rotations
+32	permute@49f:memory	rotation	rotation	rotations
+32	permute@51a:memory	rotation	rotation	rotations
+32	permute@59e:memory	rotation	rotation	rotations
+32	permute@640:memory	rotation	rotation	rotations
+16	append@21:memory	profile	metadata	ctx.pk
+16	encrypt@6c7:memory	profile	metadata	ctx.ct
+16	encrypt@6ce:memory	profile	metadata	ctx.msg
+16	encrypt@6ef:memory	profile	metadata	ctx.salt
+16	encrypt@6ff:memory	profile	metadata	ctx.n
+16	encrypt@731:memory	profile	metadata	ctx.pk
+16	encrypt@784:memory	profile	metadata	ctx.pk
+16	encrypt@7c5:memory	profile	metadata	ctx.msg
+16	encrypt@7f5:memory	profile	metadata	ctx.n
+16	encrypt@7f8:memory	profile	metadata	ctx.salt
+16	encrypt@9f4:memory	profile	metadata	ctx.salt
+16	encrypt@a5c:memory	profile	metadata	ctx.pk
+16	encrypt@a98:memory	profile	metadata	ctx.msg
+16	ch_keygen@b38:memory	profile	metadata	ctx.pk
+16	ch_keygen@b4b:memory	profile	metadata	ctx.sk
+16	ch_keygen@b7e:memory	profile	metadata	ctx.pk
+16	ch_keygen@b8c:memory	profile	metadata	ctx.sk
+16	ch_keygen@bf5:memory	profile	metadata	ctx.n
+16	ch_encaps@fc4:memory	profile	metadata	ctx.ct
+16	ch_encaps@102a:memory	profile	metadata	ctx.ct
+16	ch_encaps@1042:memory	profile	metadata	ctx.pk
+16	ch_encaps@10be:memory	profile	metadata	ctx.msg
+16	ch_encaps@10db:memory	profile	metadata	ctx.pk
+16	ch_encaps@111f:memory	bound-byte	draw	local storage
+16	ch_encaps@1286:memory	profile	metadata	ctx.pk
+16	ch_decaps@14f1:memory	profile	metadata	ctx.sk
+16	ch_decaps@14ff:memory	profile	metadata	ctx.ct
+16	ch_decaps@1575:memory	profile	metadata	ctx.salt
+16	ch_decaps@15c0:memory	ciphertext	quotient	ciphertext copy
+16	ch_decaps@1645:memory	ciphertext	skipped	-
+16	ch_decaps@16c1:memory	ciphertext	quotient	ciphertext copy
+16	ch_decaps@16d4:memory	ciphertext	quotient	ciphertext copy
+16	ch_decaps@16e7:memory	ciphertext	quotient	ciphertext copy
+16	ch_decaps@16fa:memory	ciphertext	skipped	-
+16	ch_decaps@170d:memory	ciphertext	skipped	-
+16	ch_decaps@1720:memory	ciphertext	skipped	-
+16	ch_decaps@1733:memory	ciphertext	skipped	-
+16	ch_decaps@1741:memory	ciphertext	quotient	ciphertext copy
+16	ch_decaps@1797:memory	profile	metadata	ctx.n
+16	ch_decaps@18ec:memory	profile	metadata	ctx.pk
+16	collect@6a8:memory	validation	seen/index	first index
+16	collect@6ae:memory	validation	seen/index	caller buffer
+16	collect@6d4:memory	validation	degree	ctx.primes
+16	collect@740:memory	validation	seen/index	caller buffer
+16	collect@74a:memory	validation	degree	ctx.primes
+16	collect@800:memory	validation	seen/index	caller buffer
+16	collect@80a:memory	validation	degree	ctx.primes
+16	ch_act@897:memory	profile	metadata	ctx.n
+16	ch_act@976:memory	profile	metadata	ctx.n
+16	ch_act@f80:memory	prime	degree	ctx.primes
+16	ch_act@f91:memory	prime	degree	ctx.primes
+16	ch_act@1120:memory	prime	degree	ctx.primes
+16	ch_act@115a:memory	prime	degree	ctx.primes
+16	ch_act@1baf:memory	profile	metadata	ctx.n
+16	ch_valid@21e0:memory	validation	metadata	ctx.n
+16	ch_valid@22b9:memory	validation	metadata	ctx.n
+16	ch_valid@25af:memory	validation	metadata	ctx.n
+16	ch_valid@25e0:memory	validation	seen/index	seen
+16	ch_bits@4ab:memory	public-scalar	scalar	number
+16	ch_bits@4b6:memory	public-scalar	scalar	number
+16	ch_div@640:memory	public-scalar	scalar	number
+16	ch_add@6fc:memory	profile	metadata	ctx.words
+16	ch_sub@9f9:memory	profile	metadata	ctx.words
+16	ch_half@ce1:memory	profile	metadata	ctx.words
+16	ch_mul@1011:memory	profile	metadata	ctx.words
+16	power@15cb:memory	public-scalar	scalar	number
+16	power@15d6:memory	public-scalar	scalar	number
+16	power@1621:memory	public-scalar	scalar	number
+16	ch_init@2431:memory	initialization	settled	ctx.p
+16	ch_init@243e:memory	initialization	settled	ctx.p
+16	ch_init@248f:memory	initialization	settled	ctx.p
+16	ch_init@249a:memory	initialization	settled	ctx.p
+16	ch_init@27f9:memory	initialization	settled	ctx.words
+16	ch_bound@2f53:memory	validation	comparison	square
+16	ch_bound@2f8a:memory	validation	comparison	square
+16	ch_bound@2f8f:memory	validation	comparison	target
+16	permute@3fe:memory	rotation	rotation	rotations
+16	permute@49f:memory	rotation	rotation	rotations
+16	permute@51a:memory	rotation	rotation	rotations
+16	permute@59e:memory	rotation	rotation	rotations
+16	permute@640:memory	rotation	rotation	rotations

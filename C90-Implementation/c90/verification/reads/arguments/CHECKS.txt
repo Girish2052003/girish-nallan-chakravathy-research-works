@@ -1,0 +1,32 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Checking TraceContract.lean
+'Chord.C90.Trace.bit_member' depends on axioms: [propext, Quot.sound]
+'Chord.C90.Trace.project_same' depends on axioms: [propext, Quot.sound]
+'Chord.C90.Trace.forward' depends on axioms: [propext, Quot.sound]
+'Chord.C90.Trace.certificate' depends on axioms: [propext, Quot.sound]
+Checking SpillLayout.lean
+'Chord.C90.Trace.separate_avoids' depends on axioms: [propext, Quot.sound]
+'Chord.C90.Trace.zone_protected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.C90.Trace.unaffected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.C90.Trace.preserves_bytes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.C90.Trace.certifyLayout' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Arguments.lean
+'Chord.C90.Trace.Arguments.positive' depends on axioms: [propext, Quot.sound]
+'Chord.C90.Trace.Arguments.establish' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.C90.Trace.Arguments.nested' does not depend on any axioms
+'Chord.C90.Trace.Arguments.admitted' depends on axioms: [propext, Quot.sound]
+Checking Variable.lean
+'Chord.C90.Trace.Arguments.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.C90.Trace.Arguments.supports' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.C90.Trace.Arguments.from_fixed' does not depend on any axioms
+'Chord.C90.Trace.Arguments.variable_reads' depends on axioms: [propext, Quot.sound]
+Checking Sites32.lean
+'Chord.C90.Trace.Arguments.calls_32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.C90.Trace.Arguments.arguments_32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.C90.Trace.Arguments.supported_32' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.C90.Trace.Arguments.capacities_32' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Sites16.lean
+'Chord.C90.Trace.Arguments.calls_16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.C90.Trace.Arguments.arguments_16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.C90.Trace.Arguments.supported_16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.C90.Trace.Arguments.capacities_16' depends on axioms: [propext, Classical.choice, Quot.sound]

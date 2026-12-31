@@ -1,0 +1,1461 @@
+mode	caller	pc	transfer	callee	parameter	role	usage	method	base	part	low	high	first	last	width
+32	append	3b	call	ch_write	2	N	input	affine	arg0	ctx.half	840	972	840	840	132
+32	append	5c	call	ch_write	2	N	input	affine	arg3	N	0	132	0	0	132
+32	pop	1c2	call	ch_set	0	N	output	affine	arg3	N	0	132	0	0	132
+32	pop	22a	call	ch_iadd	0	N	output	affine	stack	local storage	-344	-48	-344	-344	132
+32	pop	22a	call	ch_iadd	1	N	input	affine	arg3	N	0	132	0	0	132
+32	pop	22a	call	ch_iadd	2	N	input	affine	arg3	N	0	132	0	0	132
+32	pop	243	call	ch_lt	0	N	input	affine	stack	local storage	-344	-48	-344	-344	132
+32	pop	243	call	ch_lt	1	N	input	affine	arg0	ctx.half	840	972	840	840	132
+32	pop	255	call	ch_isub	0	N	output	affine	stack	local storage	-344	-48	-200	-200	132
+32	pop	255	call	ch_isub	1	N	input	affine	stack	local storage	-344	-48	-344	-344	132
+32	pop	255	call	ch_isub	2	N	input	affine	arg0	ctx.half	840	972	840	840	132
+32	pop	262	call	ch_select	0	N	output	affine	stack	local storage	-344	-48	-344	-344	132
+32	pop	262	call	ch_select	1	N	input	affine	stack	local storage	-344	-48	-200	-200	132
+32	translate	369	call	ch_lt	0	N	input	affine	arg1	N	0	132	0	0	132
+32	translate	369	call	ch_lt	1	N	input	affine	arg2	N	0	132	0	0	132
+32	translate	37e	call	ch_iadd	0	N	output	affine	stack	local storage	-328	-40	-328	-328	132
+32	translate	37e	call	ch_iadd	1	N	input	affine	arg1	N	0	132	0	0	132
+32	translate	37e	call	ch_iadd	2	N	input	affine	arg0	ctx.half	840	972	840	840	132
+32	translate	38c	call	ch_select	0	N	output	affine	arg1	N	0	132	0	0	132
+32	translate	38c	call	ch_select	1	N	input	affine	stack	local storage	-328	-40	-328	-328	132
+32	translate	3a2	call	ch_isub	0	N	output	affine	stack	local storage	-328	-40	-184	-184	132
+32	translate	3a2	call	ch_isub	1	N	input	affine	arg1	N	0	132	0	0	132
+32	translate	3a2	call	ch_isub	2	N	input	affine	arg2	N	0	132	0	0	132
+32	translate	45d	call	ch_iadd	0	N	output	affine	stack	local storage	-328	-40	-184	-184	132
+32	translate	45d	call	ch_iadd	1	N	input	affine	arg1	N	0	132	0	0	132
+32	translate	45d	call	ch_iadd	2	N	input	affine	arg2	N	0	132	0	0	132
+32	translate	46b	call	ch_isub	0	N	output	affine	stack	local storage	-328	-40	-328	-328	132
+32	translate	46b	call	ch_isub	1	N	input	affine	stack	local storage	-328	-40	-184	-184	132
+32	translate	46b	call	ch_isub	2	N	input	affine	arg0	ctx.half	840	972	840	840	132
+32	translate	476	call	ch_lt	0	N	input	affine	stack	local storage	-328	-40	-184	-184	132
+32	translate	476	call	ch_lt	1	N	input	affine	arg0	ctx.half	840	972	840	840	132
+32	translate	488	call	ch_select	0	N	output	affine	stack	local storage	-328	-40	-184	-184	132
+32	translate	488	call	ch_select	1	N	input	affine	stack	local storage	-328	-40	-328	-328	132
+32	apply_pad	4e0	call	ch_set	0	N	output	affine	stack	local storage	-1000	-48	-856	-856	132
+32	apply_pad	4ee	call	ch_mont	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	apply_pad	4ee	call	ch_mont	1	N	output	affine	stack	local storage	-1000	-48	-724	-724	132
+32	apply_pad	4ee	call	ch_mont	2	N	input	affine	arg2	N	0	132	0	0	132
+32	apply_pad	514	call	ch_sub	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	apply_pad	514	call	ch_sub	1	N	output	affine	stack	local storage	-1000	-48	-592	-592	132
+32	apply_pad	514	call	ch_sub	2	N	input	affine	stack	local storage	-1000	-48	-856	-856	132
+32	apply_pad	514	call	ch_sub	3	N	input	affine	stack	local storage	-1000	-48	-724	-724	132
+32	apply_pad	525	call	ch_act	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	apply_pad	525	call	ch_act	1	N	output	affine	stack	local storage	-1000	-48	-460	-460	132
+32	apply_pad	525	call	ch_act	2	N	input	affine	stack	local storage	-1000	-48	-724	-724	132
+32	apply_pad	525	call	ch_act	3	E	input	affine	arg3	E	0	131	0	0	131
+32	apply_pad	53a	call	ch_act	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	apply_pad	53a	call	ch_act	1	N	output	affine	stack	local storage	-1000	-48	-328	-328	132
+32	apply_pad	53a	call	ch_act	2	N	input	affine	stack	local storage	-1000	-48	-592	-592	132
+32	apply_pad	53a	call	ch_act	3	E	input	affine	arg3	E	0	131	0	0	131
+32	apply_pad	56a	call	ch_add	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	apply_pad	56a	call	ch_add	1	N	output	affine	stack	local storage	-1000	-48	-196	-196	132
+32	apply_pad	56a	call	ch_add	2	N	input	affine	stack	local storage	-1000	-48	-460	-460	132
+32	apply_pad	56a	call	ch_add	3	N	input	affine	stack	local storage	-1000	-48	-328	-328	132
+32	apply_pad	578	call	ch_half	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	apply_pad	578	call	ch_half	1	N	output	affine	stack	local storage	-1000	-48	-196	-196	132
+32	apply_pad	578	call	ch_half	2	N	input	affine	stack	local storage	-1000	-48	-196	-196	132
+32	apply_pad	586	call	ch_norm	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	apply_pad	586	call	ch_norm	1	N	output	affine	stack	local storage	-1000	-48	-196	-196	132
+32	apply_pad	586	call	ch_norm	2	N	input	affine	stack	local storage	-1000	-48	-196	-196	132
+32	apply_pad	5a0	call	ch_isub	0	N	output	affine	stack	local storage	-1000	-48	-1000	-1000	132
+32	apply_pad	5a0	call	ch_isub	1	N	input	affine	arg0	ctx.p	576	708	576	576	132
+32	apply_pad	5a0	call	ch_isub	2	N	input	affine	stack	local storage	-1000	-48	-196	-196	132
+32	apply_pad	5ab	call	ch_lt	0	N	input	affine	stack	local storage	-1000	-48	-1000	-1000	132
+32	apply_pad	5ab	call	ch_lt	1	N	input	affine	stack	local storage	-1000	-48	-196	-196	132
+32	apply_pad	5b8	call	ch_select	0	N	output	affine	stack	local storage	-1000	-48	-196	-196	132
+32	apply_pad	5b8	call	ch_select	1	N	input	affine	stack	local storage	-1000	-48	-1000	-1000	132
+32	apply_pad	5e5	call	translate	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	apply_pad	5e5	call	translate	1	N	output	affine	arg1	component	0	132	0	0	132
+32	apply_pad	5e5	call	translate	2	N	input	affine	stack	local storage	-1000	-48	-196	-196	132
+32	apply_pad	5f6	call	ch_sub	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	apply_pad	5f6	call	ch_sub	1	N	output	affine	stack	local storage	-1000	-48	-196	-196	132
+32	apply_pad	5f6	call	ch_sub	2	N	input	affine	stack	local storage	-1000	-48	-460	-460	132
+32	apply_pad	5f6	call	ch_sub	3	N	input	affine	stack	local storage	-1000	-48	-328	-328	132
+32	apply_pad	604	call	ch_half	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	apply_pad	604	call	ch_half	1	N	output	affine	stack	local storage	-1000	-48	-196	-196	132
+32	apply_pad	604	call	ch_half	2	N	input	affine	stack	local storage	-1000	-48	-196	-196	132
+32	apply_pad	612	call	ch_norm	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	apply_pad	612	call	ch_norm	1	N	output	affine	stack	local storage	-1000	-48	-196	-196	132
+32	apply_pad	612	call	ch_norm	2	N	input	affine	stack	local storage	-1000	-48	-196	-196	132
+32	apply_pad	622	call	ch_isub	0	N	output	affine	stack	local storage	-1000	-48	-1000	-1000	132
+32	apply_pad	622	call	ch_isub	1	N	input	affine	arg0	ctx.p	576	708	576	576	132
+32	apply_pad	622	call	ch_isub	2	N	input	affine	stack	local storage	-1000	-48	-196	-196	132
+32	apply_pad	62d	call	ch_lt	0	N	input	affine	stack	local storage	-1000	-48	-1000	-1000	132
+32	apply_pad	62d	call	ch_lt	1	N	input	affine	stack	local storage	-1000	-48	-196	-196	132
+32	apply_pad	63a	call	ch_select	0	N	output	affine	stack	local storage	-1000	-48	-196	-196	132
+32	apply_pad	63a	call	ch_select	1	N	input	affine	stack	local storage	-1000	-48	-1000	-1000	132
+32	apply_pad	661	call	translate	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	apply_pad	661	call	translate	1	N	output	affine	arg1	component	132	264	132	132	132
+32	apply_pad	661	call	translate	2	N	input	affine	stack	local storage	-1000	-48	-196	-196	132
+32	apply_pad	69c	call	ch_sub	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	apply_pad	69c	call	ch_sub	1	N	output	affine	stack	local storage	-1000	-48	-328	-328	132
+32	apply_pad	69c	call	ch_sub	2	N	input	affine	stack	local storage	-1000	-48	-856	-856	132
+32	apply_pad	69c	call	ch_sub	3	N	input	affine	stack	local storage	-1000	-48	-328	-328	132
+32	encrypt	744	call	ch_write	2	N	input	affine	arg5	component	0	132	0	0	132
+32	encrypt	763	call	append	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	encrypt	763	call	append	3	N	input	affine	arg5	component	132	264	132	132	132
+32	encrypt	8de	call	ch_set	0	N	output	affine	stack	local storage	-1448	-48	-464	-464	132
+32	encrypt	8fc	call	ch_act	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	encrypt	8fc	call	ch_act	1	N	output	affine	stack	local storage	-1448	-48	-464	-464	132
+32	encrypt	8fc	call	ch_act	2	N	input	affine	stack	local storage	-1448	-48	-464	-464	132
+32	encrypt	8fc	call	ch_act	3	E	input	affine	stack	local storage	-1448	-48	-596	-596	131
+32	encrypt	90d	call	ch_norm	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	encrypt	90d	call	ch_norm	1	N	output	affine	stack	local storage	-1448	-48	-464	-464	132
+32	encrypt	90d	call	ch_norm	2	N	input	affine	stack	local storage	-1448	-48	-464	-464	132
+32	encrypt	91f	call	ch_isub	0	N	output	affine	stack	local storage	-1448	-48	-1448	-1448	132
+32	encrypt	91f	call	ch_isub	1	N	input	affine	arg0	ctx.p	576	708	576	576	132
+32	encrypt	91f	call	ch_isub	2	N	input	affine	stack	local storage	-1448	-48	-464	-464	132
+32	encrypt	92a	call	ch_lt	0	N	input	affine	stack	local storage	-1448	-48	-1448	-1448	132
+32	encrypt	92a	call	ch_lt	1	N	input	affine	stack	local storage	-1448	-48	-464	-464	132
+32	encrypt	937	call	ch_select	0	N	output	affine	stack	local storage	-1448	-48	-464	-464	132
+32	encrypt	937	call	ch_select	1	N	input	affine	stack	local storage	-1448	-48	-1448	-1448	132
+32	encrypt	98a	call	apply_pad	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	encrypt	98a	call	apply_pad	1	P	output	affine	stack	local storage	-1448	-48	-332	-332	264
+32	encrypt	98a	call	apply_pad	2	N	input	affine	arg4	N	0	132	0	0	132
+32	encrypt	98a	call	apply_pad	3	E	input	affine	stack	local storage	-1448	-48	-596	-596	131
+32	encrypt	9f7	call	append	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	encrypt	9f7	call	append	3	N	input	affine	stack	local storage	-1448	-48	-464	-464	132
+32	encrypt	a10	call	append	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	encrypt	a10	call	append	3	N	input	affine	stack	local storage	-1448	-48	-332	-332	132
+32	encrypt	a26	call	append	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	encrypt	a26	call	append	3	N	input	affine	stack	local storage	-1448	-48	-200	-200	132
+32	ch_keygen	b16	call	ch_init	0	C	output	affine	stack	context	-1432	-56	-1432	-1432	1376
+32	ch_keygen	cd9	call	ch_set	0	N	output	affine	stack	local storage	-2072	-1432	-1568	-1568	132
+32	ch_keygen	cef	call	ch_act	0	C	input	affine	stack	context	-1432	-56	-1432	-1432	1376
+32	ch_keygen	cef	call	ch_act	1	N	output	affine	stack	local storage	-2072	-1432	-1568	-1568	132
+32	ch_keygen	cef	call	ch_act	2	N	input	affine	stack	local storage	-2072	-1432	-1568	-1568	132
+32	ch_keygen	cef	call	ch_act	3	E	input	affine	stack	local storage	-2072	-1432	-1701	-1701	131
+32	ch_keygen	d06	call	ch_norm	0	C	input	affine	stack	context	-1432	-56	-1432	-1432	1376
+32	ch_keygen	d06	call	ch_norm	1	N	output	affine	stack	local storage	-2072	-1432	-1568	-1568	132
+32	ch_keygen	d06	call	ch_norm	2	N	input	affine	stack	local storage	-2072	-1432	-1568	-1568	132
+32	ch_keygen	d19	call	ch_isub	0	N	output	affine	stack	local storage	-2072	-1432	-2040	-2040	132
+32	ch_keygen	d19	call	ch_isub	1	N	input	affine	stack	ctx.p	-856	-724	-856	-856	132
+32	ch_keygen	d19	call	ch_isub	2	N	input	affine	stack	local storage	-2072	-1432	-1568	-1568	132
+32	ch_keygen	d24	call	ch_lt	0	N	input	affine	stack	local storage	-2072	-1432	-2040	-2040	132
+32	ch_keygen	d24	call	ch_lt	1	N	input	affine	stack	local storage	-2072	-1432	-1568	-1568	132
+32	ch_keygen	d31	call	ch_select	0	N	output	affine	stack	local storage	-2072	-1432	-1568	-1568	132
+32	ch_keygen	d31	call	ch_select	1	N	input	affine	stack	local storage	-2072	-1432	-2040	-2040	132
+32	ch_keygen	d5f	call	ch_zero	0	N	input	affine	stack	local storage	-2072	-1432	-1568	-1568	132
+32	ch_keygen	d86	call	ch_write	2	N	input	affine	stack	local storage	-2072	-1432	-1568	-1568	132
+32	ch_encaps	fb2	call	ch_init	0	C	output	affine	stack	context	-1432	-56	-1432	-1432	1376
+32	ch_encaps	1060	call	ch_read	0	N	output	affine	stack	local storage	-2824	-1432	-2808	-2808	132
+32	ch_encaps	1068	call	ch_zero	0	N	input	affine	stack	local storage	-2824	-1432	-2808	-2808	132
+32	ch_encaps	1083	call	ch_cmp	0	N	input	affine	stack	local storage	-2824	-1432	-2808	-2808	132
+32	ch_encaps	1083	call	ch_cmp	1	N	input	affine	stack	ctx.half	-592	-460	-592	-592	132
+32	ch_encaps	10a6	call	ch_mont	0	C	input	affine	stack	context	-1432	-56	-1432	-1432	1376
+32	ch_encaps	10a6	call	ch_mont	1	N	output	affine	stack	local storage	-2824	-1432	-2664	-2664	132
+32	ch_encaps	10a6	call	ch_mont	2	N	input	affine	stack	local storage	-2824	-1432	-2808	-2808	132
+32	ch_encaps	10b1	call	ch_valid	0	C	input	affine	stack	context	-1432	-56	-1432	-1432	1376
+32	ch_encaps	10b1	call	ch_valid	1	N	input	affine	stack	local storage	-2824	-1432	-2664	-2664	132
+32	ch_encaps	10ef	call	ch_write	2	N	input	affine	stack	ctx.half	-592	-460	-592	-592	132
+32	ch_encaps	1109	call	ch_set	0	N	output	affine	stack	local storage	-2824	-1432	-1704	-1704	132
+32	ch_encaps	111a	call	append	0	C	input	affine	stack	context	-1432	-56	-1432	-1432	1376
+32	ch_encaps	111a	call	append	3	N	input	affine	stack	local storage	-2824	-1432	-1704	-1704	132
+32	ch_encaps	1281	call	pop	0	C	input	affine	stack	context	-1432	-56	-1432	-1432	1376
+32	ch_encaps	1281	call	pop	3	N	output	affine	stack	local storage	-2824	-1432	-1572	-1572	132
+32	ch_encaps	12a1	call	ch_read	0	N	output	affine	stack	local storage	-2824	-1432	-1704	-1704	132
+32	ch_encaps	12df	call	encrypt	0	C	input	affine	stack	context	-1432	-56	-1432	-1432	1376
+32	ch_encaps	12df	call	encrypt	2	K	output	affine	arg3	K	0	32	0	0	32
+32	ch_encaps	12df	call	encrypt	4	N	input	affine	stack	local storage	-2824	-1432	-2808	-2808	132
+32	ch_encaps	12df	call	encrypt	5	P	input	affine	stack	local storage	-2824	-1432	-1704	-1704	264
+32	ch_decaps	14a6	call	ch_init	0	C	output	affine	stack	context	-1432	-56	-1432	-1432	1376
+32	ch_decaps	1534	call	pop	0	C	input	affine	stack	context	-1432	-56	-1432	-1432	1376
+32	ch_decaps	1534	call	pop	3	N	output	affine	stack	local storage	-3384	-1432	-1572	-1572	132
+32	ch_decaps	1552	call	pop	0	C	input	affine	stack	context	-1432	-56	-1432	-1432	1376
+32	ch_decaps	1552	call	pop	3	N	output	affine	stack	local storage	-3384	-1432	-1704	-1704	132
+32	ch_decaps	1570	call	pop	0	C	input	affine	stack	context	-1432	-56	-1432	-1432	1376
+32	ch_decaps	1570	call	pop	3	N	output	affine	stack	local storage	-3384	-1432	-1836	-1836	132
+32	ch_decaps	177f	call	ch_mont	0	C	input	affine	stack	context	-1432	-56	-1432	-1432	1376
+32	ch_decaps	177f	call	ch_mont	1	N	output	affine	stack	local storage	-3384	-1432	-3384	-3384	132
+32	ch_decaps	177f	call	ch_mont	2	N	input	affine	stack	local storage	-3384	-1432	-1836	-1836	132
+32	ch_decaps	178c	call	ch_valid	0	C	input	affine	stack	context	-1432	-56	-1432	-1432	1376
+32	ch_decaps	178c	call	ch_valid	1	N	input	affine	stack	local storage	-3384	-1432	-3384	-3384	132
+32	ch_decaps	187b	call	ch_set	0	N	output	affine	stack	local storage	-3384	-1432	-1968	-1968	132
+32	ch_decaps	1896	call	ch_act	0	C	input	affine	stack	context	-1432	-56	-1432	-1432	1376
+32	ch_decaps	1896	call	ch_act	1	N	output	affine	stack	local storage	-3384	-1432	-1968	-1968	132
+32	ch_decaps	1896	call	ch_act	2	N	input	affine	stack	local storage	-3384	-1432	-1968	-1968	132
+32	ch_decaps	1896	call	ch_act	3	E	input	affine	stack	local storage	-3384	-1432	-2101	-2101	131
+32	ch_decaps	18a7	call	ch_norm	0	C	input	affine	stack	context	-1432	-56	-1432	-1432	1376
+32	ch_decaps	18a7	call	ch_norm	1	N	output	affine	stack	local storage	-3384	-1432	-1968	-1968	132
+32	ch_decaps	18a7	call	ch_norm	2	N	input	affine	stack	local storage	-3384	-1432	-1968	-1968	132
+32	ch_decaps	18ba	call	ch_isub	0	N	output	affine	stack	local storage	-3384	-1432	-3240	-3240	132
+32	ch_decaps	18ba	call	ch_isub	1	N	input	affine	stack	ctx.p	-856	-724	-856	-856	132
+32	ch_decaps	18ba	call	ch_isub	2	N	input	affine	stack	local storage	-3384	-1432	-1968	-1968	132
+32	ch_decaps	18c5	call	ch_lt	0	N	input	affine	stack	local storage	-3384	-1432	-3240	-3240	132
+32	ch_decaps	18c5	call	ch_lt	1	N	input	affine	stack	local storage	-3384	-1432	-1968	-1968	132
+32	ch_decaps	18d2	call	ch_select	0	N	output	affine	stack	local storage	-3384	-1432	-1968	-1968	132
+32	ch_decaps	18d2	call	ch_select	1	N	input	affine	stack	local storage	-3384	-1432	-3240	-3240	132
+32	ch_decaps	18e7	call	ch_zero	0	N	input	affine	stack	local storage	-3384	-1432	-1968	-1968	132
+32	ch_decaps	1909	call	ch_write	2	N	input	affine	stack	local storage	-3384	-1432	-1968	-1968	132
+32	ch_decaps	1923	call	apply_pad	0	C	input	affine	stack	context	-1432	-56	-1432	-1432	1376
+32	ch_decaps	1923	call	apply_pad	1	P	output	affine	stack	local storage	-3384	-1432	-1704	-1704	264
+32	ch_decaps	1923	call	apply_pad	2	N	input	affine	stack	local storage	-3384	-1432	-1836	-1836	132
+32	ch_decaps	1923	call	apply_pad	3	E	input	affine	stack	local storage	-3384	-1432	-2101	-2101	131
+32	ch_decaps	194c	call	encrypt	0	C	input	affine	stack	context	-1432	-56	-1432	-1432	1376
+32	ch_decaps	194c	call	encrypt	2	K	output	affine	arg1	K	0	32	0	0	32
+32	ch_decaps	194c	call	encrypt	4	N	input	affine	stack	local storage	-3384	-1432	-1968	-1968	132
+32	ch_decaps	194c	call	encrypt	5	P	input	affine	stack	local storage	-3384	-1432	-1704	-1704	264
+32	ratio_term	28	call	ch_sqr	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ratio_term	28	call	ch_sqr	1	N	output	affine	stack	local storage	-328	-40	-184	-184	132
+32	ratio_term	28	call	ch_sqr	2	N	input	affine	arg4	N	0	132	0	0	132
+32	ratio_term	36	call	ch_sqr	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ratio_term	36	call	ch_sqr	1	N	output	affine	stack	local storage	-328	-40	-184	-184	132
+32	ratio_term	36	call	ch_sqr	2	N	input	affine	stack	local storage	-328	-40	-184	-184	132
+32	ratio_term	44	call	ch_sqr	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ratio_term	44	call	ch_sqr	1	N	output	affine	stack	local storage	-328	-40	-184	-184	132
+32	ratio_term	44	call	ch_sqr	2	N	input	affine	stack	local storage	-328	-40	-184	-184	132
+32	ratio_term	b9	call	ch_sqr	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ratio_term	b9	call	ch_sqr	1	N	output	affine	stack	local storage	-328	-40	-328	-328	132
+32	ratio_term	b9	call	ch_sqr	2	N	input	affine	stack	local storage	-328	-40	-328	-328	132
+32	ratio_term	d5	call	ch_mul	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ratio_term	d5	call	ch_mul	1	N	output	affine	stack	local storage	-328	-40	-184	-184	132
+32	ratio_term	d5	call	ch_mul	2	N	input	affine	stack	local storage	-328	-40	-184	-184	132
+32	ratio_term	d5	call	ch_mul	3	N	input	affine	stack	local storage	-328	-40	-328	-328	132
+32	differential	1ba	call	ch_add	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	differential	1ba	call	ch_add	1	N	output	affine	stack	local storage	-488	-48	-488	-488	132
+32	differential	1ba	call	ch_add	2	N	input	affine	arg2	component	0	132	0	0	132
+32	differential	1ba	call	ch_add	3	N	input	affine	arg2	component	132	264	132	132	132
+32	differential	1d7	call	ch_sub	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	differential	1d7	call	ch_sub	1	N	output	affine	stack	local storage	-488	-48	-200	-200	132
+32	differential	1d7	call	ch_sub	2	N	input	affine	arg3	component	0	132	0	0	132
+32	differential	1d7	call	ch_sub	3	N	input	affine	arg3	component	132	264	132	132	132
+32	differential	1e8	call	ch_mul	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	differential	1e8	call	ch_mul	1	N	output	affine	stack	local storage	-488	-48	-488	-488	132
+32	differential	1e8	call	ch_mul	2	N	input	affine	stack	local storage	-488	-48	-488	-488	132
+32	differential	1e8	call	ch_mul	3	N	input	affine	stack	local storage	-488	-48	-200	-200	132
+32	differential	1fd	call	ch_sub	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	differential	1fd	call	ch_sub	1	N	output	affine	stack	local storage	-488	-48	-344	-344	132
+32	differential	1fd	call	ch_sub	2	N	input	affine	arg2	component	0	132	0	0	132
+32	differential	1fd	call	ch_sub	3	N	input	affine	arg2	component	132	264	132	132	132
+32	differential	210	call	ch_add	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	differential	210	call	ch_add	1	N	output	affine	stack	local storage	-488	-48	-200	-200	132
+32	differential	210	call	ch_add	2	N	input	affine	arg3	component	0	132	0	0	132
+32	differential	210	call	ch_add	3	N	input	affine	arg3	component	132	264	132	132	132
+32	differential	221	call	ch_mul	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	differential	221	call	ch_mul	1	N	output	affine	stack	local storage	-488	-48	-344	-344	132
+32	differential	221	call	ch_mul	2	N	input	affine	stack	local storage	-488	-48	-344	-344	132
+32	differential	221	call	ch_mul	3	N	input	affine	stack	local storage	-488	-48	-200	-200	132
+32	differential	232	call	ch_add	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	differential	232	call	ch_add	1	N	output	affine	stack	local storage	-488	-48	-200	-200	132
+32	differential	232	call	ch_add	2	N	input	affine	stack	local storage	-488	-48	-488	-488	132
+32	differential	232	call	ch_add	3	N	input	affine	stack	local storage	-488	-48	-344	-344	132
+32	differential	243	call	ch_sub	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	differential	243	call	ch_sub	1	N	output	affine	stack	local storage	-488	-48	-344	-344	132
+32	differential	243	call	ch_sub	2	N	input	affine	stack	local storage	-488	-48	-488	-488	132
+32	differential	243	call	ch_sub	3	N	input	affine	stack	local storage	-488	-48	-344	-344	132
+32	differential	251	call	ch_sqr	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	differential	251	call	ch_sqr	1	N	output	affine	stack	local storage	-488	-48	-200	-200	132
+32	differential	251	call	ch_sqr	2	N	input	affine	stack	local storage	-488	-48	-200	-200	132
+32	differential	25f	call	ch_sqr	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	differential	25f	call	ch_sqr	1	N	output	affine	stack	local storage	-488	-48	-344	-344	132
+32	differential	25f	call	ch_sqr	2	N	input	affine	stack	local storage	-488	-48	-344	-344	132
+32	differential	278	call	ch_mul	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	differential	278	call	ch_mul	1	N	output	affine	arg1	component	0	132	0	0	132
+32	differential	278	call	ch_mul	2	N	input	affine	arg4	component	132	264	132	132	132
+32	differential	278	call	ch_mul	3	N	input	affine	stack	local storage	-488	-48	-200	-200	132
+32	differential	290	call	ch_mul	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	differential	290	call	ch_mul	1	N	output	affine	arg1	component	132	264	132	132	132
+32	differential	290	call	ch_mul	2	N	input	affine	arg4	component	0	132	0	0	132
+32	differential	290	call	ch_mul	3	N	input	affine	stack	local storage	-488	-48	-344	-344	132
+32	twice	2e9	call	ch_add	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	twice	2e9	call	ch_add	1	N	output	affine	stack	local storage	-632	-48	-632	-632	132
+32	twice	2e9	call	ch_add	2	N	input	affine	arg2	component	0	132	0	0	132
+32	twice	2e9	call	ch_add	3	N	input	affine	arg2	component	132	264	132	132	132
+32	twice	304	call	ch_sub	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	twice	304	call	ch_sub	1	N	output	affine	stack	local storage	-632	-48	-488	-488	132
+32	twice	304	call	ch_sub	2	N	input	affine	arg2	component	0	132	0	0	132
+32	twice	304	call	ch_sub	3	N	input	affine	arg2	component	132	264	132	132	132
+32	twice	312	call	ch_sqr	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	twice	312	call	ch_sqr	1	N	output	affine	stack	local storage	-632	-48	-632	-632	132
+32	twice	312	call	ch_sqr	2	N	input	affine	stack	local storage	-632	-48	-632	-632	132
+32	twice	320	call	ch_sqr	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	twice	320	call	ch_sqr	1	N	output	affine	stack	local storage	-632	-48	-488	-488	132
+32	twice	320	call	ch_sqr	2	N	input	affine	stack	local storage	-632	-48	-488	-488	132
+32	twice	331	call	ch_sub	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	twice	331	call	ch_sub	1	N	output	affine	stack	local storage	-632	-48	-344	-344	132
+32	twice	331	call	ch_sub	2	N	input	affine	stack	local storage	-632	-48	-632	-632	132
+32	twice	331	call	ch_sub	3	N	input	affine	stack	local storage	-632	-48	-488	-488	132
+32	twice	346	call	ch_mul	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	twice	346	call	ch_mul	1	N	output	affine	stack	local storage	-632	-48	-488	-488	132
+32	twice	346	call	ch_mul	2	N	input	affine	stack	local storage	-632	-48	-488	-488	132
+32	twice	346	call	ch_mul	3	N	input	affine	arg3	component	132	264	132	132	132
+32	twice	35f	call	ch_mul	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	twice	35f	call	ch_mul	1	N	output	affine	arg1	component	0	132	0	0	132
+32	twice	35f	call	ch_mul	2	N	input	affine	stack	local storage	-632	-48	-632	-632	132
+32	twice	35f	call	ch_mul	3	N	input	affine	stack	local storage	-632	-48	-488	-488	132
+32	twice	370	call	ch_mul	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	twice	370	call	ch_mul	1	N	output	affine	stack	local storage	-632	-48	-200	-200	132
+32	twice	370	call	ch_mul	2	N	input	affine	stack	local storage	-632	-48	-344	-344	132
+32	twice	370	call	ch_mul	3	N	input	affine	arg3	component	0	132	0	0	132
+32	twice	381	call	ch_add	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	twice	381	call	ch_add	1	N	output	affine	stack	local storage	-632	-48	-200	-200	132
+32	twice	381	call	ch_add	2	N	input	affine	stack	local storage	-632	-48	-200	-200	132
+32	twice	381	call	ch_add	3	N	input	affine	stack	local storage	-632	-48	-488	-488	132
+32	twice	397	call	ch_mul	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	twice	397	call	ch_mul	1	N	output	affine	arg1	component	132	264	132	132	132
+32	twice	397	call	ch_mul	2	N	input	affine	stack	local storage	-632	-48	-344	-344	132
+32	twice	397	call	ch_mul	3	N	input	affine	stack	local storage	-632	-48	-200	-200	132
+32	multiple	3dc	call	ch_bits	0	N	input	affine	arg3	N	0	132	0	0	132
+32	multiple	427	call	twice	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	multiple	427	call	twice	1	P	output	affine	stack	local storage	-872	-48	-600	-600	264
+32	multiple	427	call	twice	2	P	input	affine	arg2	P	0	264	0	0	264
+32	multiple	427	call	twice	3	P	input	affine	arg4	P	0	264	0	0	264
+32	multiple	459	call	twice	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	multiple	459	call	twice	1	P	output	affine	stack	local storage	-872	-48	-600	-600	264
+32	multiple	459	call	twice	2	P	input	affine	stack	local storage	-872	-48	-600	-600	264
+32	multiple	459	call	twice	3	P	input	affine	arg4	P	0	264	0	0	264
+32	multiple	480	call	differential	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	multiple	480	call	differential	1	P	output	affine	stack	local storage	-872	-48	-328	-328	264
+32	multiple	480	call	differential	2	P	input	affine	stack	local storage	-872	-48	-872	-872	264
+32	multiple	480	call	differential	3	P	input	affine	stack	local storage	-872	-48	-600	-600	264
+32	multiple	480	call	differential	4	P	input	affine	arg2	P	0	264	0	0	264
+32	multiple	48c	call	ch_at	0	N	input	affine	arg3	N	0	132	0	0	132
+32	multiple	4a3	call	twice	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	multiple	4a3	call	twice	1	P	output	affine	stack	local storage	-872	-48	-872	-872	264
+32	multiple	4a3	call	twice	2	P	input	affine	stack	local storage	-872	-48	-872	-872	264
+32	multiple	4a3	call	twice	3	P	input	affine	arg4	P	0	264	0	0	264
+32	multiple	4d8	call	ch_at	0	N	input	affine	arg3	N	0	132	0	0	132
+32	multiple	4e8	call	ch_zero	0	N	input	affine	arg2	component	0	132	0	0	132
+32	multiple	4fd	call	ch_select	0	N	output	affine	stack	local storage	-872	-48	-872	-872	132
+32	multiple	4fd	call	ch_select	1	N	input	affine	stack	local storage	-872	-48	-328	-328	132
+32	multiple	505	call	ch_zero	0	N	input	affine	arg2	component	0	132	0	0	132
+32	multiple	519	call	ch_select	0	N	output	affine	stack	local storage	-872	-48	-740	-740	132
+32	multiple	519	call	ch_select	1	N	input	affine	stack	local storage	-872	-48	-196	-196	132
+32	multiple	521	call	ch_zero	0	N	input	affine	arg2	component	132	264	132	132	132
+32	multiple	52e	call	ch_select	0	N	output	affine	stack	local storage	-872	-48	-872	-872	132
+32	multiple	52e	call	ch_select	1	N	input	affine	arg2	component	0	132	0	0	132
+32	multiple	536	call	ch_zero	0	N	input	affine	arg2	component	132	264	132	132	132
+32	multiple	543	call	ch_select	0	N	output	affine	stack	local storage	-872	-48	-740	-740	132
+32	multiple	543	call	ch_select	1	N	input	affine	arg2	component	132	264	132	132	132
+32	multiple	58a	call	ch_zero	0	N	input	affine	stack	local storage	-872	-48	-740	-740	132
+32	multiple	594	call	ch_zero	0	N	input	affine	stack	local storage	-872	-48	-872	-872	132
+32	multiple	64b	call	ch_set	0	N	output	affine	stack	local storage	-872	-48	-196	-196	132
+32	collect	696	call	ch_zero	0	N	input	affine	arg2	component	132	264	132	132	132
+32	collect	6bb	call	ch_zero	0	N	input	affine	arg2	component	0	132	0	0	132
+32	collect	6d8	call	ch_scale	0	N	output	affine	arg6	N	0	132	0	0	132
+32	collect	6e8	call	ch_bound	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	collect	6e8	call	ch_bound	1	N	input	affine	arg6	N	0	132	0	0	132
+32	collect	72a	call	ch_set	0	N	output	affine	stack	local storage	-472	-48	-472	-472	132
+32	collect	74e	call	ch_scale	0	N	output	affine	stack	local storage	-472	-48	-472	-472	132
+32	collect	776	call	multiple	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	collect	776	call	multiple	1	P	output	affine	stack	local storage	-472	-48	-328	-328	264
+32	collect	776	call	multiple	2	P	input	affine	arg2	P	0	264	0	0	264
+32	collect	776	call	multiple	3	N	input	affine	stack	local storage	-472	-48	-472	-472	132
+32	collect	776	call	multiple	4	P	input	affine	arg1	P	0	264	0	0	264
+32	collect	7bf	call	collect	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	collect	7bf	call	collect	1	P	input	affine	arg1	P	0	264	0	0	264
+32	collect	7bf	call	collect	2	P	input	affine	stack	local storage	-472	-48	-328	-328	264
+32	collect	7bf	call	collect	5	F	output	affine	arg5	F	0	131	0	0	131
+32	collect	7bf	call	collect	6	N	output	affine	arg6	N	0	132	0	0	132
+32	collect	7d6	call	ch_set	0	N	output	affine	stack	local storage	-472	-48	-472	-472	132
+32	collect	80e	call	ch_scale	0	N	output	affine	stack	local storage	-472	-48	-472	-472	132
+32	collect	831	call	multiple	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	collect	831	call	multiple	1	P	output	affine	stack	local storage	-472	-48	-328	-328	264
+32	collect	831	call	multiple	2	P	input	affine	arg2	P	0	264	0	0	264
+32	collect	831	call	multiple	3	N	input	affine	stack	local storage	-472	-48	-472	-472	132
+32	collect	831	call	multiple	4	P	input	affine	arg1	P	0	264	0	0	264
+32	collect	85b	call	collect	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	collect	85b	call	collect	1	P	input	affine	arg1	P	0	264	0	0	264
+32	collect	85b	call	collect	2	P	input	affine	stack	local storage	-472	-48	-328	-328	264
+32	collect	85b	call	collect	5	F	output	affine	arg5	F	0	131	0	0	131
+32	collect	85b	call	collect	6	N	output	affine	arg6	N	0	132	0	0	132
+32	ch_act	967	call	ch_lt	0	N	input	affine	arg2	N	0	132	0	0	132
+32	ch_act	967	call	ch_lt	1	N	input	affine	arg0	ctx.p	576	708	576	576	132
+32	ch_act	af2	call	ch_param	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_act	af2	call	ch_param	1	N	output	affine	stack	local storage	-5528	-48	-3000	-3000	132
+32	ch_act	af2	call	ch_param	2	N	input	affine	stack	local storage	-5528	-48	-980	-980	132
+32	ch_act	b02	call	ch_zero	0	N	input	affine	stack	local storage	-5528	-48	-980	-980	132
+32	ch_act	b10	call	ch_set	0	N	output	affine	stack	local storage	-5528	-48	-1912	-1912	132
+32	ch_act	bc1	call	ch_sqr	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_act	bc1	call	ch_sqr	1	N	output	affine	stack	local storage	-5528	-48	-716	-716	132
+32	ch_act	bc1	call	ch_sqr	2	N	input	affine	stack	local storage	-5528	-48	-3000	-3000	132
+32	ch_act	bd7	call	ch_sub	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_act	bd7	call	ch_sub	1	N	output	affine	stack	local storage	-5528	-48	-716	-716	132
+32	ch_act	bd7	call	ch_sub	2	N	input	affine	stack	local storage	-5528	-48	-716	-716	132
+32	ch_act	bd7	call	ch_sub	3	N	input	affine	arg0	ctx.one	972	1104	972	972	132
+32	ch_act	beb	call	ch_select	0	N	output	affine	stack	local storage	-5528	-48	-848	-848	132
+32	ch_act	beb	call	ch_select	1	N	input	affine	stack	local storage	-5528	-48	-3000	-3000	132
+32	ch_act	bfd	call	ch_select	0	N	output	affine	stack	local storage	-5528	-48	-716	-716	132
+32	ch_act	bfd	call	ch_select	1	N	input	affine	arg0	ctx.one	972	1104	972	972	132
+32	ch_act	c18	call	ch_mul	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_act	c18	call	ch_mul	1	N	output	affine	stack	local storage	-5528	-48	-2456	-2456	132
+32	ch_act	c18	call	ch_mul	2	N	input	affine	stack	local storage	-5528	-48	-980	-980	132
+32	ch_act	c18	call	ch_mul	3	N	input	affine	stack	local storage	-5528	-48	-716	-716	132
+32	ch_act	c36	call	ch_add	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_act	c36	call	ch_add	1	N	output	affine	stack	local storage	-5528	-48	-2456	-2456	132
+32	ch_act	c36	call	ch_add	2	N	input	affine	stack	local storage	-5528	-48	-2456	-2456	132
+32	ch_act	c36	call	ch_add	3	N	input	affine	stack	local storage	-5528	-48	-848	-848	132
+32	ch_act	c53	call	ch_sub	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_act	c53	call	ch_sub	1	N	output	affine	stack	local storage	-5528	-48	-584	-584	132
+32	ch_act	c53	call	ch_sub	2	N	input	affine	stack	local storage	-5528	-48	-1912	-1912	132
+32	ch_act	c53	call	ch_sub	3	N	input	affine	stack	local storage	-5528	-48	-2456	-2456	132
+32	ch_act	d0c	call	ch_mul	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_act	d0c	call	ch_mul	1	N	output	affine	stack	local storage	-5528	-48	-2728	-2728	132
+32	ch_act	d0c	call	ch_mul	2	N	input	affine	stack	local storage	-5528	-48	-2456	-2456	132
+32	ch_act	d0c	call	ch_mul	3	N	input	affine	stack	local storage	-5528	-48	-848	-848	132
+32	ch_act	d1c	call	ch_sqr	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_act	d1c	call	ch_sqr	1	N	output	affine	stack	local storage	-5528	-48	-2184	-2184	132
+32	ch_act	d1c	call	ch_sqr	2	N	input	affine	stack	local storage	-5528	-48	-716	-716	132
+32	ch_act	d2f	call	ch_add	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_act	d2f	call	ch_add	1	N	output	affine	stack	local storage	-5528	-48	-2728	-2728	132
+32	ch_act	d2f	call	ch_add	2	N	input	affine	stack	local storage	-5528	-48	-2728	-2728	132
+32	ch_act	d2f	call	ch_add	3	N	input	affine	stack	local storage	-5528	-48	-2184	-2184	132
+32	ch_act	d45	call	ch_mul	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_act	d45	call	ch_mul	1	N	output	affine	stack	local storage	-5528	-48	-2728	-2728	132
+32	ch_act	d45	call	ch_mul	2	N	input	affine	stack	local storage	-5528	-48	-2728	-2728	132
+32	ch_act	d45	call	ch_mul	3	N	input	affine	stack	local storage	-5528	-48	-848	-848	132
+32	ch_act	d56	call	ch_mul	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_act	d56	call	ch_mul	1	N	output	affine	stack	local storage	-5528	-48	-2728	-2728	132
+32	ch_act	d56	call	ch_mul	2	N	input	affine	stack	local storage	-5528	-48	-2728	-2728	132
+32	ch_act	d56	call	ch_mul	3	N	input	affine	stack	local storage	-5528	-48	-716	-716	132
+32	ch_act	d66	call	ch_leg	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_act	d66	call	ch_leg	1	N	input	affine	stack	local storage	-5528	-48	-2728	-2728	132
+32	ch_act	d9c	call	ch_select	0	N	output	affine	stack	local storage	-5528	-48	-848	-848	132
+32	ch_act	d9c	call	ch_select	1	N	input	affine	stack	local storage	-5528	-48	-584	-584	132
+32	ch_act	db6	call	ch_select	0	N	output	affine	stack	local storage	-5528	-48	-584	-584	132
+32	ch_act	db6	call	ch_select	1	N	input	affine	stack	local storage	-5528	-48	-1640	-1640	132
+32	ch_act	dd9	call	ch_add	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_act	dd9	call	ch_add	1	N	output	affine	stack	local storage	-5528	-48	-320	-320	132
+32	ch_act	dd9	call	ch_add	2	N	input	affine	stack	local storage	-5528	-48	-980	-980	132
+32	ch_act	dd9	call	ch_add	3	N	input	affine	arg0	ctx.two	1104	1236	1104	1104	132
+32	ch_act	de7	call	ch_half	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_act	de7	call	ch_half	1	N	output	affine	stack	local storage	-5528	-48	-320	-320	132
+32	ch_act	de7	call	ch_half	2	N	input	affine	stack	local storage	-5528	-48	-320	-320	132
+32	ch_act	df5	call	ch_half	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_act	df5	call	ch_half	1	N	output	affine	stack	local storage	-5528	-48	-320	-320	132
+32	ch_act	df5	call	ch_half	2	N	input	affine	stack	local storage	-5528	-48	-320	-320	132
+32	ch_act	e9d	call	ch_set	0	N	output	affine	stack	local storage	-5528	-48	-5528	-5528	132
+32	ch_act	f7c	call	ch_scale	0	N	output	affine	stack	local storage	-5528	-48	-5528	-5528	132
+32	ch_act	f88	call	ch_div	0	N	output	affine	stack	local storage	-5528	-48	-5384	-5384	132
+32	ch_act	fbb	call	multiple	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_act	fbb	call	multiple	1	P	output	affine	stack	local storage	-5528	-48	-848	-848	264
+32	ch_act	fbb	call	multiple	2	P	input	affine	stack	local storage	-5528	-48	-848	-848	264
+32	ch_act	fbb	call	multiple	3	N	input	affine	stack	local storage	-5528	-48	-5384	-5384	132
+32	ch_act	fbb	call	multiple	4	P	input	affine	stack	local storage	-5528	-48	-320	-320	264
+32	ch_act	fd4	call	multiple	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_act	fd4	call	multiple	1	P	output	affine	stack	local storage	-5528	-48	-584	-584	264
+32	ch_act	fd4	call	multiple	2	P	input	affine	stack	local storage	-5528	-48	-584	-584	264
+32	ch_act	fd4	call	multiple	3	N	input	affine	stack	local storage	-5528	-48	-5384	-5384	132
+32	ch_act	fd4	call	multiple	4	P	input	affine	stack	local storage	-5528	-48	-320	-320	264
+32	ch_act	10f5	call	ch_div	0	N	output	affine	stack	local storage	-5528	-48	-5528	-5528	132
+32	ch_act	1160	call	ch_select	0	N	output	affine	stack	local storage	-5528	-48	-4088	-4088	132
+32	ch_act	1160	call	ch_select	1	N	input	affine	stack	local storage	-5528	-48	-584	-584	132
+32	ch_act	1178	call	ch_select	0	N	output	affine	stack	local storage	-5528	-48	-3956	-3956	132
+32	ch_act	1178	call	ch_select	1	N	input	affine	stack	local storage	-5528	-48	-452	-452	132
+32	ch_act	1199	call	multiple	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_act	1199	call	multiple	1	P	output	affine	stack	local storage	-5528	-48	-4088	-4088	264
+32	ch_act	1199	call	multiple	2	P	input	affine	stack	local storage	-5528	-48	-4088	-4088	264
+32	ch_act	1199	call	multiple	3	N	input	affine	stack	local storage	-5528	-48	-5528	-5528	132
+32	ch_act	1199	call	multiple	4	P	input	affine	stack	local storage	-5528	-48	-320	-320	264
+32	ch_act	11b0	call	ch_set	0	N	output	affine	stack	local storage	-5528	-48	-5240	-5240	132
+32	ch_act	11df	call	multiple	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_act	11df	call	multiple	1	P	output	affine	stack	local storage	-5528	-48	-848	-848	264
+32	ch_act	11df	call	multiple	2	P	input	affine	stack	local storage	-5528	-48	-848	-848	264
+32	ch_act	11df	call	multiple	3	N	input	affine	stack	local storage	-5528	-48	-5240	-5240	132
+32	ch_act	11df	call	multiple	4	P	input	affine	stack	local storage	-5528	-48	-320	-320	264
+32	ch_act	120d	call	multiple	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_act	120d	call	multiple	1	P	output	affine	stack	local storage	-5528	-48	-584	-584	264
+32	ch_act	120d	call	multiple	2	P	input	affine	stack	local storage	-5528	-48	-584	-584	264
+32	ch_act	120d	call	multiple	3	N	input	affine	stack	local storage	-5528	-48	-5240	-5240	132
+32	ch_act	120d	call	multiple	4	P	input	affine	stack	local storage	-5528	-48	-320	-320	264
+32	ch_act	1415	call	ch_add	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_act	1415	call	ch_add	1	N	output	paired	stack	plus	-2184	-1920	-2184	-2052	132
+32	ch_act	1415	call	ch_add	2	N	input	loop	stack	point array	-1640	-1112	-1640	-1376	132
+32	ch_act	1415	call	ch_add	3	N	input	loop	stack	point array	-1640	-1112	-1508	-1244	132
+32	ch_act	143a	call	ch_sub	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_act	143a	call	ch_sub	1	N	output	paired	stack	minus	-1912	-1648	-1912	-1780	132
+32	ch_act	143a	call	ch_sub	2	N	input	loop	stack	point array	-1640	-1112	-1640	-1376	132
+32	ch_act	143a	call	ch_sub	3	N	input	loop	stack	point array	-1640	-1112	-1508	-1244	132
+32	ch_act	151d	call	ch_sub	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_act	151d	call	ch_sub	1	N	output	affine	stack	local storage	-5528	-48	-4808	-4808	132
+32	ch_act	151d	call	ch_sub	2	N	input	affine	stack	local storage	-5528	-48	-3272	-3272	132
+32	ch_act	151d	call	ch_sub	3	N	input	affine	stack	local storage	-5528	-48	-3140	-3140	132
+32	ch_act	153b	call	ch_add	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_act	153b	call	ch_add	1	N	output	affine	stack	local storage	-5528	-48	-4664	-4664	132
+32	ch_act	153b	call	ch_add	2	N	input	affine	stack	local storage	-5528	-48	-3272	-3272	132
+32	ch_act	153b	call	ch_add	3	N	input	affine	stack	local storage	-5528	-48	-3140	-3140	132
+32	ch_act	1556	call	ch_mul	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_act	1556	call	ch_mul	1	N	output	affine	stack	local storage	-5528	-48	-5096	-5096	132
+32	ch_act	1556	call	ch_mul	2	N	input	affine	stack	local storage	-5528	-48	-5096	-5096	132
+32	ch_act	1556	call	ch_mul	3	N	input	affine	stack	local storage	-5528	-48	-4808	-4808	132
+32	ch_act	156b	call	ch_mul	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_act	156b	call	ch_mul	1	N	output	affine	stack	local storage	-5528	-48	-4952	-4952	132
+32	ch_act	156b	call	ch_mul	2	N	input	affine	stack	local storage	-5528	-48	-4952	-4952	132
+32	ch_act	156b	call	ch_mul	3	N	input	affine	stack	local storage	-5528	-48	-4664	-4664	132
+32	ch_act	1584	call	ch_mul	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_act	1584	call	ch_mul	1	N	output	affine	stack	local storage	-5528	-48	-4520	-4520	132
+32	ch_act	1584	call	ch_mul	2	N	input	loop	stack	plus	-2184	-1920	-2184	-2052	132
+32	ch_act	1584	call	ch_mul	3	N	input	affine	stack	local storage	-5528	-48	-4808	-4808	132
+32	ch_act	159d	call	ch_mul	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_act	159d	call	ch_mul	1	N	output	affine	stack	local storage	-5528	-48	-4376	-4376	132
+32	ch_act	159d	call	ch_mul	2	N	input	loop	stack	minus	-1912	-1648	-1912	-1780	132
+32	ch_act	159d	call	ch_mul	3	N	input	affine	stack	local storage	-5528	-48	-4664	-4664	132
+32	ch_act	15ae	call	ch_add	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_act	15ae	call	ch_add	1	N	output	affine	stack	local storage	-5528	-48	-4232	-4232	132
+32	ch_act	15ae	call	ch_add	2	N	input	affine	stack	local storage	-5528	-48	-4520	-4520	132
+32	ch_act	15ae	call	ch_add	3	N	input	affine	stack	local storage	-5528	-48	-4376	-4376	132
+32	ch_act	15c5	call	ch_mul	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_act	15c5	call	ch_mul	1	N	output	loop	stack	numerator	-2728	-2464	-2728	-2596	132
+32	ch_act	15c5	call	ch_mul	2	N	input	loop	stack	numerator	-2728	-2464	-2728	-2596	132
+32	ch_act	15c5	call	ch_mul	3	N	input	affine	stack	local storage	-5528	-48	-4232	-4232	132
+32	ch_act	15d6	call	ch_sub	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_act	15d6	call	ch_sub	1	N	output	affine	stack	local storage	-5528	-48	-4232	-4232	132
+32	ch_act	15d6	call	ch_sub	2	N	input	affine	stack	local storage	-5528	-48	-4520	-4520	132
+32	ch_act	15d6	call	ch_sub	3	N	input	affine	stack	local storage	-5528	-48	-4376	-4376	132
+32	ch_act	15f0	call	ch_mul	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_act	15f0	call	ch_mul	1	N	output	loop	stack	denominator	-2456	-2192	-2456	-2324	132
+32	ch_act	15f0	call	ch_mul	2	N	input	loop	stack	denominator	-2456	-2192	-2456	-2324	132
+32	ch_act	15f0	call	ch_mul	3	N	input	affine	stack	local storage	-5528	-48	-4232	-4232	132
+32	ch_act	1622	call	twice	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_act	1622	call	twice	1	P	output	affine	stack	local storage	-5528	-48	-3000	-3000	264
+32	ch_act	1622	call	twice	2	P	input	affine	stack	local storage	-5528	-48	-4088	-4088	264
+32	ch_act	1622	call	twice	3	P	input	affine	stack	local storage	-5528	-48	-3816	-3816	264
+32	ch_act	1678	call	ch_sub	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_act	1678	call	ch_sub	1	N	output	affine	stack	local storage	-5528	-48	-4808	-4808	132
+32	ch_act	1678	call	ch_sub	2	N	input	affine	stack	local storage	-5528	-48	-3272	-3272	132
+32	ch_act	1678	call	ch_sub	3	N	input	affine	stack	local storage	-5528	-48	-3140	-3140	132
+32	ch_act	1690	call	ch_add	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_act	1690	call	ch_add	1	N	output	affine	stack	local storage	-5528	-48	-4664	-4664	132
+32	ch_act	1690	call	ch_add	2	N	input	affine	stack	local storage	-5528	-48	-3272	-3272	132
+32	ch_act	1690	call	ch_add	3	N	input	affine	stack	local storage	-5528	-48	-3140	-3140	132
+32	ch_act	16a5	call	ch_mul	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_act	16a5	call	ch_mul	1	N	output	affine	stack	local storage	-5528	-48	-5096	-5096	132
+32	ch_act	16a5	call	ch_mul	2	N	input	affine	stack	local storage	-5528	-48	-5096	-5096	132
+32	ch_act	16a5	call	ch_mul	3	N	input	affine	stack	local storage	-5528	-48	-4808	-4808	132
+32	ch_act	16ba	call	ch_mul	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_act	16ba	call	ch_mul	1	N	output	affine	stack	local storage	-5528	-48	-4952	-4952	132
+32	ch_act	16ba	call	ch_mul	2	N	input	affine	stack	local storage	-5528	-48	-4952	-4952	132
+32	ch_act	16ba	call	ch_mul	3	N	input	affine	stack	local storage	-5528	-48	-4664	-4664	132
+32	ch_act	16d3	call	ch_mul	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_act	16d3	call	ch_mul	1	N	output	affine	stack	local storage	-5528	-48	-4520	-4520	132
+32	ch_act	16d3	call	ch_mul	2	N	input	loop	stack	plus	-2184	-1920	-2184	-2052	132
+32	ch_act	16d3	call	ch_mul	3	N	input	affine	stack	local storage	-5528	-48	-4808	-4808	132
+32	ch_act	16ec	call	ch_mul	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_act	16ec	call	ch_mul	1	N	output	affine	stack	local storage	-5528	-48	-4376	-4376	132
+32	ch_act	16ec	call	ch_mul	2	N	input	loop	stack	minus	-1912	-1648	-1912	-1780	132
+32	ch_act	16ec	call	ch_mul	3	N	input	affine	stack	local storage	-5528	-48	-4664	-4664	132
+32	ch_act	16fd	call	ch_add	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_act	16fd	call	ch_add	1	N	output	affine	stack	local storage	-5528	-48	-4232	-4232	132
+32	ch_act	16fd	call	ch_add	2	N	input	affine	stack	local storage	-5528	-48	-4520	-4520	132
+32	ch_act	16fd	call	ch_add	3	N	input	affine	stack	local storage	-5528	-48	-4376	-4376	132
+32	ch_act	1714	call	ch_mul	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_act	1714	call	ch_mul	1	N	output	loop	stack	numerator	-2728	-2464	-2728	-2596	132
+32	ch_act	1714	call	ch_mul	2	N	input	loop	stack	numerator	-2728	-2464	-2728	-2596	132
+32	ch_act	1714	call	ch_mul	3	N	input	affine	stack	local storage	-5528	-48	-4232	-4232	132
+32	ch_act	1725	call	ch_sub	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_act	1725	call	ch_sub	1	N	output	affine	stack	local storage	-5528	-48	-4232	-4232	132
+32	ch_act	1725	call	ch_sub	2	N	input	affine	stack	local storage	-5528	-48	-4520	-4520	132
+32	ch_act	1725	call	ch_sub	3	N	input	affine	stack	local storage	-5528	-48	-4376	-4376	132
+32	ch_act	1743	call	ch_mul	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_act	1743	call	ch_mul	1	N	output	loop	stack	denominator	-2456	-2192	-2456	-2324	132
+32	ch_act	1743	call	ch_mul	2	N	input	loop	stack	denominator	-2456	-2192	-2456	-2324	132
+32	ch_act	1743	call	ch_mul	3	N	input	affine	stack	local storage	-5528	-48	-4232	-4232	132
+32	ch_act	1778	call	differential	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_act	1778	call	differential	1	P	output	affine	stack	local storage	-5528	-48	-3000	-3000	264
+32	ch_act	1778	call	differential	2	P	input	affine	stack	local storage	-5528	-48	-3272	-3272	264
+32	ch_act	1778	call	differential	3	P	input	affine	stack	local storage	-5528	-48	-4088	-4088	264
+32	ch_act	1778	call	differential	4	P	input	affine	stack	local storage	-5528	-48	-3544	-3544	264
+32	ch_act	17c9	call	ch_sub	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_act	17c9	call	ch_sub	1	N	output	affine	stack	local storage	-5528	-48	-4232	-4232	132
+32	ch_act	17c9	call	ch_sub	2	N	input	affine	stack	local storage	-5528	-48	-3816	-3816	132
+32	ch_act	17c9	call	ch_sub	3	N	input	affine	stack	local storage	-5528	-48	-3684	-3684	132
+32	ch_act	17ea	call	ratio_term	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_act	17ea	call	ratio_term	1	N	output	affine	stack	local storage	-5528	-48	-4808	-4808	132
+32	ch_act	17ea	call	ratio_term	2	N	input	affine	stack	local storage	-5528	-48	-4232	-4232	132
+32	ch_act	17ea	call	ratio_term	4	N	input	affine	stack	local storage	-5528	-48	-5096	-5096	132
+32	ch_act	1804	call	ratio_term	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_act	1804	call	ratio_term	1	N	output	affine	stack	local storage	-5528	-48	-4664	-4664	132
+32	ch_act	1804	call	ratio_term	2	N	input	affine	stack	local storage	-5528	-48	-3816	-3816	132
+32	ch_act	1804	call	ratio_term	4	N	input	affine	stack	local storage	-5528	-48	-4952	-4952	132
+32	ch_act	181c	call	ch_sub	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_act	181c	call	ch_sub	1	N	output	affine	stack	local storage	-5528	-48	-3684	-3684	132
+32	ch_act	181c	call	ch_sub	2	N	input	affine	stack	local storage	-5528	-48	-4664	-4664	132
+32	ch_act	181c	call	ch_sub	3	N	input	affine	stack	local storage	-5528	-48	-4808	-4808	132
+32	ch_act	18e2	call	ch_sqr	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_act	18e2	call	ch_sqr	1	N	output	loop	stack	numerator	-2728	-2464	-2728	-2596	132
+32	ch_act	18e2	call	ch_sqr	2	N	input	loop	stack	numerator	-2728	-2464	-2728	-2596	132
+32	ch_act	18f0	call	ch_sqr	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_act	18f0	call	ch_sqr	1	N	output	loop	stack	denominator	-2456	-2192	-2456	-2324	132
+32	ch_act	18f0	call	ch_sqr	2	N	input	loop	stack	denominator	-2456	-2192	-2456	-2324	132
+32	ch_act	1901	call	ch_mul	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_act	1901	call	ch_mul	1	N	output	loop	stack	point array	-1640	-1112	-1640	-1376	132
+32	ch_act	1901	call	ch_mul	2	N	input	loop	stack	point array	-1640	-1112	-1640	-1376	132
+32	ch_act	1901	call	ch_mul	3	N	input	loop	stack	numerator	-2728	-2464	-2728	-2596	132
+32	ch_act	191d	call	ch_mul	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_act	191d	call	ch_mul	1	N	output	loop	stack	point array	-1640	-1112	-1508	-1244	132
+32	ch_act	191d	call	ch_mul	2	N	input	loop	stack	point array	-1640	-1112	-1508	-1244	132
+32	ch_act	191d	call	ch_mul	3	N	input	loop	stack	denominator	-2456	-2192	-2456	-2324	132
+32	ch_act	193d	call	ch_zero	0	N	input	affine	stack	local storage	-5528	-48	-3956	-3956	132
+32	ch_act	194a	call	ch_zero	0	N	input	affine	stack	local storage	-5528	-48	-4088	-4088	132
+32	ch_act	195c	call	ch_zero	0	N	input	affine	stack	local storage	-5528	-48	-3684	-3684	132
+32	ch_act	1996	call	ch_select	0	N	output	affine	stack	local storage	-5528	-48	-320	-320	132
+32	ch_act	1996	call	ch_select	1	N	input	affine	stack	local storage	-5528	-48	-3816	-3816	132
+32	ch_act	19ad	call	ch_select	0	N	output	affine	stack	local storage	-5528	-48	-188	-188	132
+32	ch_act	19ad	call	ch_select	1	N	input	affine	stack	local storage	-5528	-48	-3684	-3684	132
+32	ch_act	19c4	call	ch_select	0	N	output	affine	stack	local storage	-5528	-48	-848	-848	132
+32	ch_act	19c4	call	ch_select	1	N	input	affine	stack	local storage	-5528	-48	-1640	-1640	132
+32	ch_act	19db	call	ch_select	0	N	output	affine	stack	local storage	-5528	-48	-716	-716	132
+32	ch_act	19db	call	ch_select	1	N	input	affine	stack	local storage	-5528	-48	-1508	-1508	132
+32	ch_act	19f2	call	ch_select	0	N	output	affine	stack	local storage	-5528	-48	-584	-584	132
+32	ch_act	19f2	call	ch_select	1	N	input	affine	stack	local storage	-5528	-48	-1376	-1376	132
+32	ch_act	1a0b	call	ch_select	0	N	output	affine	stack	local storage	-5528	-48	-452	-452	132
+32	ch_act	1a0b	call	ch_select	1	N	input	affine	stack	local storage	-5528	-48	-1244	-1244	132
+32	ch_act	1a86	call	ch_inv	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_act	1a86	call	ch_inv	1	N	output	affine	stack	local storage	-5528	-48	-1640	-1640	132
+32	ch_act	1a86	call	ch_inv	2	N	input	affine	stack	local storage	-5528	-48	-188	-188	132
+32	ch_act	1a9e	call	ch_mul	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_act	1a9e	call	ch_mul	1	N	output	affine	stack	local storage	-5528	-48	-1640	-1640	132
+32	ch_act	1a9e	call	ch_mul	2	N	input	affine	stack	local storage	-5528	-48	-1640	-1640	132
+32	ch_act	1a9e	call	ch_mul	3	N	input	affine	stack	local storage	-5528	-48	-320	-320	132
+32	ch_act	1aaf	call	ch_add	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_act	1aaf	call	ch_add	1	N	output	affine	stack	local storage	-5528	-48	-1640	-1640	132
+32	ch_act	1aaf	call	ch_add	2	N	input	affine	stack	local storage	-5528	-48	-1640	-1640	132
+32	ch_act	1aaf	call	ch_add	3	N	input	affine	stack	local storage	-5528	-48	-1640	-1640	132
+32	ch_act	1ac0	call	ch_add	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_act	1ac0	call	ch_add	1	N	output	affine	stack	local storage	-5528	-48	-1640	-1640	132
+32	ch_act	1ac0	call	ch_add	2	N	input	affine	stack	local storage	-5528	-48	-1640	-1640	132
+32	ch_act	1ac0	call	ch_add	3	N	input	affine	stack	local storage	-5528	-48	-1640	-1640	132
+32	ch_act	1adb	call	ch_sub	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_act	1adb	call	ch_sub	1	N	output	affine	stack	local storage	-5528	-48	-980	-980	132
+32	ch_act	1adb	call	ch_sub	2	N	input	affine	stack	local storage	-5528	-48	-1640	-1640	132
+32	ch_act	1adb	call	ch_sub	3	N	input	affine	arg0	ctx.two	1104	1236	1104	1104	132
+32	ch_act	1f82	call	ch_set	0	N	output	affine	stack	local storage	-5528	-48	-1640	-1640	132
+32	ch_act	1f9f	call	ch_select	0	N	output	affine	stack	local storage	-5528	-48	-980	-980	132
+32	ch_act	1f9f	call	ch_select	1	N	input	affine	stack	local storage	-5528	-48	-1640	-1640	132
+32	ch_act	205c	call	multiple	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_act	205c	call	multiple	1	P	output	affine	stack	local storage	-5528	-48	-848	-848	264
+32	ch_act	205c	call	multiple	2	P	input	affine	stack	local storage	-5528	-48	-848	-848	264
+32	ch_act	205c	call	multiple	3	N	input	affine	stack	local storage	-5528	-48	-5384	-5384	132
+32	ch_act	205c	call	multiple	4	P	input	affine	stack	local storage	-5528	-48	-320	-320	264
+32	ch_act	2075	call	multiple	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_act	2075	call	multiple	1	P	output	affine	stack	local storage	-5528	-48	-584	-584	264
+32	ch_act	2075	call	multiple	2	P	input	affine	stack	local storage	-5528	-48	-584	-584	264
+32	ch_act	2075	call	multiple	3	N	input	affine	stack	local storage	-5528	-48	-5384	-5384	132
+32	ch_act	2075	call	multiple	4	P	input	affine	stack	local storage	-5528	-48	-320	-320	264
+32	ch_valid	2161	call	ch_cmp	0	N	input	affine	arg1	N	0	132	0	0	132
+32	ch_valid	2161	call	ch_cmp	1	N	input	affine	arg0	ctx.p	576	708	576	576	132
+32	ch_valid	2198	call	ch_sqr	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_valid	2198	call	ch_sqr	1	N	output	affine	stack	local storage	-1832	-48	-1688	-1688	132
+32	ch_valid	2198	call	ch_sqr	2	N	input	affine	arg1	N	0	132	0	0	132
+32	ch_valid	21a9	call	ch_sub	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_valid	21a9	call	ch_sub	1	N	output	affine	stack	local storage	-1832	-48	-1688	-1688	132
+32	ch_valid	21a9	call	ch_sub	2	N	input	affine	stack	local storage	-1832	-48	-1688	-1688	132
+32	ch_valid	21a9	call	ch_sub	3	N	input	affine	arg0	ctx.two	1104	1236	1104	1104	132
+32	ch_valid	21ba	call	ch_sub	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_valid	21ba	call	ch_sub	1	N	output	affine	stack	local storage	-1832	-48	-1688	-1688	132
+32	ch_valid	21ba	call	ch_sub	2	N	input	affine	stack	local storage	-1832	-48	-1688	-1688	132
+32	ch_valid	21ba	call	ch_sub	3	N	input	affine	arg0	ctx.two	1104	1236	1104	1104	132
+32	ch_valid	21c5	call	ch_leg	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_valid	21c5	call	ch_leg	1	N	input	affine	stack	local storage	-1832	-48	-1688	-1688	132
+32	ch_valid	21e3	call	ch_add	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_valid	21e3	call	ch_add	1	N	output	affine	stack	local storage	-1832	-48	-856	-856	132
+32	ch_valid	21e3	call	ch_add	2	N	input	affine	arg1	N	0	132	0	0	132
+32	ch_valid	21e3	call	ch_add	3	N	input	affine	arg0	ctx.two	1104	1236	1104	1104	132
+32	ch_valid	21f1	call	ch_half	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_valid	21f1	call	ch_half	1	N	output	affine	stack	local storage	-1832	-48	-856	-856	132
+32	ch_valid	21f1	call	ch_half	2	N	input	affine	stack	local storage	-1832	-48	-856	-856	132
+32	ch_valid	21ff	call	ch_half	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_valid	21ff	call	ch_half	1	N	output	affine	stack	local storage	-1832	-48	-856	-856	132
+32	ch_valid	21ff	call	ch_half	2	N	input	affine	stack	local storage	-1832	-48	-856	-856	132
+32	ch_valid	22c5	call	ch_set	0	N	output	affine	stack	local storage	-1832	-48	-1544	-1544	132
+32	ch_valid	2405	call	ch_zero	0	N	input	affine	stack	local storage	-1832	-48	-1400	-1400	132
+32	ch_valid	242b	call	multiple	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_valid	242b	call	multiple	1	P	output	affine	stack	local storage	-1832	-48	-1128	-1128	264
+32	ch_valid	242b	call	multiple	2	P	input	affine	stack	local storage	-1832	-48	-1400	-1400	264
+32	ch_valid	242b	call	multiple	3	N	input	affine	arg0	ctx.order	708	840	708	708	132
+32	ch_valid	242b	call	multiple	4	P	input	affine	stack	local storage	-1832	-48	-856	-856	264
+32	ch_valid	2440	call	ch_zero	0	N	input	affine	stack	local storage	-1832	-48	-996	-996	132
+32	ch_valid	24eb	call	ch_scale	0	N	output	affine	stack	local storage	-1832	-48	-1688	-1688	132
+32	ch_valid	24ff	call	multiple	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_valid	24ff	call	multiple	1	P	output	affine	stack	local storage	-1832	-48	-1128	-1128	264
+32	ch_valid	24ff	call	multiple	2	P	input	affine	stack	local storage	-1832	-48	-1400	-1400	264
+32	ch_valid	24ff	call	multiple	3	N	input	affine	stack	local storage	-1832	-48	-1688	-1688	132
+32	ch_valid	24ff	call	multiple	4	P	input	affine	stack	local storage	-1832	-48	-856	-856	264
+32	ch_valid	2580	call	collect	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_valid	2580	call	collect	1	P	input	affine	stack	local storage	-1832	-48	-856	-856	264
+32	ch_valid	2580	call	collect	2	P	input	affine	stack	local storage	-1832	-48	-1128	-1128	264
+32	ch_valid	2580	call	collect	5	F	output	affine	stack	local storage	-1832	-48	-1832	-1832	131
+32	ch_valid	2580	call	collect	6	N	output	affine	stack	local storage	-1832	-48	-1544	-1544	132
+32	ch_valid	259b	call	ch_add	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_valid	259b	call	ch_add	1	N	output	affine	stack	local storage	-1832	-48	-1400	-1400	132
+32	ch_valid	259b	call	ch_add	2	N	input	affine	stack	local storage	-1832	-48	-1400	-1400	132
+32	ch_valid	259b	call	ch_add	3	N	input	affine	arg0	ctx.one	972	1104	972	972	132
+32	ch_param	69	call	ch_bits	0	N	input	affine	arg0	ctx.p	576	708	576	576	132
+32	ch_param	90	call	ch_norm	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_param	90	call	ch_norm	1	N	output	affine	stack	local storage	-504	-48	-360	-360	132
+32	ch_param	90	call	ch_norm	2	N	input	affine	arg2	N	0	132	0	0	132
+32	ch_param	a3	call	ch_write	2	N	input	affine	stack	local storage	-504	-48	-360	-360	132
+32	ch_param	f2	call	ch_read	0	N	output	affine	arg1	N	0	132	0	0	132
+32	ch_param	ff	call	ch_set	0	N	output	affine	stack	local storage	-504	-48	-360	-360	132
+32	ch_param	10a	call	ch_lt	0	N	input	affine	arg1	N	0	132	0	0	132
+32	ch_param	10a	call	ch_lt	1	N	input	affine	stack	local storage	-504	-48	-360	-360	132
+32	ch_param	117	call	ch_select	0	N	output	affine	arg1	N	0	132	0	0	132
+32	ch_param	117	call	ch_select	1	N	input	affine	stack	local storage	-504	-48	-360	-360	132
+32	ch_param	125	call	ch_mont	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_param	125	call	ch_mont	1	N	output	affine	arg1	N	0	132	0	0	132
+32	ch_param	125	call	ch_mont	2	N	input	affine	arg1	N	0	132	0	0	132
+32	power	12fc	call	ch_mul	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	power	12fc	call	ch_mul	1	N	output	affine	stack	local storage	-200	-48	-200	-200	132
+32	power	12fc	call	ch_mul	2	N	input	affine	stack	local storage	-200	-48	-200	-200	132
+32	power	12fc	call	ch_mul	3	N	input	affine	stack	local storage	-200	-48	-200	-200	132
+32	power	139c	call	ch_mul	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	power	139c	call	ch_mul	1	N	output	affine	stack	local storage	-200	-48	-200	-200	132
+32	power	139c	call	ch_mul	2	N	input	affine	stack	local storage	-200	-48	-200	-200	132
+32	power	139c	call	ch_mul	3	N	input	affine	arg2	N	0	132	0	0	132
+32	ch_sqr	13c3	tail	ch_mul	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_sqr	13c3	tail	ch_mul	1	N	output	affine	arg1	N	0	132	0	0	132
+32	ch_sqr	13c3	tail	ch_mul	2	N	input	affine	arg2	N	0	132	0	0	132
+32	ch_sqr	13c3	tail	ch_mul	3	N	input	affine	arg2	N	0	132	0	0	132
+32	ch_mont	13d7	tail	ch_mul	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_mont	13d7	tail	ch_mul	1	N	output	affine	arg1	N	0	132	0	0	132
+32	ch_mont	13d7	tail	ch_mul	2	N	input	affine	arg2	N	0	132	0	0	132
+32	ch_mont	13d7	tail	ch_mul	3	N	input	affine	arg0	ctx.rr	1236	1368	1236	1236	132
+32	ch_norm	1410	call	ch_mul	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_norm	1410	call	ch_mul	1	N	output	affine	arg1	N	0	132	0	0	132
+32	ch_norm	1410	call	ch_mul	2	N	input	affine	arg2	N	0	132	0	0	132
+32	ch_norm	1410	call	ch_mul	3	N	input	affine	stack	local storage	-152	0	-152	-152	132
+32	ch_inv	15b0	call	power	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_inv	15b0	call	power	1	N	output	affine	arg1	N	0	132	0	0	132
+32	ch_inv	15b0	call	power	2	N	input	affine	arg2	N	0	132	0	0	132
+32	ch_inv	15b0	call	power	3	N	input	affine	stack	local storage	-168	-16	-168	-168	132
+32	ch_leg	1679	call	power	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_leg	1679	call	power	1	N	output	affine	stack	local storage	-312	-24	-168	-168	132
+32	ch_leg	1679	call	power	2	N	input	affine	arg1	N	0	132	0	0	132
+32	ch_leg	1679	call	power	3	N	input	affine	stack	local storage	-312	-24	-312	-312	132
+32	ch_init	20e3	call	ch_add	0	C	input	affine	arg0	context	0	1376	0	0	1376
+32	ch_init	20e3	call	ch_add	1	N	output	affine	arg0	ctx.two	1104	1236	1104	1104	132
+32	ch_init	20e3	call	ch_add	2	N	input	affine	stack	local storage	-360	-48	-344	-344	132
+32	ch_init	20e3	call	ch_add	3	N	input	affine	stack	local storage	-360	-48	-344	-344	132
+32	ch_shake	edb	call	permute	0	L	output	affine	stack	local storage	-456	-48	-456	-456	400
+32	ch_shake	f9d	call	permute	0	L	output	affine	stack	local storage	-456	-48	-456	-456	400
+16	append	3b	call	ch_write	2	N	input	affine	arg0	ctx.half	836	966	836	836	130
+16	append	5c	call	ch_write	2	N	input	affine	arg3	N	0	130	0	0	130
+16	pop	1c2	call	ch_set	0	N	output	affine	arg3	N	0	130	0	0	130
+16	pop	22a	call	ch_iadd	0	N	output	affine	stack	local storage	-344	-48	-344	-344	130
+16	pop	22a	call	ch_iadd	1	N	input	affine	arg3	N	0	130	0	0	130
+16	pop	22a	call	ch_iadd	2	N	input	affine	arg3	N	0	130	0	0	130
+16	pop	244	call	ch_lt	0	N	input	affine	stack	local storage	-344	-48	-344	-344	130
+16	pop	244	call	ch_lt	1	N	input	affine	arg0	ctx.half	836	966	836	836	130
+16	pop	256	call	ch_isub	0	N	output	affine	stack	local storage	-344	-48	-200	-200	130
+16	pop	256	call	ch_isub	1	N	input	affine	stack	local storage	-344	-48	-344	-344	130
+16	pop	256	call	ch_isub	2	N	input	affine	arg0	ctx.half	836	966	836	836	130
+16	pop	263	call	ch_select	0	N	output	affine	stack	local storage	-344	-48	-344	-344	130
+16	pop	263	call	ch_select	1	N	input	affine	stack	local storage	-344	-48	-200	-200	130
+16	translate	369	call	ch_lt	0	N	input	affine	arg1	N	0	130	0	0	130
+16	translate	369	call	ch_lt	1	N	input	affine	arg2	N	0	130	0	0	130
+16	translate	37e	call	ch_iadd	0	N	output	affine	stack	local storage	-328	-40	-328	-328	130
+16	translate	37e	call	ch_iadd	1	N	input	affine	arg1	N	0	130	0	0	130
+16	translate	37e	call	ch_iadd	2	N	input	affine	arg0	ctx.half	836	966	836	836	130
+16	translate	38c	call	ch_select	0	N	output	affine	arg1	N	0	130	0	0	130
+16	translate	38c	call	ch_select	1	N	input	affine	stack	local storage	-328	-40	-328	-328	130
+16	translate	3a2	call	ch_isub	0	N	output	affine	stack	local storage	-328	-40	-184	-184	130
+16	translate	3a2	call	ch_isub	1	N	input	affine	arg1	N	0	130	0	0	130
+16	translate	3a2	call	ch_isub	2	N	input	affine	arg2	N	0	130	0	0	130
+16	translate	465	call	ch_iadd	0	N	output	affine	stack	local storage	-328	-40	-184	-184	130
+16	translate	465	call	ch_iadd	1	N	input	affine	arg1	N	0	130	0	0	130
+16	translate	465	call	ch_iadd	2	N	input	affine	arg2	N	0	130	0	0	130
+16	translate	473	call	ch_isub	0	N	output	affine	stack	local storage	-328	-40	-328	-328	130
+16	translate	473	call	ch_isub	1	N	input	affine	stack	local storage	-328	-40	-184	-184	130
+16	translate	473	call	ch_isub	2	N	input	affine	arg0	ctx.half	836	966	836	836	130
+16	translate	47e	call	ch_lt	0	N	input	affine	stack	local storage	-328	-40	-184	-184	130
+16	translate	47e	call	ch_lt	1	N	input	affine	arg0	ctx.half	836	966	836	836	130
+16	translate	490	call	ch_select	0	N	output	affine	stack	local storage	-328	-40	-184	-184	130
+16	translate	490	call	ch_select	1	N	input	affine	stack	local storage	-328	-40	-328	-328	130
+16	apply_pad	4e0	call	ch_set	0	N	output	affine	stack	local storage	-984	-48	-840	-840	130
+16	apply_pad	4ee	call	ch_mont	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	apply_pad	4ee	call	ch_mont	1	N	output	affine	stack	local storage	-984	-48	-710	-710	130
+16	apply_pad	4ee	call	ch_mont	2	N	input	affine	arg2	N	0	130	0	0	130
+16	apply_pad	514	call	ch_sub	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	apply_pad	514	call	ch_sub	1	N	output	affine	stack	local storage	-984	-48	-580	-580	130
+16	apply_pad	514	call	ch_sub	2	N	input	affine	stack	local storage	-984	-48	-840	-840	130
+16	apply_pad	514	call	ch_sub	3	N	input	affine	stack	local storage	-984	-48	-710	-710	130
+16	apply_pad	525	call	ch_act	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	apply_pad	525	call	ch_act	1	N	output	affine	stack	local storage	-984	-48	-450	-450	130
+16	apply_pad	525	call	ch_act	2	N	input	affine	stack	local storage	-984	-48	-710	-710	130
+16	apply_pad	525	call	ch_act	3	E	input	affine	arg3	E	0	131	0	0	131
+16	apply_pad	53a	call	ch_act	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	apply_pad	53a	call	ch_act	1	N	output	affine	stack	local storage	-984	-48	-320	-320	130
+16	apply_pad	53a	call	ch_act	2	N	input	affine	stack	local storage	-984	-48	-580	-580	130
+16	apply_pad	53a	call	ch_act	3	E	input	affine	arg3	E	0	131	0	0	131
+16	apply_pad	56a	call	ch_add	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	apply_pad	56a	call	ch_add	1	N	output	affine	stack	local storage	-984	-48	-190	-190	130
+16	apply_pad	56a	call	ch_add	2	N	input	affine	stack	local storage	-984	-48	-450	-450	130
+16	apply_pad	56a	call	ch_add	3	N	input	affine	stack	local storage	-984	-48	-320	-320	130
+16	apply_pad	578	call	ch_half	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	apply_pad	578	call	ch_half	1	N	output	affine	stack	local storage	-984	-48	-190	-190	130
+16	apply_pad	578	call	ch_half	2	N	input	affine	stack	local storage	-984	-48	-190	-190	130
+16	apply_pad	586	call	ch_norm	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	apply_pad	586	call	ch_norm	1	N	output	affine	stack	local storage	-984	-48	-190	-190	130
+16	apply_pad	586	call	ch_norm	2	N	input	affine	stack	local storage	-984	-48	-190	-190	130
+16	apply_pad	5a0	call	ch_isub	0	N	output	affine	stack	local storage	-984	-48	-984	-984	130
+16	apply_pad	5a0	call	ch_isub	1	N	input	affine	arg0	ctx.p	576	706	576	576	130
+16	apply_pad	5a0	call	ch_isub	2	N	input	affine	stack	local storage	-984	-48	-190	-190	130
+16	apply_pad	5ab	call	ch_lt	0	N	input	affine	stack	local storage	-984	-48	-984	-984	130
+16	apply_pad	5ab	call	ch_lt	1	N	input	affine	stack	local storage	-984	-48	-190	-190	130
+16	apply_pad	5b8	call	ch_select	0	N	output	affine	stack	local storage	-984	-48	-190	-190	130
+16	apply_pad	5b8	call	ch_select	1	N	input	affine	stack	local storage	-984	-48	-984	-984	130
+16	apply_pad	5e5	call	translate	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	apply_pad	5e5	call	translate	1	N	output	affine	arg1	component	0	130	0	0	130
+16	apply_pad	5e5	call	translate	2	N	input	affine	stack	local storage	-984	-48	-190	-190	130
+16	apply_pad	5f6	call	ch_sub	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	apply_pad	5f6	call	ch_sub	1	N	output	affine	stack	local storage	-984	-48	-190	-190	130
+16	apply_pad	5f6	call	ch_sub	2	N	input	affine	stack	local storage	-984	-48	-450	-450	130
+16	apply_pad	5f6	call	ch_sub	3	N	input	affine	stack	local storage	-984	-48	-320	-320	130
+16	apply_pad	604	call	ch_half	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	apply_pad	604	call	ch_half	1	N	output	affine	stack	local storage	-984	-48	-190	-190	130
+16	apply_pad	604	call	ch_half	2	N	input	affine	stack	local storage	-984	-48	-190	-190	130
+16	apply_pad	612	call	ch_norm	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	apply_pad	612	call	ch_norm	1	N	output	affine	stack	local storage	-984	-48	-190	-190	130
+16	apply_pad	612	call	ch_norm	2	N	input	affine	stack	local storage	-984	-48	-190	-190	130
+16	apply_pad	622	call	ch_isub	0	N	output	affine	stack	local storage	-984	-48	-984	-984	130
+16	apply_pad	622	call	ch_isub	1	N	input	affine	arg0	ctx.p	576	706	576	576	130
+16	apply_pad	622	call	ch_isub	2	N	input	affine	stack	local storage	-984	-48	-190	-190	130
+16	apply_pad	62d	call	ch_lt	0	N	input	affine	stack	local storage	-984	-48	-984	-984	130
+16	apply_pad	62d	call	ch_lt	1	N	input	affine	stack	local storage	-984	-48	-190	-190	130
+16	apply_pad	63a	call	ch_select	0	N	output	affine	stack	local storage	-984	-48	-190	-190	130
+16	apply_pad	63a	call	ch_select	1	N	input	affine	stack	local storage	-984	-48	-984	-984	130
+16	apply_pad	661	call	translate	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	apply_pad	661	call	translate	1	N	output	affine	arg1	component	130	260	130	130	130
+16	apply_pad	661	call	translate	2	N	input	affine	stack	local storage	-984	-48	-190	-190	130
+16	apply_pad	69c	call	ch_sub	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	apply_pad	69c	call	ch_sub	1	N	output	affine	stack	local storage	-984	-48	-320	-320	130
+16	apply_pad	69c	call	ch_sub	2	N	input	affine	stack	local storage	-984	-48	-840	-840	130
+16	apply_pad	69c	call	ch_sub	3	N	input	affine	stack	local storage	-984	-48	-320	-320	130
+16	encrypt	744	call	ch_write	2	N	input	affine	arg5	component	0	130	0	0	130
+16	encrypt	763	call	append	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	encrypt	763	call	append	3	N	input	affine	arg5	component	130	260	130	130	130
+16	encrypt	8de	call	ch_set	0	N	output	affine	stack	local storage	-1432	-48	-448	-448	130
+16	encrypt	8fc	call	ch_act	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	encrypt	8fc	call	ch_act	1	N	output	affine	stack	local storage	-1432	-48	-448	-448	130
+16	encrypt	8fc	call	ch_act	2	N	input	affine	stack	local storage	-1432	-48	-448	-448	130
+16	encrypt	8fc	call	ch_act	3	E	input	affine	stack	local storage	-1432	-48	-580	-580	131
+16	encrypt	90d	call	ch_norm	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	encrypt	90d	call	ch_norm	1	N	output	affine	stack	local storage	-1432	-48	-448	-448	130
+16	encrypt	90d	call	ch_norm	2	N	input	affine	stack	local storage	-1432	-48	-448	-448	130
+16	encrypt	91f	call	ch_isub	0	N	output	affine	stack	local storage	-1432	-48	-1432	-1432	130
+16	encrypt	91f	call	ch_isub	1	N	input	affine	arg0	ctx.p	576	706	576	576	130
+16	encrypt	91f	call	ch_isub	2	N	input	affine	stack	local storage	-1432	-48	-448	-448	130
+16	encrypt	92a	call	ch_lt	0	N	input	affine	stack	local storage	-1432	-48	-1432	-1432	130
+16	encrypt	92a	call	ch_lt	1	N	input	affine	stack	local storage	-1432	-48	-448	-448	130
+16	encrypt	937	call	ch_select	0	N	output	affine	stack	local storage	-1432	-48	-448	-448	130
+16	encrypt	937	call	ch_select	1	N	input	affine	stack	local storage	-1432	-48	-1432	-1432	130
+16	encrypt	99f	call	apply_pad	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	encrypt	99f	call	apply_pad	1	P	output	affine	stack	local storage	-1432	-48	-318	-318	260
+16	encrypt	99f	call	apply_pad	2	N	input	affine	arg4	N	0	130	0	0	130
+16	encrypt	99f	call	apply_pad	3	E	input	affine	stack	local storage	-1432	-48	-580	-580	131
+16	encrypt	a0c	call	append	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	encrypt	a0c	call	append	3	N	input	affine	stack	local storage	-1432	-48	-448	-448	130
+16	encrypt	a25	call	append	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	encrypt	a25	call	append	3	N	input	affine	stack	local storage	-1432	-48	-318	-318	130
+16	encrypt	a3b	call	append	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	encrypt	a3b	call	append	3	N	input	affine	stack	local storage	-1432	-48	-188	-188	130
+16	ch_keygen	b26	call	ch_init	0	C	output	affine	stack	context	-1416	-56	-1416	-1416	1360
+16	ch_keygen	ce9	call	ch_set	0	N	output	affine	stack	local storage	-2056	-1416	-1554	-1554	130
+16	ch_keygen	cff	call	ch_act	0	C	input	affine	stack	context	-1416	-56	-1416	-1416	1360
+16	ch_keygen	cff	call	ch_act	1	N	output	affine	stack	local storage	-2056	-1416	-1554	-1554	130
+16	ch_keygen	cff	call	ch_act	2	N	input	affine	stack	local storage	-2056	-1416	-1554	-1554	130
+16	ch_keygen	cff	call	ch_act	3	E	input	affine	stack	local storage	-2056	-1416	-1685	-1685	131
+16	ch_keygen	d16	call	ch_norm	0	C	input	affine	stack	context	-1416	-56	-1416	-1416	1360
+16	ch_keygen	d16	call	ch_norm	1	N	output	affine	stack	local storage	-2056	-1416	-1554	-1554	130
+16	ch_keygen	d16	call	ch_norm	2	N	input	affine	stack	local storage	-2056	-1416	-1554	-1554	130
+16	ch_keygen	d29	call	ch_isub	0	N	output	affine	stack	local storage	-2056	-1416	-2024	-2024	130
+16	ch_keygen	d29	call	ch_isub	1	N	input	affine	stack	ctx.p	-840	-710	-840	-840	130
+16	ch_keygen	d29	call	ch_isub	2	N	input	affine	stack	local storage	-2056	-1416	-1554	-1554	130
+16	ch_keygen	d34	call	ch_lt	0	N	input	affine	stack	local storage	-2056	-1416	-2024	-2024	130
+16	ch_keygen	d34	call	ch_lt	1	N	input	affine	stack	local storage	-2056	-1416	-1554	-1554	130
+16	ch_keygen	d41	call	ch_select	0	N	output	affine	stack	local storage	-2056	-1416	-1554	-1554	130
+16	ch_keygen	d41	call	ch_select	1	N	input	affine	stack	local storage	-2056	-1416	-2024	-2024	130
+16	ch_keygen	d6f	call	ch_zero	0	N	input	affine	stack	local storage	-2056	-1416	-1554	-1554	130
+16	ch_keygen	d96	call	ch_write	2	N	input	affine	stack	local storage	-2056	-1416	-1554	-1554	130
+16	ch_encaps	fb2	call	ch_init	0	C	output	affine	stack	context	-1416	-56	-1416	-1416	1360
+16	ch_encaps	1060	call	ch_read	0	N	output	affine	stack	local storage	-2808	-1416	-2792	-2792	130
+16	ch_encaps	1068	call	ch_zero	0	N	input	affine	stack	local storage	-2808	-1416	-2792	-2792	130
+16	ch_encaps	1083	call	ch_cmp	0	N	input	affine	stack	local storage	-2808	-1416	-2792	-2792	130
+16	ch_encaps	1083	call	ch_cmp	1	N	input	affine	stack	ctx.half	-580	-450	-580	-580	130
+16	ch_encaps	10a6	call	ch_mont	0	C	input	affine	stack	context	-1416	-56	-1416	-1416	1360
+16	ch_encaps	10a6	call	ch_mont	1	N	output	affine	stack	local storage	-2808	-1416	-2648	-2648	130
+16	ch_encaps	10a6	call	ch_mont	2	N	input	affine	stack	local storage	-2808	-1416	-2792	-2792	130
+16	ch_encaps	10b1	call	ch_valid	0	C	input	affine	stack	context	-1416	-56	-1416	-1416	1360
+16	ch_encaps	10b1	call	ch_valid	1	N	input	affine	stack	local storage	-2808	-1416	-2648	-2648	130
+16	ch_encaps	10ef	call	ch_write	2	N	input	affine	stack	ctx.half	-580	-450	-580	-580	130
+16	ch_encaps	1109	call	ch_set	0	N	output	affine	stack	local storage	-2808	-1416	-1688	-1688	130
+16	ch_encaps	111a	call	append	0	C	input	affine	stack	context	-1416	-56	-1416	-1416	1360
+16	ch_encaps	111a	call	append	3	N	input	affine	stack	local storage	-2808	-1416	-1688	-1688	130
+16	ch_encaps	1281	call	pop	0	C	input	affine	stack	context	-1416	-56	-1416	-1416	1360
+16	ch_encaps	1281	call	pop	3	N	output	affine	stack	local storage	-2808	-1416	-1558	-1558	130
+16	ch_encaps	12a1	call	ch_read	0	N	output	affine	stack	local storage	-2808	-1416	-1688	-1688	130
+16	ch_encaps	12df	call	encrypt	0	C	input	affine	stack	context	-1416	-56	-1416	-1416	1360
+16	ch_encaps	12df	call	encrypt	2	K	output	affine	arg3	K	0	32	0	0	32
+16	ch_encaps	12df	call	encrypt	4	N	input	affine	stack	local storage	-2808	-1416	-2792	-2792	130
+16	ch_encaps	12df	call	encrypt	5	P	input	affine	stack	local storage	-2808	-1416	-1688	-1688	260
+16	ch_decaps	14a6	call	ch_init	0	C	output	affine	stack	context	-1416	-56	-1416	-1416	1360
+16	ch_decaps	1534	call	pop	0	C	input	affine	stack	context	-1416	-56	-1416	-1416	1360
+16	ch_decaps	1534	call	pop	3	N	output	affine	stack	local storage	-3352	-1416	-1548	-1548	130
+16	ch_decaps	1552	call	pop	0	C	input	affine	stack	context	-1416	-56	-1416	-1416	1360
+16	ch_decaps	1552	call	pop	3	N	output	affine	stack	local storage	-3352	-1416	-1678	-1678	130
+16	ch_decaps	1570	call	pop	0	C	input	affine	stack	context	-1416	-56	-1416	-1416	1360
+16	ch_decaps	1570	call	pop	3	N	output	affine	stack	local storage	-3352	-1416	-1808	-1808	130
+16	ch_decaps	177f	call	ch_mont	0	C	input	affine	stack	context	-1416	-56	-1416	-1416	1360
+16	ch_decaps	177f	call	ch_mont	1	N	output	affine	stack	local storage	-3352	-1416	-3352	-3352	130
+16	ch_decaps	177f	call	ch_mont	2	N	input	affine	stack	local storage	-3352	-1416	-1808	-1808	130
+16	ch_decaps	178c	call	ch_valid	0	C	input	affine	stack	context	-1416	-56	-1416	-1416	1360
+16	ch_decaps	178c	call	ch_valid	1	N	input	affine	stack	local storage	-3352	-1416	-3352	-3352	130
+16	ch_decaps	187b	call	ch_set	0	N	output	affine	stack	local storage	-3352	-1416	-1938	-1938	130
+16	ch_decaps	1896	call	ch_act	0	C	input	affine	stack	context	-1416	-56	-1416	-1416	1360
+16	ch_decaps	1896	call	ch_act	1	N	output	affine	stack	local storage	-3352	-1416	-1938	-1938	130
+16	ch_decaps	1896	call	ch_act	2	N	input	affine	stack	local storage	-3352	-1416	-1938	-1938	130
+16	ch_decaps	1896	call	ch_act	3	E	input	affine	stack	local storage	-3352	-1416	-2069	-2069	131
+16	ch_decaps	18a7	call	ch_norm	0	C	input	affine	stack	context	-1416	-56	-1416	-1416	1360
+16	ch_decaps	18a7	call	ch_norm	1	N	output	affine	stack	local storage	-3352	-1416	-1938	-1938	130
+16	ch_decaps	18a7	call	ch_norm	2	N	input	affine	stack	local storage	-3352	-1416	-1938	-1938	130
+16	ch_decaps	18ba	call	ch_isub	0	N	output	affine	stack	local storage	-3352	-1416	-3208	-3208	130
+16	ch_decaps	18ba	call	ch_isub	1	N	input	affine	stack	ctx.p	-840	-710	-840	-840	130
+16	ch_decaps	18ba	call	ch_isub	2	N	input	affine	stack	local storage	-3352	-1416	-1938	-1938	130
+16	ch_decaps	18c5	call	ch_lt	0	N	input	affine	stack	local storage	-3352	-1416	-3208	-3208	130
+16	ch_decaps	18c5	call	ch_lt	1	N	input	affine	stack	local storage	-3352	-1416	-1938	-1938	130
+16	ch_decaps	18d2	call	ch_select	0	N	output	affine	stack	local storage	-3352	-1416	-1938	-1938	130
+16	ch_decaps	18d2	call	ch_select	1	N	input	affine	stack	local storage	-3352	-1416	-3208	-3208	130
+16	ch_decaps	18e7	call	ch_zero	0	N	input	affine	stack	local storage	-3352	-1416	-1938	-1938	130
+16	ch_decaps	1909	call	ch_write	2	N	input	affine	stack	local storage	-3352	-1416	-1938	-1938	130
+16	ch_decaps	1923	call	apply_pad	0	C	input	affine	stack	context	-1416	-56	-1416	-1416	1360
+16	ch_decaps	1923	call	apply_pad	1	P	output	affine	stack	local storage	-3352	-1416	-1678	-1678	260
+16	ch_decaps	1923	call	apply_pad	2	N	input	affine	stack	local storage	-3352	-1416	-1808	-1808	130
+16	ch_decaps	1923	call	apply_pad	3	E	input	affine	stack	local storage	-3352	-1416	-2069	-2069	131
+16	ch_decaps	194c	call	encrypt	0	C	input	affine	stack	context	-1416	-56	-1416	-1416	1360
+16	ch_decaps	194c	call	encrypt	2	K	output	affine	arg1	K	0	32	0	0	32
+16	ch_decaps	194c	call	encrypt	4	N	input	affine	stack	local storage	-3352	-1416	-1938	-1938	130
+16	ch_decaps	194c	call	encrypt	5	P	input	affine	stack	local storage	-3352	-1416	-1678	-1678	260
+16	ratio_term	28	call	ch_sqr	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ratio_term	28	call	ch_sqr	1	N	output	affine	stack	local storage	-328	-40	-184	-184	130
+16	ratio_term	28	call	ch_sqr	2	N	input	affine	arg4	N	0	130	0	0	130
+16	ratio_term	36	call	ch_sqr	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ratio_term	36	call	ch_sqr	1	N	output	affine	stack	local storage	-328	-40	-184	-184	130
+16	ratio_term	36	call	ch_sqr	2	N	input	affine	stack	local storage	-328	-40	-184	-184	130
+16	ratio_term	44	call	ch_sqr	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ratio_term	44	call	ch_sqr	1	N	output	affine	stack	local storage	-328	-40	-184	-184	130
+16	ratio_term	44	call	ch_sqr	2	N	input	affine	stack	local storage	-328	-40	-184	-184	130
+16	ratio_term	b9	call	ch_sqr	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ratio_term	b9	call	ch_sqr	1	N	output	affine	stack	local storage	-328	-40	-328	-328	130
+16	ratio_term	b9	call	ch_sqr	2	N	input	affine	stack	local storage	-328	-40	-328	-328	130
+16	ratio_term	d5	call	ch_mul	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ratio_term	d5	call	ch_mul	1	N	output	affine	stack	local storage	-328	-40	-184	-184	130
+16	ratio_term	d5	call	ch_mul	2	N	input	affine	stack	local storage	-328	-40	-184	-184	130
+16	ratio_term	d5	call	ch_mul	3	N	input	affine	stack	local storage	-328	-40	-328	-328	130
+16	differential	1ba	call	ch_add	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	differential	1ba	call	ch_add	1	N	output	affine	stack	local storage	-488	-48	-488	-488	130
+16	differential	1ba	call	ch_add	2	N	input	affine	arg2	component	0	130	0	0	130
+16	differential	1ba	call	ch_add	3	N	input	affine	arg2	component	130	260	130	130	130
+16	differential	1d7	call	ch_sub	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	differential	1d7	call	ch_sub	1	N	output	affine	stack	local storage	-488	-48	-200	-200	130
+16	differential	1d7	call	ch_sub	2	N	input	affine	arg3	component	0	130	0	0	130
+16	differential	1d7	call	ch_sub	3	N	input	affine	arg3	component	130	260	130	130	130
+16	differential	1e8	call	ch_mul	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	differential	1e8	call	ch_mul	1	N	output	affine	stack	local storage	-488	-48	-488	-488	130
+16	differential	1e8	call	ch_mul	2	N	input	affine	stack	local storage	-488	-48	-488	-488	130
+16	differential	1e8	call	ch_mul	3	N	input	affine	stack	local storage	-488	-48	-200	-200	130
+16	differential	1fd	call	ch_sub	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	differential	1fd	call	ch_sub	1	N	output	affine	stack	local storage	-488	-48	-344	-344	130
+16	differential	1fd	call	ch_sub	2	N	input	affine	arg2	component	0	130	0	0	130
+16	differential	1fd	call	ch_sub	3	N	input	affine	arg2	component	130	260	130	130	130
+16	differential	210	call	ch_add	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	differential	210	call	ch_add	1	N	output	affine	stack	local storage	-488	-48	-200	-200	130
+16	differential	210	call	ch_add	2	N	input	affine	arg3	component	0	130	0	0	130
+16	differential	210	call	ch_add	3	N	input	affine	arg3	component	130	260	130	130	130
+16	differential	221	call	ch_mul	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	differential	221	call	ch_mul	1	N	output	affine	stack	local storage	-488	-48	-344	-344	130
+16	differential	221	call	ch_mul	2	N	input	affine	stack	local storage	-488	-48	-344	-344	130
+16	differential	221	call	ch_mul	3	N	input	affine	stack	local storage	-488	-48	-200	-200	130
+16	differential	232	call	ch_add	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	differential	232	call	ch_add	1	N	output	affine	stack	local storage	-488	-48	-200	-200	130
+16	differential	232	call	ch_add	2	N	input	affine	stack	local storage	-488	-48	-488	-488	130
+16	differential	232	call	ch_add	3	N	input	affine	stack	local storage	-488	-48	-344	-344	130
+16	differential	243	call	ch_sub	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	differential	243	call	ch_sub	1	N	output	affine	stack	local storage	-488	-48	-344	-344	130
+16	differential	243	call	ch_sub	2	N	input	affine	stack	local storage	-488	-48	-488	-488	130
+16	differential	243	call	ch_sub	3	N	input	affine	stack	local storage	-488	-48	-344	-344	130
+16	differential	251	call	ch_sqr	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	differential	251	call	ch_sqr	1	N	output	affine	stack	local storage	-488	-48	-200	-200	130
+16	differential	251	call	ch_sqr	2	N	input	affine	stack	local storage	-488	-48	-200	-200	130
+16	differential	25f	call	ch_sqr	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	differential	25f	call	ch_sqr	1	N	output	affine	stack	local storage	-488	-48	-344	-344	130
+16	differential	25f	call	ch_sqr	2	N	input	affine	stack	local storage	-488	-48	-344	-344	130
+16	differential	278	call	ch_mul	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	differential	278	call	ch_mul	1	N	output	affine	arg1	component	0	130	0	0	130
+16	differential	278	call	ch_mul	2	N	input	affine	arg4	component	130	260	130	130	130
+16	differential	278	call	ch_mul	3	N	input	affine	stack	local storage	-488	-48	-200	-200	130
+16	differential	290	call	ch_mul	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	differential	290	call	ch_mul	1	N	output	affine	arg1	component	130	260	130	130	130
+16	differential	290	call	ch_mul	2	N	input	affine	arg4	component	0	130	0	0	130
+16	differential	290	call	ch_mul	3	N	input	affine	stack	local storage	-488	-48	-344	-344	130
+16	twice	2e9	call	ch_add	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	twice	2e9	call	ch_add	1	N	output	affine	stack	local storage	-632	-48	-632	-632	130
+16	twice	2e9	call	ch_add	2	N	input	affine	arg2	component	0	130	0	0	130
+16	twice	2e9	call	ch_add	3	N	input	affine	arg2	component	130	260	130	130	130
+16	twice	304	call	ch_sub	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	twice	304	call	ch_sub	1	N	output	affine	stack	local storage	-632	-48	-488	-488	130
+16	twice	304	call	ch_sub	2	N	input	affine	arg2	component	0	130	0	0	130
+16	twice	304	call	ch_sub	3	N	input	affine	arg2	component	130	260	130	130	130
+16	twice	312	call	ch_sqr	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	twice	312	call	ch_sqr	1	N	output	affine	stack	local storage	-632	-48	-632	-632	130
+16	twice	312	call	ch_sqr	2	N	input	affine	stack	local storage	-632	-48	-632	-632	130
+16	twice	320	call	ch_sqr	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	twice	320	call	ch_sqr	1	N	output	affine	stack	local storage	-632	-48	-488	-488	130
+16	twice	320	call	ch_sqr	2	N	input	affine	stack	local storage	-632	-48	-488	-488	130
+16	twice	331	call	ch_sub	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	twice	331	call	ch_sub	1	N	output	affine	stack	local storage	-632	-48	-344	-344	130
+16	twice	331	call	ch_sub	2	N	input	affine	stack	local storage	-632	-48	-632	-632	130
+16	twice	331	call	ch_sub	3	N	input	affine	stack	local storage	-632	-48	-488	-488	130
+16	twice	346	call	ch_mul	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	twice	346	call	ch_mul	1	N	output	affine	stack	local storage	-632	-48	-488	-488	130
+16	twice	346	call	ch_mul	2	N	input	affine	stack	local storage	-632	-48	-488	-488	130
+16	twice	346	call	ch_mul	3	N	input	affine	arg3	component	130	260	130	130	130
+16	twice	35f	call	ch_mul	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	twice	35f	call	ch_mul	1	N	output	affine	arg1	component	0	130	0	0	130
+16	twice	35f	call	ch_mul	2	N	input	affine	stack	local storage	-632	-48	-632	-632	130
+16	twice	35f	call	ch_mul	3	N	input	affine	stack	local storage	-632	-48	-488	-488	130
+16	twice	370	call	ch_mul	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	twice	370	call	ch_mul	1	N	output	affine	stack	local storage	-632	-48	-200	-200	130
+16	twice	370	call	ch_mul	2	N	input	affine	stack	local storage	-632	-48	-344	-344	130
+16	twice	370	call	ch_mul	3	N	input	affine	arg3	component	0	130	0	0	130
+16	twice	381	call	ch_add	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	twice	381	call	ch_add	1	N	output	affine	stack	local storage	-632	-48	-200	-200	130
+16	twice	381	call	ch_add	2	N	input	affine	stack	local storage	-632	-48	-200	-200	130
+16	twice	381	call	ch_add	3	N	input	affine	stack	local storage	-632	-48	-488	-488	130
+16	twice	397	call	ch_mul	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	twice	397	call	ch_mul	1	N	output	affine	arg1	component	130	260	130	130	130
+16	twice	397	call	ch_mul	2	N	input	affine	stack	local storage	-632	-48	-344	-344	130
+16	twice	397	call	ch_mul	3	N	input	affine	stack	local storage	-632	-48	-200	-200	130
+16	multiple	3dc	call	ch_bits	0	N	input	affine	arg3	N	0	130	0	0	130
+16	multiple	433	call	twice	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	multiple	433	call	twice	1	P	output	affine	stack	local storage	-872	-48	-600	-600	260
+16	multiple	433	call	twice	2	P	input	affine	arg2	P	0	260	0	0	260
+16	multiple	433	call	twice	3	P	input	affine	arg4	P	0	260	0	0	260
+16	multiple	459	call	twice	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	multiple	459	call	twice	1	P	output	affine	stack	local storage	-872	-48	-600	-600	260
+16	multiple	459	call	twice	2	P	input	affine	stack	local storage	-872	-48	-600	-600	260
+16	multiple	459	call	twice	3	P	input	affine	arg4	P	0	260	0	0	260
+16	multiple	484	call	differential	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	multiple	484	call	differential	1	P	output	affine	stack	local storage	-872	-48	-328	-328	260
+16	multiple	484	call	differential	2	P	input	affine	stack	local storage	-872	-48	-872	-872	260
+16	multiple	484	call	differential	3	P	input	affine	stack	local storage	-872	-48	-600	-600	260
+16	multiple	484	call	differential	4	P	input	affine	arg2	P	0	260	0	0	260
+16	multiple	490	call	ch_at	0	N	input	affine	arg3	N	0	130	0	0	130
+16	multiple	4a7	call	twice	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	multiple	4a7	call	twice	1	P	output	affine	stack	local storage	-872	-48	-872	-872	260
+16	multiple	4a7	call	twice	2	P	input	affine	stack	local storage	-872	-48	-872	-872	260
+16	multiple	4a7	call	twice	3	P	input	affine	arg4	P	0	260	0	0	260
+16	multiple	4e4	call	ch_at	0	N	input	affine	arg3	N	0	130	0	0	130
+16	multiple	4f4	call	ch_zero	0	N	input	affine	arg2	component	0	130	0	0	130
+16	multiple	509	call	ch_select	0	N	output	affine	stack	local storage	-872	-48	-872	-872	130
+16	multiple	509	call	ch_select	1	N	input	affine	stack	local storage	-872	-48	-328	-328	130
+16	multiple	511	call	ch_zero	0	N	input	affine	arg2	component	0	130	0	0	130
+16	multiple	525	call	ch_select	0	N	output	affine	stack	local storage	-872	-48	-742	-742	130
+16	multiple	525	call	ch_select	1	N	input	affine	stack	local storage	-872	-48	-198	-198	130
+16	multiple	52d	call	ch_zero	0	N	input	affine	arg2	component	130	260	130	130	130
+16	multiple	53a	call	ch_select	0	N	output	affine	stack	local storage	-872	-48	-872	-872	130
+16	multiple	53a	call	ch_select	1	N	input	affine	arg2	component	0	130	0	0	130
+16	multiple	542	call	ch_zero	0	N	input	affine	arg2	component	130	260	130	130	130
+16	multiple	54f	call	ch_select	0	N	output	affine	stack	local storage	-872	-48	-742	-742	130
+16	multiple	54f	call	ch_select	1	N	input	affine	arg2	component	130	260	130	130	130
+16	multiple	596	call	ch_zero	0	N	input	affine	stack	local storage	-872	-48	-742	-742	130
+16	multiple	5a0	call	ch_zero	0	N	input	affine	stack	local storage	-872	-48	-872	-872	130
+16	multiple	655	call	ch_set	0	N	output	affine	stack	local storage	-872	-48	-198	-198	130
+16	collect	696	call	ch_zero	0	N	input	affine	arg2	component	130	260	130	130	130
+16	collect	6bb	call	ch_zero	0	N	input	affine	arg2	component	0	130	0	0	130
+16	collect	6d8	call	ch_scale	0	N	output	affine	arg6	N	0	130	0	0	130
+16	collect	6e8	call	ch_bound	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	collect	6e8	call	ch_bound	1	N	input	affine	arg6	N	0	130	0	0	130
+16	collect	72a	call	ch_set	0	N	output	affine	stack	local storage	-472	-48	-472	-472	130
+16	collect	74e	call	ch_scale	0	N	output	affine	stack	local storage	-472	-48	-472	-472	130
+16	collect	776	call	multiple	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	collect	776	call	multiple	1	P	output	affine	stack	local storage	-472	-48	-328	-328	260
+16	collect	776	call	multiple	2	P	input	affine	arg2	P	0	260	0	0	260
+16	collect	776	call	multiple	3	N	input	affine	stack	local storage	-472	-48	-472	-472	130
+16	collect	776	call	multiple	4	P	input	affine	arg1	P	0	260	0	0	260
+16	collect	7bf	call	collect	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	collect	7bf	call	collect	1	P	input	affine	arg1	P	0	260	0	0	260
+16	collect	7bf	call	collect	2	P	input	affine	stack	local storage	-472	-48	-328	-328	260
+16	collect	7bf	call	collect	5	F	output	affine	arg5	F	0	131	0	0	131
+16	collect	7bf	call	collect	6	N	output	affine	arg6	N	0	130	0	0	130
+16	collect	7d6	call	ch_set	0	N	output	affine	stack	local storage	-472	-48	-472	-472	130
+16	collect	80e	call	ch_scale	0	N	output	affine	stack	local storage	-472	-48	-472	-472	130
+16	collect	831	call	multiple	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	collect	831	call	multiple	1	P	output	affine	stack	local storage	-472	-48	-328	-328	260
+16	collect	831	call	multiple	2	P	input	affine	arg2	P	0	260	0	0	260
+16	collect	831	call	multiple	3	N	input	affine	stack	local storage	-472	-48	-472	-472	130
+16	collect	831	call	multiple	4	P	input	affine	arg1	P	0	260	0	0	260
+16	collect	85b	call	collect	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	collect	85b	call	collect	1	P	input	affine	arg1	P	0	260	0	0	260
+16	collect	85b	call	collect	2	P	input	affine	stack	local storage	-472	-48	-328	-328	260
+16	collect	85b	call	collect	5	F	output	affine	arg5	F	0	131	0	0	131
+16	collect	85b	call	collect	6	N	output	affine	arg6	N	0	130	0	0	130
+16	ch_act	969	call	ch_lt	0	N	input	affine	arg2	N	0	130	0	0	130
+16	ch_act	969	call	ch_lt	1	N	input	affine	arg0	ctx.p	576	706	576	576	130
+16	ch_act	af1	call	ch_param	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_act	af1	call	ch_param	1	N	output	affine	stack	local storage	-5528	-48	-3000	-3000	130
+16	ch_act	af1	call	ch_param	2	N	input	affine	stack	local storage	-5528	-48	-980	-980	130
+16	ch_act	b01	call	ch_zero	0	N	input	affine	stack	local storage	-5528	-48	-980	-980	130
+16	ch_act	b0f	call	ch_set	0	N	output	affine	stack	local storage	-5528	-48	-1912	-1912	130
+16	ch_act	bc2	call	ch_sqr	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_act	bc2	call	ch_sqr	1	N	output	affine	stack	local storage	-5528	-48	-720	-720	130
+16	ch_act	bc2	call	ch_sqr	2	N	input	affine	stack	local storage	-5528	-48	-3000	-3000	130
+16	ch_act	bd8	call	ch_sub	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_act	bd8	call	ch_sub	1	N	output	affine	stack	local storage	-5528	-48	-720	-720	130
+16	ch_act	bd8	call	ch_sub	2	N	input	affine	stack	local storage	-5528	-48	-720	-720	130
+16	ch_act	bd8	call	ch_sub	3	N	input	affine	arg0	ctx.one	966	1096	966	966	130
+16	ch_act	bec	call	ch_select	0	N	output	affine	stack	local storage	-5528	-48	-850	-850	130
+16	ch_act	bec	call	ch_select	1	N	input	affine	stack	local storage	-5528	-48	-3000	-3000	130
+16	ch_act	bfe	call	ch_select	0	N	output	affine	stack	local storage	-5528	-48	-720	-720	130
+16	ch_act	bfe	call	ch_select	1	N	input	affine	arg0	ctx.one	966	1096	966	966	130
+16	ch_act	c19	call	ch_mul	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_act	c19	call	ch_mul	1	N	output	affine	stack	local storage	-5528	-48	-2456	-2456	130
+16	ch_act	c19	call	ch_mul	2	N	input	affine	stack	local storage	-5528	-48	-980	-980	130
+16	ch_act	c19	call	ch_mul	3	N	input	affine	stack	local storage	-5528	-48	-720	-720	130
+16	ch_act	c37	call	ch_add	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_act	c37	call	ch_add	1	N	output	affine	stack	local storage	-5528	-48	-2456	-2456	130
+16	ch_act	c37	call	ch_add	2	N	input	affine	stack	local storage	-5528	-48	-2456	-2456	130
+16	ch_act	c37	call	ch_add	3	N	input	affine	stack	local storage	-5528	-48	-850	-850	130
+16	ch_act	c54	call	ch_sub	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_act	c54	call	ch_sub	1	N	output	affine	stack	local storage	-5528	-48	-590	-590	130
+16	ch_act	c54	call	ch_sub	2	N	input	affine	stack	local storage	-5528	-48	-1912	-1912	130
+16	ch_act	c54	call	ch_sub	3	N	input	affine	stack	local storage	-5528	-48	-2456	-2456	130
+16	ch_act	d0f	call	ch_mul	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_act	d0f	call	ch_mul	1	N	output	affine	stack	local storage	-5528	-48	-2728	-2728	130
+16	ch_act	d0f	call	ch_mul	2	N	input	affine	stack	local storage	-5528	-48	-2456	-2456	130
+16	ch_act	d0f	call	ch_mul	3	N	input	affine	stack	local storage	-5528	-48	-850	-850	130
+16	ch_act	d1f	call	ch_sqr	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_act	d1f	call	ch_sqr	1	N	output	affine	stack	local storage	-5528	-48	-2184	-2184	130
+16	ch_act	d1f	call	ch_sqr	2	N	input	affine	stack	local storage	-5528	-48	-720	-720	130
+16	ch_act	d32	call	ch_add	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_act	d32	call	ch_add	1	N	output	affine	stack	local storage	-5528	-48	-2728	-2728	130
+16	ch_act	d32	call	ch_add	2	N	input	affine	stack	local storage	-5528	-48	-2728	-2728	130
+16	ch_act	d32	call	ch_add	3	N	input	affine	stack	local storage	-5528	-48	-2184	-2184	130
+16	ch_act	d48	call	ch_mul	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_act	d48	call	ch_mul	1	N	output	affine	stack	local storage	-5528	-48	-2728	-2728	130
+16	ch_act	d48	call	ch_mul	2	N	input	affine	stack	local storage	-5528	-48	-2728	-2728	130
+16	ch_act	d48	call	ch_mul	3	N	input	affine	stack	local storage	-5528	-48	-850	-850	130
+16	ch_act	d59	call	ch_mul	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_act	d59	call	ch_mul	1	N	output	affine	stack	local storage	-5528	-48	-2728	-2728	130
+16	ch_act	d59	call	ch_mul	2	N	input	affine	stack	local storage	-5528	-48	-2728	-2728	130
+16	ch_act	d59	call	ch_mul	3	N	input	affine	stack	local storage	-5528	-48	-720	-720	130
+16	ch_act	d69	call	ch_leg	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_act	d69	call	ch_leg	1	N	input	affine	stack	local storage	-5528	-48	-2728	-2728	130
+16	ch_act	da3	call	ch_select	0	N	output	affine	stack	local storage	-5528	-48	-850	-850	130
+16	ch_act	da3	call	ch_select	1	N	input	affine	stack	local storage	-5528	-48	-590	-590	130
+16	ch_act	dbd	call	ch_select	0	N	output	affine	stack	local storage	-5528	-48	-590	-590	130
+16	ch_act	dbd	call	ch_select	1	N	input	affine	stack	local storage	-5528	-48	-1640	-1640	130
+16	ch_act	ddd	call	ch_add	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_act	ddd	call	ch_add	1	N	output	affine	stack	local storage	-5528	-48	-330	-330	130
+16	ch_act	ddd	call	ch_add	2	N	input	affine	stack	local storage	-5528	-48	-980	-980	130
+16	ch_act	ddd	call	ch_add	3	N	input	affine	arg0	ctx.two	1096	1226	1096	1096	130
+16	ch_act	deb	call	ch_half	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_act	deb	call	ch_half	1	N	output	affine	stack	local storage	-5528	-48	-330	-330	130
+16	ch_act	deb	call	ch_half	2	N	input	affine	stack	local storage	-5528	-48	-330	-330	130
+16	ch_act	df9	call	ch_half	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_act	df9	call	ch_half	1	N	output	affine	stack	local storage	-5528	-48	-330	-330	130
+16	ch_act	df9	call	ch_half	2	N	input	affine	stack	local storage	-5528	-48	-330	-330	130
+16	ch_act	ea3	call	ch_set	0	N	output	affine	stack	local storage	-5528	-48	-5528	-5528	130
+16	ch_act	f8c	call	ch_scale	0	N	output	affine	stack	local storage	-5528	-48	-5528	-5528	130
+16	ch_act	f98	call	ch_div	0	N	output	affine	stack	local storage	-5528	-48	-5384	-5384	130
+16	ch_act	fc8	call	multiple	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_act	fc8	call	multiple	1	P	output	affine	stack	local storage	-5528	-48	-850	-850	260
+16	ch_act	fc8	call	multiple	2	P	input	affine	stack	local storage	-5528	-48	-850	-850	260
+16	ch_act	fc8	call	multiple	3	N	input	affine	stack	local storage	-5528	-48	-5384	-5384	130
+16	ch_act	fc8	call	multiple	4	P	input	affine	stack	local storage	-5528	-48	-330	-330	260
+16	ch_act	fe1	call	multiple	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_act	fe1	call	multiple	1	P	output	affine	stack	local storage	-5528	-48	-590	-590	260
+16	ch_act	fe1	call	multiple	2	P	input	affine	stack	local storage	-5528	-48	-590	-590	260
+16	ch_act	fe1	call	multiple	3	N	input	affine	stack	local storage	-5528	-48	-5384	-5384	130
+16	ch_act	fe1	call	multiple	4	P	input	affine	stack	local storage	-5528	-48	-330	-330	260
+16	ch_act	1125	call	ch_div	0	N	output	affine	stack	local storage	-5528	-48	-5528	-5528	130
+16	ch_act	1195	call	ch_select	0	N	output	affine	stack	local storage	-5528	-48	-4088	-4088	130
+16	ch_act	1195	call	ch_select	1	N	input	affine	stack	local storage	-5528	-48	-590	-590	130
+16	ch_act	11b1	call	ch_select	0	N	output	affine	stack	local storage	-5528	-48	-3958	-3958	130
+16	ch_act	11b1	call	ch_select	1	N	input	affine	stack	local storage	-5528	-48	-460	-460	130
+16	ch_act	11cc	call	multiple	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_act	11cc	call	multiple	1	P	output	affine	stack	local storage	-5528	-48	-4088	-4088	260
+16	ch_act	11cc	call	multiple	2	P	input	affine	stack	local storage	-5528	-48	-4088	-4088	260
+16	ch_act	11cc	call	multiple	3	N	input	affine	stack	local storage	-5528	-48	-5528	-5528	130
+16	ch_act	11cc	call	multiple	4	P	input	affine	stack	local storage	-5528	-48	-330	-330	260
+16	ch_act	11e3	call	ch_set	0	N	output	affine	stack	local storage	-5528	-48	-5240	-5240	130
+16	ch_act	1214	call	multiple	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_act	1214	call	multiple	1	P	output	affine	stack	local storage	-5528	-48	-850	-850	260
+16	ch_act	1214	call	multiple	2	P	input	affine	stack	local storage	-5528	-48	-850	-850	260
+16	ch_act	1214	call	multiple	3	N	input	affine	stack	local storage	-5528	-48	-5240	-5240	130
+16	ch_act	1214	call	multiple	4	P	input	affine	stack	local storage	-5528	-48	-330	-330	260
+16	ch_act	1249	call	multiple	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_act	1249	call	multiple	1	P	output	affine	stack	local storage	-5528	-48	-590	-590	260
+16	ch_act	1249	call	multiple	2	P	input	affine	stack	local storage	-5528	-48	-590	-590	260
+16	ch_act	1249	call	multiple	3	N	input	affine	stack	local storage	-5528	-48	-5240	-5240	130
+16	ch_act	1249	call	multiple	4	P	input	affine	stack	local storage	-5528	-48	-330	-330	260
+16	ch_act	149e	call	ch_add	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_act	149e	call	ch_add	1	N	output	paired	stack	plus	-2184	-1924	-2184	-2054	130
+16	ch_act	149e	call	ch_add	2	N	input	loop	stack	point array	-1640	-1120	-1640	-1380	130
+16	ch_act	149e	call	ch_add	3	N	input	loop	stack	point array	-1640	-1120	-1510	-1250	130
+16	ch_act	14c3	call	ch_sub	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_act	14c3	call	ch_sub	1	N	output	paired	stack	minus	-1912	-1652	-1912	-1782	130
+16	ch_act	14c3	call	ch_sub	2	N	input	loop	stack	point array	-1640	-1120	-1640	-1380	130
+16	ch_act	14c3	call	ch_sub	3	N	input	loop	stack	point array	-1640	-1120	-1510	-1250	130
+16	ch_act	15ab	call	ch_sub	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_act	15ab	call	ch_sub	1	N	output	affine	stack	local storage	-5528	-48	-4808	-4808	130
+16	ch_act	15ab	call	ch_sub	2	N	input	affine	stack	local storage	-5528	-48	-3272	-3272	130
+16	ch_act	15ab	call	ch_sub	3	N	input	affine	stack	local storage	-5528	-48	-3142	-3142	130
+16	ch_act	15c9	call	ch_add	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_act	15c9	call	ch_add	1	N	output	affine	stack	local storage	-5528	-48	-4664	-4664	130
+16	ch_act	15c9	call	ch_add	2	N	input	affine	stack	local storage	-5528	-48	-3272	-3272	130
+16	ch_act	15c9	call	ch_add	3	N	input	affine	stack	local storage	-5528	-48	-3142	-3142	130
+16	ch_act	15e4	call	ch_mul	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_act	15e4	call	ch_mul	1	N	output	affine	stack	local storage	-5528	-48	-5096	-5096	130
+16	ch_act	15e4	call	ch_mul	2	N	input	affine	stack	local storage	-5528	-48	-5096	-5096	130
+16	ch_act	15e4	call	ch_mul	3	N	input	affine	stack	local storage	-5528	-48	-4808	-4808	130
+16	ch_act	15f9	call	ch_mul	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_act	15f9	call	ch_mul	1	N	output	affine	stack	local storage	-5528	-48	-4952	-4952	130
+16	ch_act	15f9	call	ch_mul	2	N	input	affine	stack	local storage	-5528	-48	-4952	-4952	130
+16	ch_act	15f9	call	ch_mul	3	N	input	affine	stack	local storage	-5528	-48	-4664	-4664	130
+16	ch_act	1612	call	ch_mul	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_act	1612	call	ch_mul	1	N	output	affine	stack	local storage	-5528	-48	-4520	-4520	130
+16	ch_act	1612	call	ch_mul	2	N	input	loop	stack	plus	-2184	-1924	-2184	-2054	130
+16	ch_act	1612	call	ch_mul	3	N	input	affine	stack	local storage	-5528	-48	-4808	-4808	130
+16	ch_act	162b	call	ch_mul	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_act	162b	call	ch_mul	1	N	output	affine	stack	local storage	-5528	-48	-4376	-4376	130
+16	ch_act	162b	call	ch_mul	2	N	input	loop	stack	minus	-1912	-1652	-1912	-1782	130
+16	ch_act	162b	call	ch_mul	3	N	input	affine	stack	local storage	-5528	-48	-4664	-4664	130
+16	ch_act	163c	call	ch_add	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_act	163c	call	ch_add	1	N	output	affine	stack	local storage	-5528	-48	-4232	-4232	130
+16	ch_act	163c	call	ch_add	2	N	input	affine	stack	local storage	-5528	-48	-4520	-4520	130
+16	ch_act	163c	call	ch_add	3	N	input	affine	stack	local storage	-5528	-48	-4376	-4376	130
+16	ch_act	1653	call	ch_mul	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_act	1653	call	ch_mul	1	N	output	loop	stack	numerator	-2728	-2468	-2728	-2598	130
+16	ch_act	1653	call	ch_mul	2	N	input	loop	stack	numerator	-2728	-2468	-2728	-2598	130
+16	ch_act	1653	call	ch_mul	3	N	input	affine	stack	local storage	-5528	-48	-4232	-4232	130
+16	ch_act	1664	call	ch_sub	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_act	1664	call	ch_sub	1	N	output	affine	stack	local storage	-5528	-48	-4232	-4232	130
+16	ch_act	1664	call	ch_sub	2	N	input	affine	stack	local storage	-5528	-48	-4520	-4520	130
+16	ch_act	1664	call	ch_sub	3	N	input	affine	stack	local storage	-5528	-48	-4376	-4376	130
+16	ch_act	167e	call	ch_mul	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_act	167e	call	ch_mul	1	N	output	loop	stack	denominator	-2456	-2196	-2456	-2326	130
+16	ch_act	167e	call	ch_mul	2	N	input	loop	stack	denominator	-2456	-2196	-2456	-2326	130
+16	ch_act	167e	call	ch_mul	3	N	input	affine	stack	local storage	-5528	-48	-4232	-4232	130
+16	ch_act	16b3	call	twice	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_act	16b3	call	twice	1	P	output	affine	stack	local storage	-5528	-48	-3000	-3000	260
+16	ch_act	16b3	call	twice	2	P	input	affine	stack	local storage	-5528	-48	-4088	-4088	260
+16	ch_act	16b3	call	twice	3	P	input	affine	stack	local storage	-5528	-48	-3816	-3816	260
+16	ch_act	1718	call	ch_sub	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_act	1718	call	ch_sub	1	N	output	affine	stack	local storage	-5528	-48	-4808	-4808	130
+16	ch_act	1718	call	ch_sub	2	N	input	affine	stack	local storage	-5528	-48	-3272	-3272	130
+16	ch_act	1718	call	ch_sub	3	N	input	affine	stack	local storage	-5528	-48	-3142	-3142	130
+16	ch_act	1730	call	ch_add	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_act	1730	call	ch_add	1	N	output	affine	stack	local storage	-5528	-48	-4664	-4664	130
+16	ch_act	1730	call	ch_add	2	N	input	affine	stack	local storage	-5528	-48	-3272	-3272	130
+16	ch_act	1730	call	ch_add	3	N	input	affine	stack	local storage	-5528	-48	-3142	-3142	130
+16	ch_act	1745	call	ch_mul	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_act	1745	call	ch_mul	1	N	output	affine	stack	local storage	-5528	-48	-5096	-5096	130
+16	ch_act	1745	call	ch_mul	2	N	input	affine	stack	local storage	-5528	-48	-5096	-5096	130
+16	ch_act	1745	call	ch_mul	3	N	input	affine	stack	local storage	-5528	-48	-4808	-4808	130
+16	ch_act	175a	call	ch_mul	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_act	175a	call	ch_mul	1	N	output	affine	stack	local storage	-5528	-48	-4952	-4952	130
+16	ch_act	175a	call	ch_mul	2	N	input	affine	stack	local storage	-5528	-48	-4952	-4952	130
+16	ch_act	175a	call	ch_mul	3	N	input	affine	stack	local storage	-5528	-48	-4664	-4664	130
+16	ch_act	1773	call	ch_mul	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_act	1773	call	ch_mul	1	N	output	affine	stack	local storage	-5528	-48	-4520	-4520	130
+16	ch_act	1773	call	ch_mul	2	N	input	loop	stack	plus	-2184	-1924	-2184	-2054	130
+16	ch_act	1773	call	ch_mul	3	N	input	affine	stack	local storage	-5528	-48	-4808	-4808	130
+16	ch_act	178c	call	ch_mul	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_act	178c	call	ch_mul	1	N	output	affine	stack	local storage	-5528	-48	-4376	-4376	130
+16	ch_act	178c	call	ch_mul	2	N	input	loop	stack	minus	-1912	-1652	-1912	-1782	130
+16	ch_act	178c	call	ch_mul	3	N	input	affine	stack	local storage	-5528	-48	-4664	-4664	130
+16	ch_act	179d	call	ch_add	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_act	179d	call	ch_add	1	N	output	affine	stack	local storage	-5528	-48	-4232	-4232	130
+16	ch_act	179d	call	ch_add	2	N	input	affine	stack	local storage	-5528	-48	-4520	-4520	130
+16	ch_act	179d	call	ch_add	3	N	input	affine	stack	local storage	-5528	-48	-4376	-4376	130
+16	ch_act	17b4	call	ch_mul	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_act	17b4	call	ch_mul	1	N	output	loop	stack	numerator	-2728	-2468	-2728	-2598	130
+16	ch_act	17b4	call	ch_mul	2	N	input	loop	stack	numerator	-2728	-2468	-2728	-2598	130
+16	ch_act	17b4	call	ch_mul	3	N	input	affine	stack	local storage	-5528	-48	-4232	-4232	130
+16	ch_act	17c5	call	ch_sub	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_act	17c5	call	ch_sub	1	N	output	affine	stack	local storage	-5528	-48	-4232	-4232	130
+16	ch_act	17c5	call	ch_sub	2	N	input	affine	stack	local storage	-5528	-48	-4520	-4520	130
+16	ch_act	17c5	call	ch_sub	3	N	input	affine	stack	local storage	-5528	-48	-4376	-4376	130
+16	ch_act	17e3	call	ch_mul	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_act	17e3	call	ch_mul	1	N	output	loop	stack	denominator	-2456	-2196	-2456	-2326	130
+16	ch_act	17e3	call	ch_mul	2	N	input	loop	stack	denominator	-2456	-2196	-2456	-2326	130
+16	ch_act	17e3	call	ch_mul	3	N	input	affine	stack	local storage	-5528	-48	-4232	-4232	130
+16	ch_act	1818	call	differential	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_act	1818	call	differential	1	P	output	affine	stack	local storage	-5528	-48	-3000	-3000	260
+16	ch_act	1818	call	differential	2	P	input	affine	stack	local storage	-5528	-48	-3272	-3272	260
+16	ch_act	1818	call	differential	3	P	input	affine	stack	local storage	-5528	-48	-4088	-4088	260
+16	ch_act	1818	call	differential	4	P	input	affine	stack	local storage	-5528	-48	-3544	-3544	260
+16	ch_act	1877	call	ch_sub	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_act	1877	call	ch_sub	1	N	output	affine	stack	local storage	-5528	-48	-4232	-4232	130
+16	ch_act	1877	call	ch_sub	2	N	input	affine	stack	local storage	-5528	-48	-3816	-3816	130
+16	ch_act	1877	call	ch_sub	3	N	input	affine	stack	local storage	-5528	-48	-3686	-3686	130
+16	ch_act	1898	call	ratio_term	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_act	1898	call	ratio_term	1	N	output	affine	stack	local storage	-5528	-48	-4808	-4808	130
+16	ch_act	1898	call	ratio_term	2	N	input	affine	stack	local storage	-5528	-48	-4232	-4232	130
+16	ch_act	1898	call	ratio_term	4	N	input	affine	stack	local storage	-5528	-48	-5096	-5096	130
+16	ch_act	18b2	call	ratio_term	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_act	18b2	call	ratio_term	1	N	output	affine	stack	local storage	-5528	-48	-4664	-4664	130
+16	ch_act	18b2	call	ratio_term	2	N	input	affine	stack	local storage	-5528	-48	-3816	-3816	130
+16	ch_act	18b2	call	ratio_term	4	N	input	affine	stack	local storage	-5528	-48	-4952	-4952	130
+16	ch_act	18ca	call	ch_sub	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_act	18ca	call	ch_sub	1	N	output	affine	stack	local storage	-5528	-48	-3686	-3686	130
+16	ch_act	18ca	call	ch_sub	2	N	input	affine	stack	local storage	-5528	-48	-4664	-4664	130
+16	ch_act	18ca	call	ch_sub	3	N	input	affine	stack	local storage	-5528	-48	-4808	-4808	130
+16	ch_act	1992	call	ch_sqr	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_act	1992	call	ch_sqr	1	N	output	loop	stack	numerator	-2728	-2468	-2728	-2598	130
+16	ch_act	1992	call	ch_sqr	2	N	input	loop	stack	numerator	-2728	-2468	-2728	-2598	130
+16	ch_act	19a0	call	ch_sqr	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_act	19a0	call	ch_sqr	1	N	output	loop	stack	denominator	-2456	-2196	-2456	-2326	130
+16	ch_act	19a0	call	ch_sqr	2	N	input	loop	stack	denominator	-2456	-2196	-2456	-2326	130
+16	ch_act	19b1	call	ch_mul	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_act	19b1	call	ch_mul	1	N	output	loop	stack	point array	-1640	-1120	-1640	-1380	130
+16	ch_act	19b1	call	ch_mul	2	N	input	loop	stack	point array	-1640	-1120	-1640	-1380	130
+16	ch_act	19b1	call	ch_mul	3	N	input	loop	stack	numerator	-2728	-2468	-2728	-2598	130
+16	ch_act	19cd	call	ch_mul	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_act	19cd	call	ch_mul	1	N	output	loop	stack	point array	-1640	-1120	-1510	-1250	130
+16	ch_act	19cd	call	ch_mul	2	N	input	loop	stack	point array	-1640	-1120	-1510	-1250	130
+16	ch_act	19cd	call	ch_mul	3	N	input	loop	stack	denominator	-2456	-2196	-2456	-2326	130
+16	ch_act	19ed	call	ch_zero	0	N	input	affine	stack	local storage	-5528	-48	-3958	-3958	130
+16	ch_act	19fa	call	ch_zero	0	N	input	affine	stack	local storage	-5528	-48	-4088	-4088	130
+16	ch_act	1a0c	call	ch_zero	0	N	input	affine	stack	local storage	-5528	-48	-3686	-3686	130
+16	ch_act	1a46	call	ch_select	0	N	output	affine	stack	local storage	-5528	-48	-330	-330	130
+16	ch_act	1a46	call	ch_select	1	N	input	affine	stack	local storage	-5528	-48	-3816	-3816	130
+16	ch_act	1a5d	call	ch_select	0	N	output	affine	stack	local storage	-5528	-48	-200	-200	130
+16	ch_act	1a5d	call	ch_select	1	N	input	affine	stack	local storage	-5528	-48	-3686	-3686	130
+16	ch_act	1a74	call	ch_select	0	N	output	affine	stack	local storage	-5528	-48	-850	-850	130
+16	ch_act	1a74	call	ch_select	1	N	input	affine	stack	local storage	-5528	-48	-1640	-1640	130
+16	ch_act	1a8b	call	ch_select	0	N	output	affine	stack	local storage	-5528	-48	-720	-720	130
+16	ch_act	1a8b	call	ch_select	1	N	input	affine	stack	local storage	-5528	-48	-1510	-1510	130
+16	ch_act	1aa2	call	ch_select	0	N	output	affine	stack	local storage	-5528	-48	-590	-590	130
+16	ch_act	1aa2	call	ch_select	1	N	input	affine	stack	local storage	-5528	-48	-1380	-1380	130
+16	ch_act	1abb	call	ch_select	0	N	output	affine	stack	local storage	-5528	-48	-460	-460	130
+16	ch_act	1abb	call	ch_select	1	N	input	affine	stack	local storage	-5528	-48	-1250	-1250	130
+16	ch_act	1b36	call	ch_inv	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_act	1b36	call	ch_inv	1	N	output	affine	stack	local storage	-5528	-48	-1640	-1640	130
+16	ch_act	1b36	call	ch_inv	2	N	input	affine	stack	local storage	-5528	-48	-200	-200	130
+16	ch_act	1b4b	call	ch_mul	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_act	1b4b	call	ch_mul	1	N	output	affine	stack	local storage	-5528	-48	-1640	-1640	130
+16	ch_act	1b4b	call	ch_mul	2	N	input	affine	stack	local storage	-5528	-48	-1640	-1640	130
+16	ch_act	1b4b	call	ch_mul	3	N	input	affine	stack	local storage	-5528	-48	-330	-330	130
+16	ch_act	1b5c	call	ch_add	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_act	1b5c	call	ch_add	1	N	output	affine	stack	local storage	-5528	-48	-1640	-1640	130
+16	ch_act	1b5c	call	ch_add	2	N	input	affine	stack	local storage	-5528	-48	-1640	-1640	130
+16	ch_act	1b5c	call	ch_add	3	N	input	affine	stack	local storage	-5528	-48	-1640	-1640	130
+16	ch_act	1b6d	call	ch_add	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_act	1b6d	call	ch_add	1	N	output	affine	stack	local storage	-5528	-48	-1640	-1640	130
+16	ch_act	1b6d	call	ch_add	2	N	input	affine	stack	local storage	-5528	-48	-1640	-1640	130
+16	ch_act	1b6d	call	ch_add	3	N	input	affine	stack	local storage	-5528	-48	-1640	-1640	130
+16	ch_act	1b88	call	ch_sub	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_act	1b88	call	ch_sub	1	N	output	affine	stack	local storage	-5528	-48	-980	-980	130
+16	ch_act	1b88	call	ch_sub	2	N	input	affine	stack	local storage	-5528	-48	-1640	-1640	130
+16	ch_act	1b88	call	ch_sub	3	N	input	affine	arg0	ctx.two	1096	1226	1096	1096	130
+16	ch_act	202f	call	ch_set	0	N	output	affine	stack	local storage	-5528	-48	-1640	-1640	130
+16	ch_act	204c	call	ch_select	0	N	output	affine	stack	local storage	-5528	-48	-980	-980	130
+16	ch_act	204c	call	ch_select	1	N	input	affine	stack	local storage	-5528	-48	-1640	-1640	130
+16	ch_act	2108	call	multiple	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_act	2108	call	multiple	1	P	output	affine	stack	local storage	-5528	-48	-850	-850	260
+16	ch_act	2108	call	multiple	2	P	input	affine	stack	local storage	-5528	-48	-850	-850	260
+16	ch_act	2108	call	multiple	3	N	input	affine	stack	local storage	-5528	-48	-5384	-5384	130
+16	ch_act	2108	call	multiple	4	P	input	affine	stack	local storage	-5528	-48	-330	-330	260
+16	ch_act	2121	call	multiple	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_act	2121	call	multiple	1	P	output	affine	stack	local storage	-5528	-48	-590	-590	260
+16	ch_act	2121	call	multiple	2	P	input	affine	stack	local storage	-5528	-48	-590	-590	260
+16	ch_act	2121	call	multiple	3	N	input	affine	stack	local storage	-5528	-48	-5384	-5384	130
+16	ch_act	2121	call	multiple	4	P	input	affine	stack	local storage	-5528	-48	-330	-330	260
+16	ch_valid	2211	call	ch_cmp	0	N	input	affine	arg1	N	0	130	0	0	130
+16	ch_valid	2211	call	ch_cmp	1	N	input	affine	arg0	ctx.p	576	706	576	576	130
+16	ch_valid	2245	call	ch_sqr	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_valid	2245	call	ch_sqr	1	N	output	affine	stack	local storage	-1832	-48	-1832	-1832	130
+16	ch_valid	2245	call	ch_sqr	2	N	input	affine	arg1	N	0	130	0	0	130
+16	ch_valid	2256	call	ch_sub	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_valid	2256	call	ch_sub	1	N	output	affine	stack	local storage	-1832	-48	-1832	-1832	130
+16	ch_valid	2256	call	ch_sub	2	N	input	affine	stack	local storage	-1832	-48	-1832	-1832	130
+16	ch_valid	2256	call	ch_sub	3	N	input	affine	arg0	ctx.two	1096	1226	1096	1096	130
+16	ch_valid	2267	call	ch_sub	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_valid	2267	call	ch_sub	1	N	output	affine	stack	local storage	-1832	-48	-1832	-1832	130
+16	ch_valid	2267	call	ch_sub	2	N	input	affine	stack	local storage	-1832	-48	-1832	-1832	130
+16	ch_valid	2267	call	ch_sub	3	N	input	affine	arg0	ctx.two	1096	1226	1096	1096	130
+16	ch_valid	2272	call	ch_leg	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_valid	2272	call	ch_leg	1	N	input	affine	stack	local storage	-1832	-48	-1832	-1832	130
+16	ch_valid	2290	call	ch_add	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_valid	2290	call	ch_add	1	N	output	affine	stack	local storage	-1832	-48	-856	-856	130
+16	ch_valid	2290	call	ch_add	2	N	input	affine	arg1	N	0	130	0	0	130
+16	ch_valid	2290	call	ch_add	3	N	input	affine	arg0	ctx.two	1096	1226	1096	1096	130
+16	ch_valid	229e	call	ch_half	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_valid	229e	call	ch_half	1	N	output	affine	stack	local storage	-1832	-48	-856	-856	130
+16	ch_valid	229e	call	ch_half	2	N	input	affine	stack	local storage	-1832	-48	-856	-856	130
+16	ch_valid	22ac	call	ch_half	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_valid	22ac	call	ch_half	1	N	output	affine	stack	local storage	-1832	-48	-856	-856	130
+16	ch_valid	22ac	call	ch_half	2	N	input	affine	stack	local storage	-1832	-48	-856	-856	130
+16	ch_valid	2377	call	ch_set	0	N	output	affine	stack	local storage	-1832	-48	-1688	-1688	130
+16	ch_valid	24bb	call	ch_zero	0	N	input	affine	stack	local storage	-1832	-48	-1400	-1400	130
+16	ch_valid	24e1	call	multiple	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_valid	24e1	call	multiple	1	P	output	affine	stack	local storage	-1832	-48	-1128	-1128	260
+16	ch_valid	24e1	call	multiple	2	P	input	affine	stack	local storage	-1832	-48	-1400	-1400	260
+16	ch_valid	24e1	call	multiple	3	N	input	affine	arg0	ctx.order	706	836	706	706	130
+16	ch_valid	24e1	call	multiple	4	P	input	affine	stack	local storage	-1832	-48	-856	-856	260
+16	ch_valid	24f6	call	ch_zero	0	N	input	affine	stack	local storage	-1832	-48	-998	-998	130
+16	ch_valid	258e	call	ch_scale	0	N	output	affine	stack	local storage	-1832	-48	-1832	-1832	130
+16	ch_valid	25a2	call	multiple	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_valid	25a2	call	multiple	1	P	output	affine	stack	local storage	-1832	-48	-1128	-1128	260
+16	ch_valid	25a2	call	multiple	2	P	input	affine	stack	local storage	-1832	-48	-1400	-1400	260
+16	ch_valid	25a2	call	multiple	3	N	input	affine	stack	local storage	-1832	-48	-1832	-1832	130
+16	ch_valid	25a2	call	multiple	4	P	input	affine	stack	local storage	-1832	-48	-856	-856	260
+16	ch_valid	2620	call	collect	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_valid	2620	call	collect	1	P	input	affine	stack	local storage	-1832	-48	-856	-856	260
+16	ch_valid	2620	call	collect	2	P	input	affine	stack	local storage	-1832	-48	-1128	-1128	260
+16	ch_valid	2620	call	collect	5	F	output	affine	stack	local storage	-1832	-48	-1544	-1544	131
+16	ch_valid	2620	call	collect	6	N	output	affine	stack	local storage	-1832	-48	-1688	-1688	130
+16	ch_valid	263b	call	ch_add	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_valid	263b	call	ch_add	1	N	output	affine	stack	local storage	-1832	-48	-1400	-1400	130
+16	ch_valid	263b	call	ch_add	2	N	input	affine	stack	local storage	-1832	-48	-1400	-1400	130
+16	ch_valid	263b	call	ch_add	3	N	input	affine	arg0	ctx.one	966	1096	966	966	130
+16	ch_param	69	call	ch_bits	0	N	input	affine	arg0	ctx.p	576	706	576	576	130
+16	ch_param	90	call	ch_norm	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_param	90	call	ch_norm	1	N	output	affine	stack	local storage	-504	-48	-360	-360	130
+16	ch_param	90	call	ch_norm	2	N	input	affine	arg2	N	0	130	0	0	130
+16	ch_param	a3	call	ch_write	2	N	input	affine	stack	local storage	-504	-48	-360	-360	130
+16	ch_param	f2	call	ch_read	0	N	output	affine	arg1	N	0	130	0	0	130
+16	ch_param	ff	call	ch_set	0	N	output	affine	stack	local storage	-504	-48	-360	-360	130
+16	ch_param	10a	call	ch_lt	0	N	input	affine	arg1	N	0	130	0	0	130
+16	ch_param	10a	call	ch_lt	1	N	input	affine	stack	local storage	-504	-48	-360	-360	130
+16	ch_param	117	call	ch_select	0	N	output	affine	arg1	N	0	130	0	0	130
+16	ch_param	117	call	ch_select	1	N	input	affine	stack	local storage	-504	-48	-360	-360	130
+16	ch_param	125	call	ch_mont	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_param	125	call	ch_mont	1	N	output	affine	arg1	N	0	130	0	0	130
+16	ch_param	125	call	ch_mont	2	N	input	affine	arg1	N	0	130	0	0	130
+16	power	160c	call	ch_mul	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	power	160c	call	ch_mul	1	N	output	affine	stack	local storage	-200	-48	-200	-200	130
+16	power	160c	call	ch_mul	2	N	input	affine	stack	local storage	-200	-48	-200	-200	130
+16	power	160c	call	ch_mul	3	N	input	affine	stack	local storage	-200	-48	-200	-200	130
+16	power	16b4	call	ch_mul	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	power	16b4	call	ch_mul	1	N	output	affine	stack	local storage	-200	-48	-200	-200	130
+16	power	16b4	call	ch_mul	2	N	input	affine	stack	local storage	-200	-48	-200	-200	130
+16	power	16b4	call	ch_mul	3	N	input	affine	arg2	N	0	130	0	0	130
+16	ch_sqr	16d3	tail	ch_mul	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_sqr	16d3	tail	ch_mul	1	N	output	affine	arg1	N	0	130	0	0	130
+16	ch_sqr	16d3	tail	ch_mul	2	N	input	affine	arg2	N	0	130	0	0	130
+16	ch_sqr	16d3	tail	ch_mul	3	N	input	affine	arg2	N	0	130	0	0	130
+16	ch_mont	16e7	tail	ch_mul	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_mont	16e7	tail	ch_mul	1	N	output	affine	arg1	N	0	130	0	0	130
+16	ch_mont	16e7	tail	ch_mul	2	N	input	affine	arg2	N	0	130	0	0	130
+16	ch_mont	16e7	tail	ch_mul	3	N	input	affine	arg0	ctx.rr	1226	1356	1226	1226	130
+16	ch_norm	1721	call	ch_mul	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_norm	1721	call	ch_mul	1	N	output	affine	arg1	N	0	130	0	0	130
+16	ch_norm	1721	call	ch_mul	2	N	input	affine	arg2	N	0	130	0	0	130
+16	ch_norm	1721	call	ch_mul	3	N	input	affine	stack	local storage	-152	0	-152	-152	130
+16	ch_inv	1a33	call	power	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_inv	1a33	call	power	1	N	output	affine	arg1	N	0	130	0	0	130
+16	ch_inv	1a33	call	power	2	N	input	affine	arg2	N	0	130	0	0	130
+16	ch_inv	1a33	call	power	3	N	input	affine	stack	local storage	-168	-16	-168	-168	130
+16	ch_leg	1b03	call	power	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_leg	1b03	call	power	1	N	output	affine	stack	local storage	-312	-24	-168	-168	130
+16	ch_leg	1b03	call	power	2	N	input	affine	arg1	N	0	130	0	0	130
+16	ch_leg	1b03	call	power	3	N	input	affine	stack	local storage	-312	-24	-312	-312	130
+16	ch_init	27f4	call	ch_add	0	C	input	affine	arg0	context	0	1360	0	0	1360
+16	ch_init	27f4	call	ch_add	1	N	output	affine	arg0	ctx.two	1096	1226	1096	1096	130
+16	ch_init	27f4	call	ch_add	2	N	input	affine	stack	local storage	-360	-48	-344	-344	130
+16	ch_init	27f4	call	ch_add	3	N	input	affine	stack	local storage	-360	-48	-344	-344	130
+16	ch_shake	edb	call	permute	0	L	output	affine	stack	local storage	-456	-48	-456	-456	400
+16	ch_shake	f9d	call	permute	0	L	output	affine	stack	local storage	-456	-48	-456	-456	400

@@ -253,6 +253,35 @@ def executions():
     print(f"{len(modes)} extended core exchange records match, {len(marked_profiles)} checked Memcheck records")
 
 
+def read_ranges():
+    reads = V / "reads"
+    calls = reads / "arguments"
+    def rows(path):
+        return [r.split("\t") for r in path.read_text().splitlines()[1:]]
+    for folder in (reads, calls):
+        check_sums(folder, (folder/"Reviewed.sha256").read_text())
+        record = (folder/"Report.txt").read_text().splitlines()
+        for file in folder.glob("*.tsv"):
+            require(file.name + " " + hashlib.sha256(file.read_bytes()).hexdigest() in record, file)
+    sites = rows(reads/"Loads.tsv")
+    require(len(sites) == len({tuple(r[:3]) for r in sites}) == 2795, "distinct reads")
+    skipped = {tuple(r[:3]) for r in sites if r[6] == "skipped"}
+    require(len(skipped) == 22 and skipped == {tuple(r[:3]) for r in rows(reads/"Skipped.tsv")},
+            "vector tails")
+    graph = {(r[0],r[1],int(r[2],16),r[3],r[4]) for r in rows(V/"stack-use/Sites.tsv")
+             if not r[1].startswith("ch_checked_") and r[4] not in ("-", "rng", "memcpy", "memset")}
+    references = rows(calls/"Calls.tsv")
+    require(len(graph) == len(references) == 592 and
+            graph == {(r[0],r[1],int(r[2],16),r[3],r[4]) for r in references}, "cross-check calls")
+    fixed, variable = rows(calls/"Passed.tsv"), rows(calls/"Variable.tsv")
+    cases = rows(calls/"Cases.tsv")
+    for mode, n in (("32", 1365), ("16", 1430)):
+        for data, expected in ((sites,n), (fixed,730), (variable,66), (cases,523)):
+            require(sum(r[0] == mode for r in data) == expected, ("read totals", mode))
+    print(f"{len(sites)} read sites including {len(skipped)} excluded tails, "
+          f"{len(graph)} call and tail sites agree with the stack analysis")
+
+
 def check_records():
     script_proofs()
     bounded_checks()
@@ -261,6 +290,7 @@ def check_records():
     stack_use()
     packages()
     executions()
+    read_ranges()
 
 
 if __name__ == "__main__":

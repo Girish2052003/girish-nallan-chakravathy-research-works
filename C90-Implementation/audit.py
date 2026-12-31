@@ -10,6 +10,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from assurance.helper_audit import decl, reported
 from assurance.record_audit import check_records
+from assurance import c_inputs
 
 ROOT = Path(__file__).resolve().parent
 V = ROOT / "c90/verification"
@@ -31,6 +32,8 @@ def proof_inventory():
         (A/"spread-certificate/CHECKS.txt", [A/"spread-certificate"]),
         (V/"lanes/CHECKS.txt", [V/"lanes"]),
         (V/"keccak/CHECKS.txt", [V/"keccak"]),
+        (V/"reads/CHECKS.txt", [V/"reads"]),
+        (V/"reads/arguments/CHECKS.txt", [V/"reads/arguments"]),
         (V/"decision/CHECKS.txt", [V/"decision"]),
         (V/"abscissa/CHECKS.txt", [V/"abscissa"]),
         (V/"stack-use/CHECKS.txt", [V/"stack-use"]),
@@ -141,4 +144,7 @@ if __name__ == "__main__":
     sys.stdout.flush()
     execution_records()
     check_records()
+    inputs = c_inputs.check()
+    c_inputs.controls()
+    print(f"{inputs} C files and headers assigned to replay groups, four change controls rejected")
     print("Evidence consistency checks passed. Run replay.sh to repeat the verification.")

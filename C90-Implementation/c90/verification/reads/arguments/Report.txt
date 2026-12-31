@@ -1,0 +1,39 @@
+CH_W 32
+chord.o d6a0277181ac816c6526479ea2a798764bb410a31fe97332376b68f0e2c6977e text 7f3c2122d6e9cbbe4aa14cfb4d46af8cedc91a2c55008c690ef7c2dcd6a13524
+action.o bad5932ac4865d4a60b02cb62c840deacaef1a51c83eea9da6724e6d704c0b2d text ac662939526555406fb9f6ffb7ff34fbfb9b26e5605d18df75d3120780267066
+action 14 calls 28 pointers 709193 steps
+point.o 02e444730269223b619a13e29c5bc913306881bfbaea0363385ad03863d44dfd text 88bef103fd167e4122a57747d9cd46ee5b532024b3c2f65f4e356d0bf7627ae6
+field.o cd5819cb12fd96d11753a4b633c341926e2938f979e3749729ba0f4305e19dbd text 011abf8c3288ae0054dabbde2df0bc7e2f359478fddf20afe966484c86fba675
+shake.o 76c197e93ea2457daeeb0d35e856c216e98edddedab29b7d30a7e56b6d24ccaf text dea70ce0627aa62a3fabb99da5937eac7900d859f9dd6ce4317cabdb776de853
+internal transfers 296 fixed pointer arguments 730 outside fixed contracts 66
+fixed read spans after deduplication 490
+origins arg0=159 arg1=29 arg2=32 arg3=16 arg4=7 arg5=4 arg6=4 stack=479
+arguments C=155 E=7 F=3 K=2 L=2 N=498 P=63
+variable a=9 b=2 i=3 r=6 t=2 w=44
+loads fixed=679 variable=469
+variable sites 66 offers 523 use spans 469
+size sources API=48 extra=125 offered=296
+Sites32.lean 001bb5cbe9d3789e5597515ee2d793740149df45cb9781fd2c1d47217ed80c38
+CH_W 16
+chord.o 728f1ad20dcb9dd0d952ce72f5ba99b2566d834d48dfe565ef8ad803aba3a6f8 text 9c66573008855a9479f1bcd52b22d768f86813ea29a75611c99cfa7cd1c25aaf
+action.o aac2710007061b4b0e1645edc5b1e950af1df617f3c1641a936146e8cef0ed19 text 319dfbc436ee03e8f8ce8649c5bd6ccc0a9b7603c9741b01df018fda04e13b6b
+action 14 calls 28 pointers 743954 steps
+point.o 40d5dc422ee92741adbcdd094b2d754e90e0701d53dab57050a8ad54be9c35f4 text eb740cc978f530caf3546fc11f311d8e15b55df7b8f526383156862cf60d4e52
+field.o 2dc0e74c45b877ca5f2c7c262b6d8407bac407e3b0a612594dcc46a90a80f2fb text 1e2a304e0846626f8c1c1e420944f91bc1694558213121277db62799872d64e8
+shake.o 76c197e93ea2457daeeb0d35e856c216e98edddedab29b7d30a7e56b6d24ccaf text dea70ce0627aa62a3fabb99da5937eac7900d859f9dd6ce4317cabdb776de853
+internal transfers 296 fixed pointer arguments 730 outside fixed contracts 66
+fixed read spans after deduplication 500
+origins arg0=159 arg1=29 arg2=32 arg3=16 arg4=7 arg5=4 arg6=4 stack=479
+arguments C=155 E=7 F=3 K=2 L=2 N=498 P=63
+variable a=9 b=2 i=3 r=6 t=2 w=44
+loads fixed=689 variable=469
+variable sites 66 offers 523 use spans 469
+size sources API=48 extra=125 offered=296
+Sites16.lean bc59c3f771bcfb0cd8e9939f42acdd209627c3b5c19b2aeae502389bf41bf3ae
+Cases.tsv ed46ec01742bd91f2e03e96971f95f6002ae052fe4faee8a3cf92a12c5115fec
+Sized.tsv 97d86a23e4263563737874111fecefddb9928950ce0136249801997f2aa0d578
+Signature.tsv 49c8b3ebc2899aec2b818d9a8b0e14a9f50ff335c6f2408dab1941e18b3a9dbb
+Calls.tsv 8c84a22a46015f667cefbb2bb37257e85d2c7508685e302f95edd49ef01d2e54
+Passed.tsv a984f7fa62b085224402f648793fec99a5fac47e70de4f9a42eb6312a4fc420f
+Variable.tsv 5a5ef838ea738a734b2155f3d5d719d17f1f61e43ba7dab0646b308ca7a0aa04
+Operands.tsv 04aeb55557eb8e55a6ed74c153d26f1aaf4f6175224795eecefc1323ce25ecef

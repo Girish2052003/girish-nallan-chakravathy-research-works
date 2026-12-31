@@ -1,0 +1,152 @@
+CH_W 32
+chord.o d6a0277181ac816c6526479ea2a798764bb410a31fe97332376b68f0e2c6977e text 7f3c2122d6e9cbbe4aa14cfb4d46af8cedc91a2c55008c690ef7c2dcd6a13524
+symbol append sites 14 buffers 2 bands 38 cases 6 steps 3801870
+symbol pop sites 23 buffers 0 bands 28 cases 6 steps 628926
+symbol translate sites 15 buffers 0 bands 15 cases 0 steps 0
+symbol apply_pad sites 15 buffers 0 bands 15 cases 0 steps 0
+symbol encrypt sites 56 buffers 3 bands 83 cases 3 steps 15769
+symbol ch_keygen sites 49 buffers 1 bands 70 cases 3 steps 42343
+source sequence ch_encaps loads 1 other spans 3
+symbol ch_encaps sites 48 buffers 3 bands 65 cases 3 steps 31866
+source sequence ch_decaps loads 5 other spans 6
+symbol ch_decaps sites 65 buffers 1 bands 89 cases 3 steps 18740
+action.o bad5932ac4865d4a60b02cb62c840deacaef1a51c83eea9da6724e6d704c0b2d text ac662939526555406fb9f6ffb7ff34fbfb9b26e5605d18df75d3120780267066
+symbol ratio_term sites 24 buffers 0 bands 24 cases 0 steps 0
+symbol differential sites 11 buffers 0 bands 11 cases 0 steps 0
+symbol twice sites 8 buffers 0 bands 8 cases 0 steps 0
+symbol multiple sites 27 buffers 0 bands 27 cases 8 steps 1992
+symbol collect sites 35 buffers 0 bands 293 cases 261 steps 77709
+symbol ch_act sites 291 buffers 0 bands 617 cases 134 steps 720426
+symbol ch_valid sites 51 buffers 0 bands 53 cases 3 steps 199552
+point.o 02e444730269223b619a13e29c5bc913306881bfbaea0363385ad03863d44dfd text 88bef103fd167e4122a57747d9cd46ee5b532024b3c2f65f4e356d0bf7627ae6
+symbol ch_param sites 12 buffers 3 bands 19 cases 3 steps 171
+field.o cd5819cb12fd96d11753a4b633c341926e2938f979e3749729ba0f4305e19dbd text 011abf8c3288ae0054dabbde2df0bc7e2f359478fddf20afe966484c86fba675
+symbol ch_clear sites 1 buffers 0 bands 1 cases 0 steps 0
+symbol ch_set sites 1 buffers 0 bands 1 cases 0 steps 0
+symbol ch_select sites 20 buffers 0 bands 20 cases 0 steps 0
+symbol ch_lt sites 3 buffers 0 bands 3 cases 1 steps 338
+symbol ch_cmp sites 5 buffers 0 bands 5 cases 1 steps 669
+symbol ch_zero sites 10 buffers 0 bands 10 cases 0 steps 0
+read-only argument ch_bits read sites 2 ancestor instructions 13
+symbol ch_bits sites 4 buffers 0 bands 4 cases 1 steps 333
+symbol ch_at sites 2 buffers 0 bands 2 cases 0 steps 0
+symbol ch_read sites 4 buffers 0 bands 132 cases 130 steps 119082
+symbol ch_write sites 2 buffers 0 bands 2 cases 4 steps 4708
+symbol ch_scale sites 2 buffers 0 bands 2 cases 1 steps 269
+symbol ch_div sites 2 buffers 0 bands 2 cases 1 steps 335
+symbol ch_iadd sites 3 buffers 0 bands 3 cases 1 steps 302
+symbol ch_isub sites 3 buffers 0 bands 3 cases 1 steps 366
+symbol ch_add sites 30 buffers 0 bands 30 cases 34 steps 13713
+symbol ch_sub sites 30 buffers 0 bands 30 cases 34 steps 13679
+symbol ch_half sites 31 buffers 0 bands 31 cases 34 steps 12663
+symbol ch_mul sites 56 buffers 0 bands 56 cases 34 steps 306686
+read-only argument power read sites 3 ancestor instructions 72
+symbol power sites 28 buffers 0 bands 28 cases 1 steps 362
+symbol ch_sqr sites 0 buffers 0 bands 0 cases 0 steps 0
+symbol ch_mont sites 0 buffers 0 bands 0 cases 0 steps 0
+symbol ch_norm sites 1 buffers 0 bands 1 cases 0 steps 0
+symbol ch_inv sites 14 buffers 0 bands 14 cases 1 steps 636
+symbol ch_leg sites 26 buffers 0 bands 26 cases 1 steps 990
+symbol ch_get_sizes sites 10 buffers 0 bands 10 cases 0 steps 0
+symbol ch_init sites 104 buffers 0 bands 104 cases 37 steps 262008
+symbol ch_bound sites 25 buffers 0 bands 25 cases 1 steps 14068
+matched setup 128 context f94b1e4fa70d5602f85531313e70a762cea6327281f88820924cf26cb32ddc4e prefix e2a69f0e65a06473bf76b2bf3343c2bd4ecf8fcd62c0d14cf6043742a696a102
+matched setup 192 context 8b26bb616e4f70d588317633fe453204275a1ba351ce57f5910dfc36c8e4f0a1 prefix f41a76f1b7186acba9b35bcdfe979f2ac2a881aeccbf0069213c8419130aa313
+matched setup 256 context 6d0cad754be03bbd39303c1dfe1b6dba0cea4912c552482f2382c8ca0818abb8 prefix 94def5ded0b63a5d5cc6dd8c0761efd9650d81404060b2e26656f913732dbc22
+shake.o 76c197e93ea2457daeeb0d35e856c216e98edddedab29b7d30a7e56b6d24ccaf text dea70ce0627aa62a3fabb99da5937eac7900d859f9dd6ce4317cabdb776de853
+symbol permute sites 187 buffers 0 bands 187 cases 1 steps 192094
+symbol ch_shake sites 17 buffers 0 bands 25 cases 9 steps 69256
+SHAKE rotation table 179d68cce62ccd0a6a642d0e951280890b7bfc3803274cb5070b59e30f19ebc8
+context ch_keygen loads 5 fixed spans 27 additional windows 1
+context ch_encaps loads 6 fixed spans 28 additional windows 1
+context ch_decaps loads 5 fixed spans 26 additional windows 1
+context transfers 155 after setup 151 consumers 9 longest example 2
+setup p sites 4 following instructions 478 later context spans 21
+setup words sites 1 following instructions 213 later context spans 10
+total loads 1365 variable 210 buffer sources 13
+evidence fixed=1145 paths=195 recursive=2 relocation=10 skipped=11 unsigned guard=2
+sources comparison=3 degree=7 draw=1 metadata=39 quotient=5 rotation=5 scalar=6 seen/index=5 settled=5 skipped=5
+Checked32.lean 54dcfafdcfa282adc828abd35400b5c35b143c86c9250b2a8b5d2f0e817d39b6
+CH_W 16
+chord.o 728f1ad20dcb9dd0d952ce72f5ba99b2566d834d48dfe565ef8ad803aba3a6f8 text 9c66573008855a9479f1bcd52b22d768f86813ea29a75611c99cfa7cd1c25aaf
+symbol append sites 14 buffers 2 bands 38 cases 6 steps 3801870
+symbol pop sites 23 buffers 0 bands 28 cases 6 steps 628926
+symbol translate sites 15 buffers 0 bands 15 cases 0 steps 0
+symbol apply_pad sites 15 buffers 0 bands 15 cases 0 steps 0
+symbol encrypt sites 58 buffers 3 bands 85 cases 3 steps 15781
+symbol ch_keygen sites 49 buffers 1 bands 70 cases 3 steps 42337
+source sequence ch_encaps loads 1 other spans 3
+symbol ch_encaps sites 48 buffers 3 bands 65 cases 3 steps 31866
+source sequence ch_decaps loads 5 other spans 6
+symbol ch_decaps sites 65 buffers 1 bands 89 cases 3 steps 18740
+action.o aac2710007061b4b0e1645edc5b1e950af1df617f3c1641a936146e8cef0ed19 text 319dfbc436ee03e8f8ce8649c5bd6ccc0a9b7603c9741b01df018fda04e13b6b
+symbol ratio_term sites 24 buffers 0 bands 24 cases 0 steps 0
+symbol differential sites 11 buffers 0 bands 11 cases 0 steps 0
+symbol twice sites 8 buffers 0 bands 8 cases 0 steps 0
+symbol multiple sites 31 buffers 0 bands 32 cases 8 steps 2120
+symbol collect sites 35 buffers 0 bands 293 cases 261 steps 77709
+symbol ch_act sites 308 buffers 0 bands 634 cases 134 steps 755187
+symbol ch_valid sites 51 buffers 0 bands 53 cases 3 steps 199552
+point.o 40d5dc422ee92741adbcdd094b2d754e90e0701d53dab57050a8ad54be9c35f4 text eb740cc978f530caf3546fc11f311d8e15b55df7b8f526383156862cf60d4e52
+symbol ch_param sites 12 buffers 3 bands 19 cases 3 steps 171
+field.o 2dc0e74c45b877ca5f2c7c262b6d8407bac407e3b0a612594dcc46a90a80f2fb text 1e2a304e0846626f8c1c1e420944f91bc1694558213121277db62799872d64e8
+symbol ch_clear sites 1 buffers 0 bands 1 cases 0 steps 0
+symbol ch_set sites 1 buffers 0 bands 1 cases 0 steps 0
+symbol ch_select sites 20 buffers 0 bands 20 cases 0 steps 0
+symbol ch_lt sites 3 buffers 0 bands 3 cases 1 steps 655
+symbol ch_cmp sites 5 buffers 0 bands 5 cases 1 steps 1308
+symbol ch_zero sites 14 buffers 0 bands 14 cases 0 steps 0
+read-only argument ch_bits read sites 2 ancestor instructions 12
+symbol ch_bits sites 4 buffers 0 bands 4 cases 1 steps 588
+symbol ch_at sites 2 buffers 0 bands 2 cases 0 steps 0
+symbol ch_read sites 4 buffers 0 bands 132 cases 130 steps 119082
+symbol ch_write sites 2 buffers 0 bands 2 cases 4 steps 4708
+symbol ch_scale sites 2 buffers 0 bands 2 cases 1 steps 525
+symbol ch_div sites 2 buffers 0 bands 2 cases 1 steps 655
+symbol ch_iadd sites 3 buffers 0 bands 3 cases 1 steps 589
+symbol ch_isub sites 3 buffers 0 bands 3 cases 1 steps 718
+symbol ch_add sites 34 buffers 0 bands 34 cases 66 steps 48721
+symbol ch_sub sites 34 buffers 0 bands 34 cases 66 steps 48655
+symbol ch_half sites 35 buffers 0 bands 35 cases 66 steps 49227
+symbol ch_mul sites 61 buffers 0 bands 61 cases 66 steps 2224017
+read-only argument power read sites 3 ancestor instructions 76
+symbol power sites 28 buffers 0 bands 28 cases 1 steps 617
+symbol ch_sqr sites 0 buffers 0 bands 0 cases 0 steps 0
+symbol ch_mont sites 0 buffers 0 bands 0 cases 0 steps 0
+symbol ch_norm sites 1 buffers 0 bands 1 cases 0 steps 0
+symbol ch_inv sites 18 buffers 0 bands 18 cases 1 steps 1250
+symbol ch_leg sites 34 buffers 0 bands 34 cases 1 steps 1916
+symbol ch_get_sizes sites 10 buffers 0 bands 10 cases 0 steps 0
+symbol ch_init sites 116 buffers 0 bands 116 cases 69 steps 669402
+symbol ch_bound sites 22 buffers 0 bands 22 cases 1 steps 52757
+matched setup 128 context af386121e5eb12f13843b4fdf4fa4fc7afe1126443304ccd7786ae8b10729a32 prefix aadd66f02f1ccf46c786dd6f19a8444f2009977274653085ed409825623b443a
+matched setup 192 context 48991aec66b2d39c9b6136221df5222e6729346e94038c4335adcb594eb46471 prefix bd49fc2e712b8121ea386bd4be7c676ca97793f70345d9043f3ec89147cc5e5a
+matched setup 256 context 08b70050c3bae77d8c45d7e7a2224be89b75f27ec0908bb74837510e2fc3c060 prefix 7dd9791a8928ff4504ea2ab3bd4f34df9c17ef9dc595e8e98718c6341ee79014
+shake.o 76c197e93ea2457daeeb0d35e856c216e98edddedab29b7d30a7e56b6d24ccaf text dea70ce0627aa62a3fabb99da5937eac7900d859f9dd6ce4317cabdb776de853
+symbol permute sites 187 buffers 0 bands 187 cases 1 steps 192094
+symbol ch_shake sites 17 buffers 0 bands 25 cases 9 steps 69256
+SHAKE rotation table 179d68cce62ccd0a6a642d0e951280890b7bfc3803274cb5070b59e30f19ebc8
+context ch_keygen loads 5 fixed spans 27 additional windows 1
+context ch_encaps loads 6 fixed spans 28 additional windows 1
+context ch_decaps loads 5 fixed spans 26 additional windows 1
+context transfers 155 after setup 151 consumers 9 longest example 2
+setup p sites 4 following instructions 530 later context spans 21
+setup words sites 1 following instructions 246 later context spans 10
+total loads 1430 variable 235 buffer sources 13
+evidence fixed=1185 paths=220 recursive=2 relocation=10 skipped=11 unsigned guard=2
+sources comparison=3 degree=7 draw=1 metadata=39 quotient=5 rotation=5 scalar=6 seen/index=5 settled=5 skipped=5
+Checked16.lean fcbaf6256c2671bd9905a77099d0f7e96abac8d7b2f4120d4cb5d98cccae5262
+Routes.tsv e3c5563a1e265541b0fb91963c900fd6c16303fe0fa327f0d7c987af7f0c156c
+Reach.tsv 1db9a891c0c235192530add45dc0c489cfc224915d2fa1cb5d9fb4c8a0b0223c
+Later.tsv 931035438574fc159485299bd106466f208b352881eeb7dde65a5954ab52dce3
+SetupReads.tsv 88ed77e49d1117f0629adb77a13ff69995b1630db0fde83b14b01422eaf017f5
+Sequences.tsv 2c061eff3d019f25618dac9aa6c43274fb3008282b93821e84e6a95b357613d1
+BufferUses.tsv 0313f764bd3089fc82ab545a9719c74300cd2814dc7b5950d9659001c51c04c9
+DataUses.tsv cc05a6a98e2e811b932a1add184b53b9a251743bd906f523226976b3f1b265ec
+Directory.tsv 0cc1039d15ce32e3de37d730ce5c12aea913d5f27106e3a65c58dc49701cd6cc
+Bounds.tsv e30553e308977d5c9e48ab4ab607466c75ba802306b4a49ee68e040579774f92
+Loads.tsv 68244cf54b3f1f4d58ec87031e22c570247429293c40f96f5a90182dfa4fe334
+Readers.tsv f18bf1e25328f53eecd65557dac4aa2f7f8887b899856895fc8f2a4913d50269
+Sources.tsv 454ffdbfe3ed35d401d0325033cf05dfd29196a9257b248df541801ea3937ee2
+Skipped.tsv 8b8293df2060a59075fbcbd200db44a4597c0ffc39766eb49d50753b7736f19a
+Constants.tsv 5b5c734b2b596829b70213387b17438b73b535e51baf86c2f8381e50895a5b24
