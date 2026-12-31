@@ -1,0 +1,216 @@
+[ch_clear.overflow.1] line 6 arithmetic overflow on unsigned - in len - 1u: SUCCESS
+[ch_clear.overflow.1] line 6 arithmetic overflow on unsigned - in len - 1ul: SUCCESS
+[ch_clear.pointer_arithmetic.1] line 5 pointer arithmetic: pointer NULL in q + 1: SUCCESS
+[ch_clear.pointer_arithmetic.1] line 5 pointer arithmetic: pointer NULL in q + 1l: SUCCESS
+[ch_clear.pointer_arithmetic.2] line 5 pointer arithmetic: pointer invalid in q + 1: SUCCESS
+[ch_clear.pointer_arithmetic.2] line 5 pointer arithmetic: pointer invalid in q + 1l: SUCCESS
+[ch_clear.pointer_arithmetic.3] line 5 pointer arithmetic: deallocated dynamic object in q + 1: SUCCESS
+[ch_clear.pointer_arithmetic.3] line 5 pointer arithmetic: deallocated dynamic object in q + 1l: SUCCESS
+[ch_clear.pointer_arithmetic.4] line 5 pointer arithmetic: dead object in q + 1: SUCCESS
+[ch_clear.pointer_arithmetic.4] line 5 pointer arithmetic: dead object in q + 1l: SUCCESS
+[ch_clear.pointer_arithmetic.5] line 5 pointer arithmetic: pointer outside object bounds in q + 1: SUCCESS
+[ch_clear.pointer_arithmetic.5] line 5 pointer arithmetic: pointer outside object bounds in q + 1l: SUCCESS
+[ch_clear.pointer_arithmetic.6] line 5 pointer arithmetic: invalid integer address in q + 1: SUCCESS
+[ch_clear.pointer_arithmetic.6] line 5 pointer arithmetic: invalid integer address in q + 1l: SUCCESS
+[ch_clear.pointer_dereference.1] line 5 dereference failure: pointer NULL in *tmp_post_q: SUCCESS
+[ch_clear.pointer_dereference.2] line 5 dereference failure: pointer invalid in *tmp_post_q: SUCCESS
+[ch_clear.pointer_dereference.3] line 5 dereference failure: deallocated dynamic object in *tmp_post_q: SUCCESS
+[ch_clear.pointer_dereference.4] line 5 dereference failure: dead object in *tmp_post_q: SUCCESS
+[ch_clear.pointer_dereference.5] line 5 dereference failure: pointer outside object bounds in *tmp_post_q: SUCCESS
+[ch_clear.pointer_dereference.6] line 5 dereference failure: invalid integer address in *tmp_post_q: SUCCESS
+[ch_get_sizes.pointer_dereference.10] line 16 dereference failure: dead object in s->sk_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.11] line 16 dereference failure: pointer outside object bounds in s->sk_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.12] line 16 dereference failure: invalid integer address in s->sk_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.13] line 17 dereference failure: pointer NULL in s->ct_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.14] line 17 dereference failure: pointer invalid in s->ct_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.15] line 17 dereference failure: deallocated dynamic object in s->ct_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.16] line 17 dereference failure: dead object in s->ct_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.17] line 17 dereference failure: pointer outside object bounds in s->ct_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.18] line 17 dereference failure: invalid integer address in s->ct_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.19] line 17 dereference failure: pointer NULL in s->m_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.1] line 16 dereference failure: pointer NULL in s->pk_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.20] line 17 dereference failure: pointer invalid in s->m_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.21] line 17 dereference failure: deallocated dynamic object in s->m_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.22] line 17 dereference failure: dead object in s->m_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.23] line 17 dereference failure: pointer outside object bounds in s->m_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.24] line 17 dereference failure: invalid integer address in s->m_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.25] line 20 dereference failure: pointer NULL in s->pk_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.26] line 20 dereference failure: pointer invalid in s->pk_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.27] line 20 dereference failure: deallocated dynamic object in s->pk_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.28] line 20 dereference failure: dead object in s->pk_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.29] line 20 dereference failure: pointer outside object bounds in s->pk_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.2] line 16 dereference failure: pointer invalid in s->pk_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.30] line 20 dereference failure: invalid integer address in s->pk_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.31] line 20 dereference failure: pointer NULL in s->sk_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.32] line 20 dereference failure: pointer invalid in s->sk_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.33] line 20 dereference failure: deallocated dynamic object in s->sk_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.34] line 20 dereference failure: dead object in s->sk_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.35] line 20 dereference failure: pointer outside object bounds in s->sk_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.36] line 20 dereference failure: invalid integer address in s->sk_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.37] line 21 dereference failure: pointer NULL in s->ct_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.38] line 21 dereference failure: pointer invalid in s->ct_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.39] line 21 dereference failure: deallocated dynamic object in s->ct_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.3] line 16 dereference failure: deallocated dynamic object in s->pk_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.40] line 21 dereference failure: dead object in s->ct_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.41] line 21 dereference failure: pointer outside object bounds in s->ct_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.42] line 21 dereference failure: invalid integer address in s->ct_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.43] line 21 dereference failure: pointer NULL in s->m_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.44] line 21 dereference failure: pointer invalid in s->m_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.45] line 21 dereference failure: deallocated dynamic object in s->m_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.46] line 21 dereference failure: dead object in s->m_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.47] line 21 dereference failure: pointer outside object bounds in s->m_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.48] line 21 dereference failure: invalid integer address in s->m_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.49] line 24 dereference failure: pointer NULL in s->pk_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.4] line 16 dereference failure: dead object in s->pk_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.50] line 24 dereference failure: pointer invalid in s->pk_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.51] line 24 dereference failure: deallocated dynamic object in s->pk_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.52] line 24 dereference failure: dead object in s->pk_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.53] line 24 dereference failure: pointer outside object bounds in s->pk_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.54] line 24 dereference failure: invalid integer address in s->pk_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.55] line 24 dereference failure: pointer NULL in s->sk_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.56] line 24 dereference failure: pointer invalid in s->sk_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.57] line 24 dereference failure: deallocated dynamic object in s->sk_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.58] line 24 dereference failure: dead object in s->sk_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.59] line 24 dereference failure: pointer outside object bounds in s->sk_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.5] line 16 dereference failure: pointer outside object bounds in s->pk_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.60] line 24 dereference failure: invalid integer address in s->sk_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.61] line 25 dereference failure: pointer NULL in s->ct_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.62] line 25 dereference failure: pointer invalid in s->ct_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.63] line 25 dereference failure: deallocated dynamic object in s->ct_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.64] line 25 dereference failure: dead object in s->ct_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.65] line 25 dereference failure: pointer outside object bounds in s->ct_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.66] line 25 dereference failure: invalid integer address in s->ct_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.67] line 25 dereference failure: pointer NULL in s->m_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.68] line 25 dereference failure: pointer invalid in s->m_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.69] line 25 dereference failure: deallocated dynamic object in s->m_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.6] line 16 dereference failure: invalid integer address in s->pk_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.70] line 25 dereference failure: dead object in s->m_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.71] line 25 dereference failure: pointer outside object bounds in s->m_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.72] line 25 dereference failure: invalid integer address in s->m_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.73] line 29 dereference failure: pointer NULL in s->pk_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.74] line 29 dereference failure: pointer invalid in s->pk_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.75] line 29 dereference failure: deallocated dynamic object in s->pk_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.76] line 29 dereference failure: dead object in s->pk_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.77] line 29 dereference failure: pointer outside object bounds in s->pk_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.78] line 29 dereference failure: invalid integer address in s->pk_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.79] line 29 dereference failure: pointer NULL in s->sk_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.7] line 16 dereference failure: pointer NULL in s->sk_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.80] line 29 dereference failure: pointer invalid in s->sk_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.81] line 29 dereference failure: deallocated dynamic object in s->sk_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.82] line 29 dereference failure: dead object in s->sk_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.83] line 29 dereference failure: pointer outside object bounds in s->sk_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.84] line 29 dereference failure: invalid integer address in s->sk_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.85] line 30 dereference failure: pointer NULL in s->ct_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.86] line 30 dereference failure: pointer invalid in s->ct_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.87] line 30 dereference failure: deallocated dynamic object in s->ct_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.88] line 30 dereference failure: dead object in s->ct_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.89] line 30 dereference failure: pointer outside object bounds in s->ct_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.8] line 16 dereference failure: pointer invalid in s->sk_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.90] line 30 dereference failure: invalid integer address in s->ct_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.91] line 30 dereference failure: pointer NULL in s->m_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.92] line 30 dereference failure: pointer invalid in s->m_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.93] line 30 dereference failure: deallocated dynamic object in s->m_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.94] line 30 dereference failure: dead object in s->m_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.95] line 30 dereference failure: pointer outside object bounds in s->m_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.96] line 30 dereference failure: invalid integer address in s->m_bytes: SUCCESS
+[ch_get_sizes.pointer_dereference.9] line 16 dereference failure: deallocated dynamic object in s->sk_bytes: SUCCESS
+[ch_init.precondition_instance.1] line 53 memset destination region writeable: SUCCESS
+[clear_case.array_bounds.1] line 99 array 'data'.v upper bound in data.v[(signed int)i]: SUCCESS
+[clear_case.array_bounds.1] line 99 array 'data'.v upper bound in data.v[(signed long int)i]: SUCCESS
+[clear_case.assertion.1] line 99 assertion data.v[i] == 0: SUCCESS
+[destination.assertion.1] line 154 assertion n <= cap: SUCCESS
+[destination.overflow.1] line 155 arithmetic overflow on unsigned - in cap - n: SUCCESS
+[destination.pointer_arithmetic.1] line 155 pointer arithmetic: pointer NULL in base + (signed int)(cap - n): SUCCESS
+[destination.pointer_arithmetic.1] line 155 pointer arithmetic: pointer NULL in base + (signed long int)(cap - n): SUCCESS
+[destination.pointer_arithmetic.2] line 155 pointer arithmetic: pointer invalid in base + (signed int)(cap - n): SUCCESS
+[destination.pointer_arithmetic.2] line 155 pointer arithmetic: pointer invalid in base + (signed long int)(cap - n): SUCCESS
+[destination.pointer_arithmetic.3] line 155 pointer arithmetic: deallocated dynamic object in base + (signed int)(cap - n): SUCCESS
+[destination.pointer_arithmetic.3] line 155 pointer arithmetic: deallocated dynamic object in base + (signed long int)(cap - n): SUCCESS
+[destination.pointer_arithmetic.4] line 155 pointer arithmetic: dead object in base + (signed int)(cap - n): SUCCESS
+[destination.pointer_arithmetic.4] line 155 pointer arithmetic: dead object in base + (signed long int)(cap - n): SUCCESS
+[destination.pointer_arithmetic.5] line 155 pointer arithmetic: pointer outside object bounds in base + (signed int)(cap - n): SUCCESS
+[destination.pointer_arithmetic.5] line 155 pointer arithmetic: pointer outside object bounds in base + (signed long int)(cap - n): SUCCESS
+[destination.pointer_arithmetic.6] line 155 pointer arithmetic: invalid integer address in base + (signed int)(cap - n): SUCCESS
+[destination.pointer_arithmetic.6] line 155 pointer arithmetic: invalid integer address in base + (signed long int)(cap - n): SUCCESS
+[event_clear.array_bounds.1] line 74 array 'addresses' upper bound in addresses[(signed int)issued]: SUCCESS
+[event_clear.array_bounds.1] line 74 array 'addresses' upper bound in addresses[(signed long int)issued]: SUCCESS
+[event_clear.array_bounds.2] line 75 array 'lengths' upper bound in lengths[(signed int)issued]: SUCCESS
+[event_clear.array_bounds.2] line 75 array 'lengths' upper bound in lengths[(signed long int)issued]: SUCCESS
+[event_clear.assertion.1] line 73 assertion issued < expected && issued < 2: SUCCESS
+[event_clear.assertion.2] line 74 assertion dst == addresses[issued]: SUCCESS
+[event_clear.assertion.3] line 75 assertion n == lengths[issued]: SUCCESS
+[event_clear.assertion.4] line 76 assertion dst != NULL && n != 0: SUCCESS
+[event_clear.assertion.5] line 77 assertion n == 32 || n == 38 || n == 52 || n == 65 || n == 66 || n == 97 || n == 129 || n == 250 || n == 374 || n == 498 || n == 1 || n == 2 || n == 4: SUCCESS
+[event_clear.overflow.1] line 83 arithmetic overflow on unsigned + in issued + 1u: SUCCESS
+[event_clear.pointer_arithmetic.1] line 82 pointer arithmetic: pointer NULL in p + (signed int)i: SUCCESS
+[event_clear.pointer_arithmetic.1] line 82 pointer arithmetic: pointer NULL in p + (signed long int)i: SUCCESS
+[event_clear.pointer_arithmetic.2] line 82 pointer arithmetic: pointer invalid in p + (signed int)i: SUCCESS
+[event_clear.pointer_arithmetic.2] line 82 pointer arithmetic: pointer invalid in p + (signed long int)i: SUCCESS
+[event_clear.pointer_arithmetic.3] line 82 pointer arithmetic: deallocated dynamic object in p + (signed int)i: SUCCESS
+[event_clear.pointer_arithmetic.3] line 82 pointer arithmetic: deallocated dynamic object in p + (signed long int)i: SUCCESS
+[event_clear.pointer_arithmetic.4] line 82 pointer arithmetic: dead object in p + (signed int)i: SUCCESS
+[event_clear.pointer_arithmetic.4] line 82 pointer arithmetic: dead object in p + (signed long int)i: SUCCESS
+[event_clear.pointer_arithmetic.5] line 82 pointer arithmetic: pointer outside object bounds in p + (signed int)i: SUCCESS
+[event_clear.pointer_arithmetic.5] line 82 pointer arithmetic: pointer outside object bounds in p + (signed long int)i: SUCCESS
+[event_clear.pointer_arithmetic.6] line 82 pointer arithmetic: invalid integer address in p + (signed int)i: SUCCESS
+[event_clear.pointer_arithmetic.6] line 82 pointer arithmetic: invalid integer address in p + (signed long int)i: SUCCESS
+[event_clear.pointer_dereference.1] line 82 dereference failure: pointer NULL in p[(signed int)i]: SUCCESS
+[event_clear.pointer_dereference.1] line 82 dereference failure: pointer NULL in p[(signed long int)i]: SUCCESS
+[event_clear.pointer_dereference.2] line 82 dereference failure: pointer invalid in p[(signed int)i]: SUCCESS
+[event_clear.pointer_dereference.2] line 82 dereference failure: pointer invalid in p[(signed long int)i]: SUCCESS
+[event_clear.pointer_dereference.3] line 82 dereference failure: deallocated dynamic object in p[(signed int)i]: SUCCESS
+[event_clear.pointer_dereference.3] line 82 dereference failure: deallocated dynamic object in p[(signed long int)i]: SUCCESS
+[event_clear.pointer_dereference.4] line 82 dereference failure: dead object in p[(signed int)i]: SUCCESS
+[event_clear.pointer_dereference.4] line 82 dereference failure: dead object in p[(signed long int)i]: SUCCESS
+[event_clear.pointer_dereference.5] line 82 dereference failure: pointer outside object bounds in p[(signed int)i]: SUCCESS
+[event_clear.pointer_dereference.5] line 82 dereference failure: pointer outside object bounds in p[(signed long int)i]: SUCCESS
+[event_clear.pointer_dereference.6] line 82 dereference failure: invalid integer address in p[(signed int)i]: SUCCESS
+[event_clear.pointer_dereference.6] line 82 dereference failure: invalid integer address in p[(signed long int)i]: SUCCESS
+[expect_clear.array_bounds.1] line 63 array 'addresses' upper bound in addresses[(signed int)expected]: SUCCESS
+[expect_clear.array_bounds.1] line 63 array 'addresses' upper bound in addresses[(signed long int)expected]: SUCCESS
+[expect_clear.array_bounds.2] line 64 array 'lengths' upper bound in lengths[(signed int)expected]: SUCCESS
+[expect_clear.array_bounds.2] line 64 array 'lengths' upper bound in lengths[(signed long int)expected]: SUCCESS
+[expect_clear.assertion.1] line 60 assertion n <= cap: SUCCESS
+[expect_clear.assertion.2] line 62 assertion expected < 2: SUCCESS
+[expect_clear.overflow.1] line 63 arithmetic overflow on unsigned - in cap - n: SUCCESS
+[expect_clear.overflow.2] line 65 arithmetic overflow on unsigned + in expected + 1u: SUCCESS
+[expect_clear.pointer_arithmetic.1] line 63 pointer arithmetic: pointer NULL in base + (signed int)(cap - n): SUCCESS
+[expect_clear.pointer_arithmetic.1] line 63 pointer arithmetic: pointer NULL in base + (signed long int)(cap - n): SUCCESS
+[expect_clear.pointer_arithmetic.2] line 63 pointer arithmetic: pointer invalid in base + (signed int)(cap - n): SUCCESS
+[expect_clear.pointer_arithmetic.2] line 63 pointer arithmetic: pointer invalid in base + (signed long int)(cap - n): SUCCESS
+[expect_clear.pointer_arithmetic.3] line 63 pointer arithmetic: deallocated dynamic object in base + (signed int)(cap - n): SUCCESS
+[expect_clear.pointer_arithmetic.3] line 63 pointer arithmetic: deallocated dynamic object in base + (signed long int)(cap - n): SUCCESS
+[expect_clear.pointer_arithmetic.4] line 63 pointer arithmetic: dead object in base + (signed int)(cap - n): SUCCESS
+[expect_clear.pointer_arithmetic.4] line 63 pointer arithmetic: dead object in base + (signed long int)(cap - n): SUCCESS
+[expect_clear.pointer_arithmetic.5] line 63 pointer arithmetic: pointer outside object bounds in base + (signed int)(cap - n): SUCCESS
+[expect_clear.pointer_arithmetic.5] line 63 pointer arithmetic: pointer outside object bounds in base + (signed long int)(cap - n): SUCCESS
+[expect_clear.pointer_arithmetic.6] line 63 pointer arithmetic: invalid integer address in base + (signed int)(cap - n): SUCCESS
+[expect_clear.pointer_arithmetic.6] line 63 pointer arithmetic: invalid integer address in base + (signed long int)(cap - n): SUCCESS
+[generate_case.assertion.1] line 185 assertion r == (entered ? ENTER_CORE : CH_INVALID): SUCCESS
+[generate_case.assertion.2] line 186 assertion !rng_seen: SUCCESS
+[generate_case.assertion.3] line 187 assertion issued == expected: SUCCESS
+[generate_case.pointer_arithmetic.1] line 176 pointer arithmetic: dead object in &token + (signed long int)1: SUCCESS
+[generate_case.pointer_arithmetic.1] line 176 pointer arithmetic: dead object in &token + 1: SUCCESS
+[receive_case.assertion.1] line 247 assertion parser_seen == parse: SUCCESS
+[receive_case.assertion.2] line 248 assertion r == CH_INVALID: SUCCESS
+[receive_case.assertion.3] line 249 assertion r == CH_REJECT: SUCCESS
+[receive_case.assertion.4] line 250 assertion r == ENTER_CORE: SUCCESS
+[receive_case.assertion.5] line 251 assertion issued == expected: SUCCESS
+[receive_case.pointer_arithmetic.1] line 246 pointer arithmetic: dead object in &in_ct + (signed long int)1: SUCCESS
+[receive_case.pointer_arithmetic.1] line 246 pointer arithmetic: dead object in &in_ct + 1: SUCCESS
+[receive_case.pointer_arithmetic.2] line 246 pointer arithmetic: dead object in &in_sk + (signed long int)1: SUCCESS
+[receive_case.pointer_arithmetic.2] line 246 pointer arithmetic: dead object in &in_sk + 1: SUCCESS
+[send_case.assertion.1] line 219 assertion r == (entered ? ENTER_CORE : CH_INVALID): SUCCESS
+[send_case.assertion.2] line 220 assertion !rng_seen: SUCCESS
+[send_case.assertion.3] line 221 assertion issued == expected: SUCCESS
+[send_case.pointer_arithmetic.1] line 210 pointer arithmetic: dead object in &token + (signed long int)1: SUCCESS
+[send_case.pointer_arithmetic.1] line 210 pointer arithmetic: dead object in &token + 1: SUCCESS
+[send_case.pointer_arithmetic.2] line 218 pointer arithmetic: dead object in &in + (signed long int)1: SUCCESS
+[send_case.pointer_arithmetic.2] line 218 pointer arithmetic: dead object in &in + 1: SUCCESS
+[sizes_case.assertion.1] line 132 assertion r == (valid ? CH_OK : CH_INVALID): SUCCESS
+[sizes_case.assertion.2] line 134 assertion actual.pk_bytes == want.pk_bytes: SUCCESS
+[sizes_case.assertion.3] line 135 assertion actual.sk_bytes == want.sk_bytes: SUCCESS
+[sizes_case.assertion.4] line 136 assertion actual.ct_bytes == want.ct_bytes: SUCCESS
+[sizes_case.assertion.5] line 137 assertion actual.m_bytes == want.m_bytes: SUCCESS
+[unpack.assertion.1] line 45 assertion !parser_seen: SUCCESS
+[unpack.assertion.2] line 46 assertion c != NULL && ct != NULL && v != NULL && m != NULL: SUCCESS
