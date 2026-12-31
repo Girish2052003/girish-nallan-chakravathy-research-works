@@ -6,6 +6,8 @@
 
 This is a **reconstruction**. Two C files match previously recorded hashes. The other original implementation files and the full historical verification bundle have not been restored byte for byte. [The provenance record](RECOVERY.md) distinguishes earlier reports from results obtained here.
 
+[Assumption register](ASSUMPTIONS.md) · [Security games and scope](SECURITY_GAMES.md) · [Contribution and prior work](PRIOR_ART.md)
+
 ## Reproduce the baseline
 
 Run these commands from `C90-Implementation`. The library itself is C90. The independent oracles require Python 3.10+ and the proof replay requires Lean 4.19.0.
@@ -22,6 +24,9 @@ python3 -IBS c90/tests/check_codec.py
 python3 -IBS ../research-isogenies/round18/check_primes.py
 sh assurance/standalone/check.sh
 sh assurance/fields/check.sh
+sh assurance/sampling/check.sh
+sh c90/verification/control/check.sh
+sh c90/verification/arithmetic/check.sh
 sh c90/verification/ct/run.sh
 ```
 
@@ -40,6 +45,8 @@ The [field certificate proofs](assurance/fields/README.md) establish primality o
 The [six-module Lean replay](assurance/standalone/CHECKS.txt) checks T1–T8, canonical byte encoding, transcript layout, concrete profile sizes and deterministic API agreement and acceptance. The model assumes composition, commutation and sign laws of the action, correct validation of honest coefficients and a deterministic XOF. It does not interpret the C memory model or prove that the physical isogeny implementation realizes those laws.
 
 [Build and small exchange](evidence/c90.txt) · [Arithmetic comparisons](evidence/FIELD.txt) · [Packing and SHAKE](evidence/CODEC.txt) · [Affine comparisons](evidence/AFFINE.txt) · [Exhaustive actions](evidence/ACTIONS.txt) · [Prime certificates](evidence/primes.txt) · [Sanitizers](evidence/sanitizers.txt) · [Memcheck](evidence/memcheck.txt)
+
+The [bounded control model](c90/verification/control/README.md) checks selection, failure priorities, output clearing and re-encryption comparison under its caller contracts. The [Montgomery model](c90/verification/arithmetic/README.md) proves digit and reduction identities and checks the actual C context constants. The [finite sampling proofs](assurance/sampling/README.md) establish equal counts of eligible first choices for uniform tapes.
 
 The small-field Memcheck test requires Valgrind with development headers. It marks entropy and the decapsulation secret as undefined during selected calls and makes outputs public only on return. It exercises a successful exchange and a modified ciphertext on both limb configurations. The sanitizer and Memcheck results apply to the executions shown. Universal memory safety, binary constant time and an end-to-end equivalence theorem between the C and Lean programs remain open.
 

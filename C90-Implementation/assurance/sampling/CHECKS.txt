@@ -1,0 +1,6 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+'Chord.Selection.first_swap' depends on axioms: [propext]
+'Chord.Selection.exchange' depends on axioms: [propext]
+'Chord.Selection.no_hit' depends on axioms: [propext, Quot.sound]
+'Chord.Selection.failures' depends on axioms: [propext, Quot.sound]
+'Chord.Selection.lowSymbols' depends on axioms: [propext, Quot.sound]
