@@ -14,6 +14,7 @@ Use a fresh checkout of this repository. Keep the `research-isogenies/round18` f
 | `sh replay.sh easycrypt` | Replay all three classical game files with [EasyCrypt and Why3](assurance/easycrypt/README.md) and check that a false lemma fails |
 | `sh replay.sh objects` | Rebuild and compare the optimized x86-64 [library](c90/verification/trace/README.md) and [checked wrappers](c90/verification/checked-trace/README.md), regenerate Lean certificates and check both sets |
 | `sh replay.sh calls` | Check wrapper, [guard](c90/verification/guards/README.md), [dispatch](c90/verification/dispatch/README.md), [framing](c90/verification/framing/README.md), round and sponge drivers. Use CBMC 6.11.0, Z3 4.12.6 and GCC multilib headers |
+| `sh replay.sh composition` | Recompute the [API and group action analyses](c90/verification/composition/README.md) with Frama-C Eva 25.0-beta and the compact index step with CBMC 6.11.0 |
 | `sh replay.sh radix` | Replay [radix conversion](c90/verification/radix/README.md) with the arithmetic toolchain and Frama-C Eva 25.0-beta. Compare the raw results, including the i386 library specification diagnostics |
 | `sh replay.sh arithmetic` | Compare complete [limb](c90/verification/limbs/README.md) and [field bridge](c90/verification/zmod/README.md) CBMC records with fresh runs. Requires Z3 4.13.3 and the same CBMC installation |
 | `sh replay.sh all` | Run every group serially. Allow several hours, especially for full-size exchanges, proof compilation and solver runs |

@@ -18,6 +18,10 @@ The records here are outputs from the reconstruction. The [verification suppleme
 | [ASan and UBSan](sanitizers.txt) | `make -C c90 sanitize` | No diagnostic on the light suite in the two builds |
 | [Memcheck](memcheck.txt) | `sh c90/verification/ct/run.sh` | No Memcheck error on the two tiny-profile executions with marked entropy, secret input and declassification at API return |
 
+## Runtime checks by model
+
+The [initial Eva records](../c90/verification/eva/README.md) contain 72 scoped analyses. The second matrix covers [36 API programs](../c90/verification/composition/API.txt) and [36 action and validation programs](../c90/verification/composition/GROUP.txt). The [i386 radix group](../c90/verification/radix/results/i386.txt) adds eight. These 152 driver executions overlap. Their zero-alarm results cover reached operations under the [specific contracts](../c90/verification/composition/README.md) and library models. The i386 radix log includes diagnostics about unsupported standard-library logic terms.
+
 ## Known-answer test details
 
 [The fixture generator](../c90/tests/vectors.py) reads the profile JSON files from [Round 18](../../research-isogenies/round18/) and checks H with `hashlib.shake_256`. The tiny example has a separate fixed record. [The C harness](../c90/tests/kat.c) uses deterministic callbacks that repeat the public test tape on each of the two draws and the chosen message on each of the 256 draws. It checks all field lengths and uses byte comparisons on the complete serialized objects. The fixture header remains usable without Python.

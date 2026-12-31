@@ -56,7 +56,7 @@ case "${1:-fast}" in
         sh c90/verification/trace/check.sh
         sh c90/verification/checked-trace/check.sh
         ;;
-    calls|radix|arithmetic)
+    calls|composition|radix|arithmetic)
         sh assurance/replay-sources.sh "$1"
         ;;
     inventory)
@@ -68,13 +68,13 @@ case "${1:-fast}" in
         diff -u evidence/inventory.txt "$output"
         ;;
     all)
-        for phase in inventory fast vectors lean mathlib helpers easycrypt objects tools calls radix arithmetic
+        for phase in inventory fast vectors lean mathlib helpers easycrypt objects tools calls composition radix arithmetic
         do
             sh ./replay.sh "$phase"
         done
         ;;
     *)
-        echo "Usage: sh replay.sh [fast|vectors|lean|mathlib|helpers|tools|easycrypt|objects|calls|radix|arithmetic|inventory|all]" >&2
+        echo "Usage: sh replay.sh [fast|vectors|lean|mathlib|helpers|tools|easycrypt|objects|calls|composition|radix|arithmetic|inventory|all]" >&2
         exit 2
         ;;
 esac

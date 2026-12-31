@@ -27,6 +27,11 @@ case "${1:-}" in
         check_log keccak/ROUND.txt keccak/round.sh
         check_log keccak/SPONGE.txt keccak/sponge.sh
         ;;
+    composition)
+        check_log composition/API.txt composition/run.sh
+        check_log composition/GROUP.txt composition/group.sh
+        check_log composition/PREFIX.txt composition/prefix.sh
+        ;;
     radix)
         if [ -n "${ARITH_Z3_DIR:-}" ]; then
             export PATH="$ARITH_Z3_DIR:$PATH"
@@ -52,5 +57,5 @@ case "${1:-}" in
         sha256sum --quiet -c "$out/field/sources.sha256"
         diff -ur results "$out/field"
         ;;
-    *) echo "Use calls, radix or arithmetic" >&2; exit 2 ;;
+    *) echo "Use calls, composition, radix or arithmetic" >&2; exit 2 ;;
 esac

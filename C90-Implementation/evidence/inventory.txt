@@ -8,5 +8,6 @@ Both generated Lean sources match
 72 distinct zero-alarm Eva summaries
 42 EasyCrypt lemma records and one rejected false statement
 8 additional zero-alarm i386 radix summaries, 44 valid preconditions
-619 additional CBMC analyses, 54376 property instances
+621 additional CBMC analyses, 54570 property instances
+72 additional zero-alarm Eva summaries, 2151 valid reached properties
 Evidence consistency checks passed. Run replay.sh to repeat the verification.
