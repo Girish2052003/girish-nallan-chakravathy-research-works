@@ -18,7 +18,7 @@ This is a **reconstruction**. Two C files match previously recorded hashes. The 
 | [Projective action](assurance/formal/README.md) | Conditional ladder, transport and schedule proofs with [33 observed action records](c90/verification/visits/README.md) | Geometric hypotheses and sufficiency of the finite schedule on arbitrary inputs |
 | [Executed checks](evidence/README.md) | Full-size KATs, exhaustive small-field checks, 11 reference tests, memory and arithmetic checks | Scope of tested inputs and modeled objects |
 | [Implementation review](c90/verification/binary/README.md) | Pinned compiler and branch checks | Global machine-level constant time and memory safety |
-| [Confidentiality](SECURITY_GAMES.md) | Conditional written bounds | Computational premise, reduction mechanization and transfer to the bounded implementation |
+| [Confidentiality](SECURITY_GAMES.md) | [EasyCrypt classical game and exception bounds](assurance/easycrypt/README.md) | Computational premise, reduction mechanization and transfer to the bounded implementation |
 
 ## Reproduce the baseline
 
@@ -26,6 +26,7 @@ Run these commands from `C90-Implementation`. For the complete set of commands i
 
 ```sh
 make -C c90 check
+sh c90/checked/run.sh light
 make -C c90 fixtures
 make -C c90 full
 make -C c90 sanitize
@@ -40,6 +41,7 @@ sh assurance/fields/check.sh
 sh assurance/sampling/check.sh
 sh assurance/codec/check.sh
 sh c90/verification/lanes/check.sh
+sh c90/verification/keccak/check.sh
 sh c90/verification/control/check.sh
 sh c90/verification/exchange/check.sh
 sh c90/verification/arithmetic/check.sh
@@ -56,7 +58,7 @@ sh c90/verification/ct/run.sh
 
 ## Evidence and open obligations
 
-The [proof inventory](evidence/inventory.txt) covers 51 Lean files, including the 33 fixed execution witnesses. It records declared dependencies and additional helper checks. The [provenance table](RECOVERY.md#comparison-with-the-new-runs) compares the new runs with the earlier results.
+The [proof inventory](evidence/inventory.txt) indexes the Lean sources, including the 33 fixed execution witnesses. It records declared dependencies and additional helper checks. The [provenance table](RECOVERY.md#comparison-with-the-new-runs) compares the new runs with the earlier results.
 
 [All three full-size C90 known-answer tests](evidence/full-size.txt) matched the published keys and ciphertexts byte for byte. The [evidence index](evidence/README.md) records the inputs, tool versions, scope and commands.
 
@@ -66,7 +68,7 @@ The [six-module Lean replay](assurance/standalone/CHECKS.txt) checks T1–T8, ca
 
 [Build and small exchange](evidence/c90.txt) · [Arithmetic comparisons](evidence/FIELD.txt) · [Packing and SHAKE](evidence/CODEC.txt) · [Affine comparisons](evidence/AFFINE.txt) · [Exhaustive actions](evidence/ACTIONS.txt) · [Prime certificates](evidence/primes.txt) · [Sanitizers](evidence/sanitizers.txt) · [Memcheck](evidence/memcheck.txt)
 
-The [byte loop proofs](assurance/codec/README.md) relate the model of the C accumulator, quotient loop and salt check to the canonical parser. [SHAKE256 word proofs](c90/verification/lanes/README.md) cover split-word rotation, XOR, χ and lane indexing.
+The [byte loop proofs](assurance/codec/README.md) relate the model of the C accumulator, quotient loop and salt check to the canonical parser. [The SHAKE256 proofs](c90/verification/keccak/README.md) connect split words, all 24 Keccak rounds, the sponge and the deterministic byte API. CBMC separately checks C round equations and message framing for the KEM widths.
 
 The [bounded control model](c90/verification/control/README.md) checks selection, failure priorities, output clearing and re-encryption comparison under its caller contracts. The [Montgomery model](c90/verification/arithmetic/README.md) proves digit and reduction identities and checks the actual C context constants. The [finite sampling proofs](assurance/sampling/README.md) establish equal counts of eligible first choices for uniform tapes.
 

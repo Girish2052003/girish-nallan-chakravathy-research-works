@@ -1,0 +1,89 @@
+6.11.0 (cbmc-6.11.0)
+f6faa8b411acbf87c2089f8167ba8007b7df2d4ef862f25458e851833adf6c79  ../../shake.c
+5d4204ef03eaa9887915ac5955a9e4f55a84148c0b7e742cc5cb27bd906eb952  ../../shake.h
+1c5a9e09c9639939b92d6166009ef11531599a939cc01501108aecb447b9d829  sponge.c
+baa876491e9df5bb0299f5f7ce215e57df4c33a1dba335f5aa1e3acccd8f83b4  sponge.sh
+LP64 param 128 83 65
+** 0 of 161 failed (1 iterations)
+VERIFICATION SUCCESSFUL
+LP64 param 192 115 97
+** 0 of 161 failed (1 iterations)
+VERIFICATION SUCCESSFUL
+LP64 param 256 147 129
+** 0 of 161 failed (1 iterations)
+VERIFICATION SUCCESSFUL
+LP64 G 128 220 93
+** 0 of 161 failed (1 iterations)
+VERIFICATION SUCCESSFUL
+LP64 G 192 316 136
+** 0 of 161 failed (1 iterations)
+VERIFICATION SUCCESSFUL
+LP64 G 256 412 178
+** 0 of 161 failed (1 iterations)
+VERIFICATION SUCCESSFUL
+LP64 H 128 220 32
+** 0 of 161 failed (1 iterations)
+VERIFICATION SUCCESSFUL
+LP64 H 192 316 32
+** 0 of 161 failed (1 iterations)
+VERIFICATION SUCCESSFUL
+LP64 H 256 412 32
+** 0 of 161 failed (1 iterations)
+VERIFICATION SUCCESSFUL
+LP64 edge empty 0 32
+** 0 of 161 failed (1 iterations)
+VERIFICATION SUCCESSFUL
+LP64 edge short 135 135
+** 0 of 161 failed (1 iterations)
+VERIFICATION SUCCESSFUL
+LP64 edge exact 136 136
+** 0 of 161 failed (1 iterations)
+VERIFICATION SUCCESSFUL
+LP64 edge long 137 137
+** 0 of 161 failed (1 iterations)
+VERIFICATION SUCCESSFUL
+LP64 edge none 136 0
+** 0 of 161 failed (1 iterations)
+VERIFICATION SUCCESSFUL
+ILP32 param 128 83 65
+** 0 of 161 failed (1 iterations)
+VERIFICATION SUCCESSFUL
+ILP32 param 192 115 97
+** 0 of 161 failed (1 iterations)
+VERIFICATION SUCCESSFUL
+ILP32 param 256 147 129
+** 0 of 161 failed (1 iterations)
+VERIFICATION SUCCESSFUL
+ILP32 G 128 220 93
+** 0 of 161 failed (1 iterations)
+VERIFICATION SUCCESSFUL
+ILP32 G 192 316 136
+** 0 of 161 failed (1 iterations)
+VERIFICATION SUCCESSFUL
+ILP32 G 256 412 178
+** 0 of 161 failed (1 iterations)
+VERIFICATION SUCCESSFUL
+ILP32 H 128 220 32
+** 0 of 161 failed (1 iterations)
+VERIFICATION SUCCESSFUL
+ILP32 H 192 316 32
+** 0 of 161 failed (1 iterations)
+VERIFICATION SUCCESSFUL
+ILP32 H 256 412 32
+** 0 of 161 failed (1 iterations)
+VERIFICATION SUCCESSFUL
+ILP32 edge empty 0 32
+** 0 of 161 failed (1 iterations)
+VERIFICATION SUCCESSFUL
+ILP32 edge short 135 135
+** 0 of 161 failed (1 iterations)
+VERIFICATION SUCCESSFUL
+ILP32 edge exact 136 136
+** 0 of 161 failed (1 iterations)
+VERIFICATION SUCCESSFUL
+ILP32 edge long 137 137
+** 0 of 161 failed (1 iterations)
+VERIFICATION SUCCESSFUL
+ILP32 edge none 136 0
+** 0 of 161 failed (1 iterations)
+VERIFICATION SUCCESSFUL

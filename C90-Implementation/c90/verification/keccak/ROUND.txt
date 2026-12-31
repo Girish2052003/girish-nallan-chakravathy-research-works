@@ -1,0 +1,18 @@
+6.11.0 (cbmc-6.11.0)
+Z3 version 4.12.6 - 64 bit
+f6faa8b411acbf87c2089f8167ba8007b7df2d4ef862f25458e851833adf6c79  ../../shake.c
+5d4204ef03eaa9887915ac5955a9e4f55a84148c0b7e742cc5cb27bd906eb952  ../../shake.h
+ea8a62d8304e91a0e5990beeec2bda38f4030861421e0fa865e7dff0ab2750b1  round.c
+04d80031e309b807ea4fe577301f034419695890747ff661a745a95ebb572327  round.sh
+SAT LP64
+** 0 of 296 failed (1 iterations)
+VERIFICATION SUCCESSFUL
+SAT ILP32
+** 0 of 296 failed (1 iterations)
+VERIFICATION SUCCESSFUL
+Z3 LP64
+** 0 of 296 failed (1 iterations)
+VERIFICATION SUCCESSFUL
+Z3 ILP32
+** 0 of 296 failed (1 iterations)
+VERIFICATION SUCCESSFUL
