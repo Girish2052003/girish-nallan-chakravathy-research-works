@@ -199,11 +199,26 @@ def write_ranges():
     print(f"{len(covered)} optimized write entries matched to {len(names)} range theorems")
 
 
+def stack_use():
+    folder = V / "stack-use"
+    check_sums(folder, (folder / "Reviewed.sha256").read_text())
+    check_sums(folder, (folder / "Report.txt").read_text())
+    rows = (folder/"Sites.tsv").read_text().splitlines()[1:]
+    require(len(rows) == len(set(rows)) == 751, "stack records")
+    for mode, expected in (("32", 375), ("16", 376)):
+        entries = [r.split("\t") for r in rows if r.startswith(mode+"\t")]
+        require(len(entries) == expected, mode)
+        require(len({r[1] for r in entries if r[3] == "local"}) == 48, mode)
+        require([r[5] for r in entries if r[1] == r[4]] == ["544", "544"], mode)
+    print(f"{len(rows)} stack site records for 12 conditional API bounds")
+
+
 def check_records():
     script_proofs()
     bounded_checks()
     composition()
     write_ranges()
+    stack_use()
 
 
 if __name__ == "__main__":

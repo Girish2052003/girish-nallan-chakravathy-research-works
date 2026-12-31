@@ -1,0 +1,22 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Checking Depth.lean
+'Chord.Stack.collect_limit' depends on axioms: [propext, Quot.sound]
+Checking Budget.lean
+'Chord.Stack.arc_ineq' depends on axioms: [propext, Quot.sound]
+'Chord.Stack.path_bound' depends on axioms: [propext, Quot.sound]
+'Chord.Stack.budget' depends on axioms: [propext, Quot.sound]
+Checking Limits.lean
+'Chord.Stack.valid32' does not depend on any axioms
+'Chord.Stack.ch_keygen_32' depends on axioms: [propext, Quot.sound]
+'Chord.Stack.ch_encaps_32' depends on axioms: [propext, Quot.sound]
+'Chord.Stack.ch_decaps_32' depends on axioms: [propext, Quot.sound]
+'Chord.Stack.ch_checked_keygen_32' depends on axioms: [propext, Quot.sound]
+'Chord.Stack.ch_checked_encaps_32' depends on axioms: [propext, Quot.sound]
+'Chord.Stack.ch_checked_decaps_32' depends on axioms: [propext, Quot.sound]
+'Chord.Stack.valid16' does not depend on any axioms
+'Chord.Stack.ch_keygen_16' depends on axioms: [propext, Quot.sound]
+'Chord.Stack.ch_encaps_16' depends on axioms: [propext, Quot.sound]
+'Chord.Stack.ch_decaps_16' depends on axioms: [propext, Quot.sound]
+'Chord.Stack.ch_checked_keygen_16' depends on axioms: [propext, Quot.sound]
+'Chord.Stack.ch_checked_encaps_16' depends on axioms: [propext, Quot.sound]
+'Chord.Stack.ch_checked_decaps_16' depends on axioms: [propext, Quot.sound]

@@ -1,4 +1,4 @@
-141 local Lean files, 1146 source dependency-report requests covered
+143 local Lean files, 1163 source dependency-report requests covered
 123 additional helper reports checked
 Dependency logs contain only propext, Quot.sound, Classical.choice or no axioms
 11 input hashes match. 40 recorded reports agree with the summary.
@@ -11,4 +11,5 @@ Both generated Lean sources match
 621 additional CBMC analyses, 54570 property instances
 72 additional zero-alarm Eva summaries, 2151 valid reached properties
 232 optimized write entries matched to 59 range theorems
+751 stack site records for 12 conditional API bounds
 Evidence consistency checks passed. Run replay.sh to repeat the verification.
