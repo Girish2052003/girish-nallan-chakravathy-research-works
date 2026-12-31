@@ -24,8 +24,8 @@ def coverage():
          "chord.h internal.h shake.h chord.c action.c field.c point.c shake.c"),
         ("Wrapper", "provider big-endian deductive source-flow byte-loops packages vectors extended memcheck objects calls tools", "checked/checked.h checked/checked.c"),
         ("Tape", "provider big-endian packages tape tape-init deductive source-flow objects game-lift", "tape/tape.c tape/tape.h"),
-        ("Tape tests", "tape", "tape/test.c tape/model.c"),
-        ("Tape amalgamation", "packages tape", "single/chord_tape.c"),
+        ("Tape tests", "tape tape-split", "tape/test.c tape/model.c tape/split.c"),
+        ("Tape amalgamation", "packages tape tape-split", "single/chord_tape.c"),
         ("Demo", "fast packages", "demo.c"),
         ("Amalgamation", "packages extended", "single/chord_bounded.c single/chord_checked.c"),
         ("Fixtures", "fast vectors extended", "tests/kat.c tests/vectors.h tests/velu.h tests/check_actions.c "

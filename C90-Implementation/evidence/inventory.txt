@@ -20,6 +20,7 @@ All three single-file builds regenerated, GCC and Clang package test results agr
 10 CBMC analyses, 642 property instances in byte-loops
 Six separate unsigned-mask wrap diagnostics matched, both negative controls rejected
 Four light and three native full tape runs agree, i386 through profile 192
+Three separate profile 256 tape operations on i386 matched the fixtures
 Three C90 configurations agree on the source dependency graph.
 functions 81 contexts 210 cells 5517
 rules 9119 observations 1883
@@ -96,5 +97,5 @@ Stored inventory only. 3352 goals including 344 runtime checks and 256 initializ
 Seven expression edits changed generated terms and an eighth changed the enclosing body digest
 178 additional EasyCrypt lemma records in 31 files, three replayed dependencies and two rejected mutations
 C ledger agrees with the records, 47231 WP obligations, 853 CBMC runs and 102076 CBMC properties
-61 C files and headers assigned to replay groups, four change controls rejected
+62 C files and headers assigned to replay groups, four change controls rejected
 Evidence consistency checks passed. Run replay.sh to repeat the verification.

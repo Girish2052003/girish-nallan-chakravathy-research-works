@@ -62,7 +62,7 @@ case "${1:-fast}" in
     game-lift)
         sh assurance/game-lift/check.sh
         ;;
-    tape|tape-init|provider|big-endian|byte-loops|sampler-wp|deductive|source-flow|shake-init|codec-init|validation-init)
+    tape|tape-split|tape-init|provider|big-endian|byte-loops|sampler-wp|deductive|source-flow|shake-init|codec-init|validation-init)
         sh assurance/replay-deep.sh "$1"
         ;;
     objects)
@@ -88,13 +88,13 @@ case "${1:-fast}" in
         diff -u evidence/inventory.txt "$output"
         ;;
     all)
-        for phase in inventory fast packages vectors extended memcheck tape tape-init provider big-endian lean mathlib helpers easycrypt game-lift source-flow objects tools calls composition radix arithmetic byte-loops sampler-wp deductive shake-init codec-init validation-init
+        for phase in inventory fast packages vectors extended memcheck tape tape-split tape-init provider big-endian lean mathlib helpers easycrypt game-lift source-flow objects tools calls composition radix arithmetic byte-loops sampler-wp deductive shake-init codec-init validation-init
         do
             sh ./replay.sh "$phase"
         done
         ;;
     *)
-        echo "Usage: sh replay.sh [fast|packages|vectors|extended|memcheck|lean|mathlib|helpers|tools|easycrypt|objects|calls|composition|radix|arithmetic|tape|tape-init|provider|big-endian|byte-loops|sampler-wp|deductive|source-flow|game-lift|shake-init|codec-init|validation-init|inventory|all]" >&2
+        echo "Usage: sh replay.sh [fast|packages|vectors|extended|memcheck|lean|mathlib|helpers|tools|easycrypt|objects|calls|composition|radix|arithmetic|tape|tape-split|tape-init|provider|big-endian|byte-loops|sampler-wp|deductive|source-flow|game-lift|shake-init|codec-init|validation-init|inventory|all]" >&2
         exit 2
         ;;
 esac

@@ -1,0 +1,4 @@
+Profile 256 size, guard, failure and erase tests passed
+Profile 256 keygen matched including tails and erasure
+Profile 256 encaps matched including tails and erasure
+Profile 256 decapsulation matched

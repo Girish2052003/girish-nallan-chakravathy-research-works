@@ -53,7 +53,13 @@ def matrix():
         else:
             need(lines[1:7]==(C/"tape/I386.txt").read_text().splitlines(),"i386 tape prefix")
         need(lines==(C/"tape"/(level.upper()+".txt")).read_text().splitlines(),level)
+    split = (C/"tape/I386-256.txt").read_text().splitlines()
+    need(split==[lines[7],
+                 "Profile 256 keygen matched including tails and erasure",
+                 "Profile 256 encaps matched including tails and erasure",
+                 "Profile 256 decapsulation matched"],"i386 split fixtures")
     print("Four light and three native full tape runs agree, i386 through profile 192")
+    print("Three separate profile 256 tape operations on i386 matched the fixtures")
 
 
 def graph():

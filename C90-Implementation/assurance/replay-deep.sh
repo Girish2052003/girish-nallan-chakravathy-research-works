@@ -36,6 +36,9 @@ case "$1" in
     provider)
         python3 -IBS verification/provider/run.py
         ;;
+    tape-split)
+        check_log tape/I386-256.txt tape/replay-split.sh
+        ;;
     tape-init)
         python3 -IBS verification/tape-init/verify.py
         ;;

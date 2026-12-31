@@ -17,6 +17,7 @@ Use a fresh checkout of this repository. Keep the `research-isogenies/round18` f
 | `sh replay.sh codec-init` | Initialization of byte arithmetic, encoding and hash framing with WP and CBMC |
 | `sh replay.sh shake-init` | SHAKE256 state and output initialization and point-parameter framing, with WP and typed CBMC comparisons |
 | `sh replay.sh validation-init` | Recursive validation, index prefixes and product state with WP |
+| `sh replay.sh tape-split` | [i386 profile 256 operations](c90/tape/I386-256.txt) checked against the public fixtures in three separate processes. Uses `CC32` and `I386_RUNNER` |
 | `sh replay.sh tape-init` | Checked cursor, typed wrapper, erasure and repeated reads with [WP](c90/verification/tape-init/README.md) |
 | `sh replay.sh provider` | [CBMC checks](c90/verification/provider/README.md) from both full-size tape wrappers through the real callback and sampler decisions |
 | `sh replay.sh big-endian` | [s390x cross-build and emulation](c90/verification/big-endian/README.md) with `BE_CC`, `BE_RUN` and CBMC |
