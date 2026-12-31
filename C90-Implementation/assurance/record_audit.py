@@ -1,0 +1,125 @@
+"""Check source hashes and the exact matrix of recorded verification jobs.
+
+This offline consistency check runs no solver and authenticates no author.
+Use replay.sh for fresh proofs, model checking and experiments.
+"""
+from pathlib import Path
+from itertools import product
+import hashlib
+import re
+import subprocess
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+C = ROOT / "c90"
+V = C / "verification"
+ARCH = ("LP64", "ILP32")
+PROFILES = ("128", "192", "256")
+SUCCESS = "VERIFICATION SUCCESSFUL"
+
+
+def require(ok, detail):
+    if not ok:
+        raise ValueError(f"Evidence mismatch: {detail}")
+
+
+def check_sums(directory, data, generated=None):
+    rows = re.findall(r"^([0-9a-f]{64})  (\S+)$", data, re.M)
+    require(rows, directory)
+    for digest, path in rows:
+        if path == generated:
+            content = subprocess.check_output([sys.executable, "-IBS", "extract.py"], cwd=directory)
+        else:
+            content = (directory / path).read_bytes()
+        require(hashlib.sha256(content).hexdigest() == digest, directory / path)
+    if generated:
+        require(sum(p == generated for _, p in rows) == 1, generated)
+
+
+def script_proofs():
+    folder = ROOT / "assurance/easycrypt"
+    source = "\n".join((folder / f).read_text() for f in ["Chord.ec", "TwoStage.ec"])
+    report = (folder / "CHECKS.txt").read_text()
+    check_sums(folder, report)
+    lemmas = re.findall(r"^lemma (\w+)\b", source, re.M)
+    require(len(set(lemmas)) == len(lemmas) == source.count("qed.") == 27, lemmas)
+    require(not re.search(r"\b(?:admit|axiom|abort|realize|admitted)\b", source), "EasyCrypt")
+    require(report.splitlines()[3:] == ["verified " + x for x in lemmas] +
+            ["False lemma rejected in separate negative control.", "Proof replay completed."],
+            "EasyCrypt replay markers")
+    print(f"{len(lemmas)} EasyCrypt lemma records and one rejected false statement")
+
+
+def batch_words(*columns):
+    return [" ".join(parts) for parts in product(*columns)]
+
+
+def brief(file, tags, generated=None):
+    data = file.read_text()
+    check_sums(file.parent, data, generated)
+    found = re.findall(r"^(.+)\n\*\* 0 of ([1-9]\d*) failed \(1 iterations\)\nVERIFICATION SUCCESSFUL$",
+                       data, re.M)
+    require(data.count(" failed (") == data.count(SUCCESS) == len(tags) == len(found), file)
+    require("VERIFICATION FAILED" not in data and [k for k, _ in found] == tags, file)
+    return len(found), sum(int(n) for _, n in found)
+
+
+def tabulated(folder, table, files, count, properties):
+    rows = (folder / table).read_text().splitlines()[1:]
+    raw = "".join((folder / f).read_text() for f in files)
+    parts = raw.split("\n### ")[1:]
+    require(len(set(rows)) == len(rows) == count == len(parts), table)
+    total = 0
+    for row, block in zip(rows, parts):
+        tag, n, status = row.rsplit("\t", 2)
+        require(status == "PASS" and block.startswith(tag + "\n"), row)
+        require("VERIFICATION FAILED" not in block and ": FAILURE" not in block, row)
+        require(block.count(SUCCESS) == 1 and f"** 0 of {n} failed (" in block, row)
+        total += int(n)
+    if properties is not None:
+        require(total == properties, table)
+    return count, total
+
+
+def bounded_checks():
+    sponge = ["param 128 83 65", "param 192 115 97", "param 256 147 129",
+              "G 128 220 93", "G 192 316 136", "G 256 412 178",
+              "H 128 220 32", "H 192 316 32", "H 256 412 32",
+              "edge empty 0 32", "edge short 135 135", "edge exact 136 136",
+              "edge long 137 137", "edge none 136 0"]
+    guards = []
+    for arch in ("LP64", "LP64-small", "ILP32"):
+        guards += batch_words([arch], ["production", "tiny-enabled"],
+                              ["sizes", "generate", "send", "receive"], ["all"])
+        guards += batch_words([arch], ["clear-bytes clear"],
+                              "1 2 4 32 38 52 65 66 97 129 250 374 498".split())
+    check_sums(V/"guards", (V/"guards/Reviewed.sha256").read_text())
+    totals = [
+        brief(C/"checked/CBMC.txt", batch_words(ARCH,
+              ["decaps unwind 34", "keygen unwind 197", "encaps unwind 532"])),
+        brief(V/"keccak/ROUND.txt", batch_words(["SAT", "Z3"], ARCH)),
+        brief(V/"keccak/SPONGE.txt", batch_words(ARCH, sponge)),
+        brief(V/"dispatch/CHECKS.txt", batch_words(ARCH, PROFILES, ["generate", "send", "receive"]),
+              "dispatch.inc"),
+        brief(V/"guards/CBMC.txt", guards, "guards.inc"),
+    ]
+    limbs = V/"limbs/results"
+    zmod = V/"zmod/results"
+    for folder in (limbs, zmod):
+        check_sums(folder.parent, (folder/"sources.sha256").read_text())
+    check_sums(limbs.parent, (limbs/"init.sha256").read_text())
+    core = tabulated(limbs, "checks.tsv", ["1-LP64.txt", "2-ILP32.txt", "3-LP64-small.txt"], 352, None)
+    init = tabulated(limbs, "init.tsv", ["init-properties.txt"], 24, None)
+    require(core[1]+init[1] == 24062, "limb property counts")
+    totals += [core, init, tabulated(zmod, "checks.tsv", ["properties.txt"], 15, 1158)]
+    jobs, props = map(sum, zip(*totals))
+    print(f"{jobs} additional CBMC analyses, {props} property instances")
+
+
+def check_records():
+    script_proofs()
+    bounded_checks()
+
+
+if __name__ == "__main__":
+    check_records()

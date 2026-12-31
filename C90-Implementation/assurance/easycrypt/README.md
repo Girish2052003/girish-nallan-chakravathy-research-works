@@ -19,6 +19,14 @@ Let `p` and `q` be the probabilities of answering “real” with a real and an 
 
 A CPA observer that makes no decapsulation calls is included. The quantitative result permits adaptive queries and repeated oracle calls. No argument assumes that different messages have distinct H outputs.
 
+## Adaptive access before the challenge
+
+[TwoStage.ec](TwoStage.ec) adds a separate experiment. It draws the challenge privately at setup and gives the observer the public key. The first call to `challenge` reveals the ciphertext and displayed key. Another call returns exactly the same pair. The observer may also stop without asking. Both stages allow direct G and H queries.
+
+In CPA mode the decapsulation oracle always returns rejection. In CCA mode decapsulation before the reveal answers all valid requests, including a request that happens to match the future challenge. Once the challenge is revealed the matching ciphertext is excluded. The variables `direct` and `early` respectively record a direct H query at the challenge message and a pre-reveal decapsulation query at the challenge ciphertext. Neither flag is observable through the oracle interface.
+
+Theorems `online_coupling` and `online_distance` couple executions up to the union of those events. The invariant `classify` and lemmas `hit_split` and `early_cpa` separate their contributions. With probabilities taken in the independent-key experiment, `online_bias` bounds fair guessing bias by half the sum of the two event probabilities. In `online_cpa` the early term is zero. The statement `online_bounded` adds half the sum of the two exceptional probabilities under the same marginal and alignment requirements as the first game. These lemmas allow the direct query in either stage and count an early ciphertext match even when recovery fails. The terms may overlap and are only upper bounds.
+
 ## Interpretation and outstanding work
 
 `world` contains the fixed recipient state and the G table. `tape` reads G. `code` calls `enc` with those same coins. `recover` returns an optional message. `checked` re-encrypts a recovered candidate and compares the full result. `answer` returns rejection for the challenge itself or any failed check.
@@ -37,4 +45,4 @@ The recorded run used [EasyCrypt r2026.10](https://github.com/EasyCrypt/easycryp
 sh check.sh
 ```
 
-`EASYCRYPT` can name the executable. The script runs `compile -no-eco` on the local proof file, checks for a successful end of input and rejects diagnostic errors. It then deliberately submits a separate invalid lemma to make sure proof checking is active. The proof file has no local axioms or admitted goals. The trusted base includes EasyCrypt, its imported theories and mathematical primitives, Why3, the SMT solver and the chosen interpretation of the abstract types and operations. No Lean kernel rechecks these SMT results.
+`EASYCRYPT` can name the executable. The script runs `compile -no-eco` on both local proof files, checks for a successful end of input and rejects diagnostic errors. It then deliberately submits a separate invalid lemma to make sure proof checking is active. The proof files have no local axioms or admitted goals. The trusted base includes EasyCrypt, its imported theories and mathematical primitives, Why3, the SMT solver and the chosen interpretation of the abstract types and operations. No Lean kernel rechecks these SMT results.

@@ -43,6 +43,16 @@ The external FO theorem, compressed quantum oracle and computational premise rem
 
 The same package checks a finite version of EasyCrypt’s table initialization. The pairing is mathematical. The checkers run independently. Both models distinguish arbitrary deterministic SHAKE output from an independent ideal table.
 
+## Queries before and after the challenge
+
+The [on-demand EasyCrypt experiment](assurance/easycrypt/TwoStage.ec) also allows adaptive calls before the reveal. Let $D$ denote a direct H query at the challenge message at either stage and $E$ a pre-reveal decapsulation query at the future challenge ciphertext. The latter is impossible in CPA mode. Under the game and coupling assumptions [listed here](assurance/easycrypt/README.md), the bounded-game bias is at most
+
+$$
+(\Pr_{\rm independent}[D]+\Pr_{\rm independent}[E]+\epsilon_{\rm real}+\epsilon_{\rm independent})/2.
+$$
+
+This is a classical bound on explicit events. It does not evaluate these probabilities, supply the two implementation couplings or justify quantum oracle access.
+
 ## The exact sampler-only error
 
 Write $z$ for the probability of an identity recipient in one ideal raw draw. For the message, let $L$ be the size of the masked raw space and $M$ the cardinality of the message set. Define $r=((L-M)/L)^{256}$. Under the profile and low-bit hypotheses, with independent uniform bytes, total arithmetic, an explicit abort outcome and both pools as specified, the [joint sampler proof](assurance/distributions/Experiment.lean) gives
@@ -51,7 +61,7 @@ $$
 \operatorname{TV}=1-(1-z^2)(1-r).
 $$
 
-The abort event attains this difference. The bound $2^{-2n}+2^{-256}$ uses the low-bit distinctness hypothesis for the recipient count and the masked message width bound. This is a sampling statement. It supplies no bound on computational prediction or on action failures. A common fixed reply on abort scales guessing bias by the joint success probability only in the [restricted observation model](assurance/distributions/Initialization.lean).
+The abort event attains this difference. The bound $2^{-2n}+2^{-256}$ uses [conditional low-bit injectivity](assurance/spread-certificate/README.md) for the recipient count and the masked message width bound. This is a sampling statement. It supplies no bound on computational prediction or on action failures. A common fixed reply on abort scales guessing bias by the joint success probability only in the [restricted observation model](assurance/distributions/Initialization.lean).
 
 ## Why this build needs additional justification
 

@@ -9,6 +9,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from assurance.helper_audit import decl, reported
+from assurance.record_audit import check_records
 
 ROOT = Path(__file__).resolve().parent
 V = ROOT / "c90/verification"
@@ -131,4 +132,5 @@ if __name__ == "__main__":
     proof_inventory()
     sys.stdout.flush()
     execution_records()
+    check_records()
     print("Evidence consistency checks passed. Run replay.sh to repeat the verification.")
