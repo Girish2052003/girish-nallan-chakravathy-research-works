@@ -1,0 +1,262 @@
+Fixture checks passed
+gcc (Debian 14.2.0-19) 14.2.0
+GNU objdump (GNU Binutils for Debian) 2.44
+CFLAGS -std=c90 -pedantic-errors -Wall -Wextra -Werror -O2 -fno-inline -fno-ipa-cp -fno-ipa-sra -fno-ipa-ra -fno-optimize-sibling-calls -fno-omit-frame-pointer -fno-tree-vectorize -mno-sse -mno-mmx
+
+## CH_W=32
+
+OBJECT action.o ea0bfd99af58f9d0a4d03557e2d98329ab1260969926593d5a33516053dd0397
+function                  insn  edges   jcc  mem   rep  unknown  strict-unknown
+prefix_count                13   14    2    0    0       0          0
+ratio_term                  71   73    3   10    2       0          2
+  strict sites 98 9b
+differential                87   86    0   10    0       0          7
+  strict sites 1d1 1e6 258 270
+twice                       72   71    0    5    0       0          3
+  strict sites 2ef 34d 38b
+quotient                   301  307    7   96    9       0         71
+  strict sites 4b2 4c2 4d8 4e2 4ed 4f0 4f8 518 530 55b 587 5b7 643 65b 674 686 6ad 6c9 6e2 6fa 717 734 75e 78f 7af 7bf 7d9 809 828 84a 85f 879 883 89b 8b2 8d2 8e3 900
+carriers                   139  138    0   21    3       0          9
+  strict sites a05 a33 a4b a71 ace aec b23
+start_curve                 33   32    0    5    1       0          0
+multiple                   150  155    6   25    6       0         17
+  strict sites ca3 cc9 cf4 d02 d1b d49 d55 d6c d88 da4 db1 db9 dc6 ddc dee e0a
+slot                       149  148    0   33    4       0         10
+  strict sites f69 f91 fbd fc9 1041 1058 1092 10ab 10cf
+finish_curve                45   44    0    0    0       0          0
+collect                   outside policy
+ch_act                     249  261   13   83    4       0         56
+  strict sites 143e 1446 14c6 155a 156c 1594 1597 1599 159e 15e0 15ec 15f1 15f8 1600 162a 1642 1650 1658 165d 1681 1689 1698 16ba 16d2 16fc 170c 1741 1758 1762 1775 1784 17c9 17f2 180a 1829
+ch_valid                  outside policy
+
+OBJECT chord.o 1d31a38fce528a415d6602a067cfea63e24279041ffe5353fbb23015ce6bd900
+function                  insn  edges   jcc  mem   rep  unknown  strict-unknown
+pick                        22   23    2    5    0       0          0
+keep                        16   17    2    3    0       0          0
+below                       16   17    2    2    0       0          0
+exponents                   46   47    3    4    0       0          0
+output                      10   10    2    0    0       0          0
+fold                        29   28    0    0    0       0          0
+base_action                 28   27    0    0    0       0          0
+append                     122  129    8   14    0       0         11
+  strict sites 300 31c 32a 339 34d 383 3a0 3ac 3b8 3c6 3d5
+message                     31   30    0    2    0       0          0
+pop                        109  111    3   26    1       0         12
+  strict sites 52b 550 568 57d 5a8 5b8 5bf 5e2 5f0 60b
+draw_message               115  118    4   22    0       1         14
+  REVIEW chord.o+0x6e7 branch  jb 6ee
+    6d4 mov eax,0xff
+    6d9 movzx ecx,BYTE PTR [rbp-0x336]
+    6e0 mov r8d,eax
+    6e3 shr eax,1
+    6e5 cmp eax,ecx
+    6e7 jb 6ee
+  strict sites 6e7 742 764 783 7a2 7e2 7f1 7ff 80c
+unpack                    outside policy
+translate                   74   74    1    5    1       0          0
+apply_pad                  103  103    1   13    0       0          7
+  strict sites af2 b0e b3d b76 b8b bc0
+hash                        50   49    0   10    0       0          1
+  strict sites ccb
+encrypt                    133  132    0   36    1       0         16
+  strict sites da2 dbe e0a e17 e31 e44 e83 ea7 eb5 eca f06
+ch_keygen                  146  153    8   37    0       0         27
+  strict sites f93 fac fbf fcd fda fe7 1030 1041 106b 1080 10cb 10e4 10f9 1105 1121 1133 119e 11ad
+ch_encaps                  121  132   12   18    0       1         16
+  REVIEW chord.o+0x1321 branch  je 13b8
+    130c mov rsi,rax
+    130f mov QWORD PTR [rbp-0x7b8],rax
+    1316 call draw_message
+    131b mov r13d,eax
+    131e cmp eax,0xfffffffe
+    1321 je 13b8
+  strict sites 1229 125a 1265 1279 1290 12a6 1316 1321 1344 135c 137d 13c4
+ch_decaps                  151  160   10   34    0       0         15
+  strict sites 141f 142c 1459 1466 14ea 14fc 1539 1555 158d 15c5 1616 1627
+
+OBJECT field.o 2e307de1de99aa92e4f6e1f6424ff0b9c5b189b4936bb5ef54f990d5182c2e94
+function                  insn  edges   jcc  mem   rep  unknown  strict-unknown
+select_words                26   27    2    5    0       0          0
+add_words                   21   21    2    3    0       0          0
+sub_words                   30   30    2    3    0       0          0
+pad                         32   33    4    6    1       0          0
+reduce_once                 31   30    0    2    0       0          0
+ch_clear                    10   11    2    1    0       0          0
+ch_set                       9    9    1    1    0       0          0
+ch_select                    6    5    0    0    0       0          0
+ch_lt                       15   15    1    2    0       0          0
+ch_cmp                      24   23    0    0    0       0          0
+ch_zero                     12   12    1    1    0       0          0
+ch_bits                     23   24    3    2    0       0          0
+ch_at                       10   10    1    1    0       0          0
+ch_read                     40   42    3    2    0       0          0
+ch_write                    26   28    3    2    0       0          0
+ch_scale                    14   14    1    2    0       0          0
+ch_div                      17   17    1    2    0       0          0
+ch_iadd                      6    5    0    0    0       0          0
+ch_isub                      6    5    0    0    0       0          0
+ch_add                      18   17    0    1    0       0          0
+ch_sub                      39   38    0    3    0       0          0
+ch_half                     49   50    2    4    0       0          0
+ch_mul                     121  125    5   34    1       0          8
+  strict sites 7c0 7e1 874 882 8b2 8c1 8d8
+ch_sqr                       6    5    0    0    0       0          0
+power                       71   74    4   12    2       0          1
+  strict sites 9d3
+ch_mont                      6    5    0    0    0       0          0
+ch_norm                     26   25    0    0    0       0          0
+ch_inv                      37   36    0    0    0       0          0
+ch_leg                      40   39    0    0    0       0          0
+ch_get_sizes              outside policy
+ch_init                   outside policy
+ch_bound                  outside policy
+
+OBJECT point.o 2eff7802fd6d8344dfec40e79ea4f0e25abe3df8e0d46cb54a8c601f6ae41448
+function                  insn  edges   jcc  mem   rep  unknown  strict-unknown
+ch_param                    90   89    0   16    0       0          3
+  strict sites d9 102 15b
+
+OBJECT shake.o 55fc231f548a90d02e21239c340e215799fd07a9975012ac12b4da0e9079d6f9
+function                  insn  edges   jcc  mem   rep  unknown  strict-unknown
+rotate                      27   28    2    0    0       0          0
+xor_lane                     5    4    0    0    0       0          0
+wipe                        10   11    2    1    0       0          0
+permute                    232  238    7   86    0       0         45
+  strict sites c0 df e2 ed f1 f5 f9 fd 101 105 109 10d 111 115 119 11d 121 125 129 130 15c 160 17a 1ec 1f4 219 221 268 26b 2b6 2c6 2ce 2ed 317 320 3ba 3d9 403 40e 419 41e 440 444 448 47b
+half_at                      8    7    0    0    0       0          0
+absorb                      16   15    0    1    0       0          0
+ch_shake                    87   93    7    6    1       0          2
+  strict sites 5b2 5ed
+
+TOTAL analyzed functions 66 excluded 6
+reachable=3877 edges=3949 jcc=145 mem=718 rep=37 unknown=2 strict-unknown=353
+
+## CH_W=16 -DCH_SMALL
+
+OBJECT action.o ada30f83f0a0ad5394fa6b1858930d63ea3d10f15abd632cb17b661fd9e8c8f2
+function                  insn  edges   jcc  mem   rep  unknown  strict-unknown
+prefix_count                13   14    2    0    0       0          0
+ratio_term                  78   80    3   12    2       0          3
+  strict sites 9c a6 c0
+differential                87   86    0   10    0       0          7
+  strict sites 1f1 206 278 290
+twice                       72   71    0    5    0       0          3
+  strict sites 30f 36d 3ab
+quotient                   323  329    7  111    9       0         79
+  strict sites 4d4 4e4 4fa 504 50f 512 51a 53a 552 57d 5a9 5ac 615 6af 6c9 6d3 6f3 705 708 70a 71b 742 75e 777 78f 7ac 7c9 7f3 824 844 84d 86b 899 8b8 8da 8ef 909 913 92b 942 962 973 990
+carriers                   151  150    0   27    3       0         10
+  strict sites a95 ac3 adb b01 b6c b8a bc1 c03
+start_curve                 33   32    0    5    1       0          0
+multiple                   194  199    6   46    6       0         25
+  strict sites df9 e31 e4c e5a e73 e83 e88 e9d ebe ed2 ede eee f0a f26 f33 f3b f48 f5e f70 f8c
+slot                       173  172    0   47    4       0         11
+  strict sites 1121 118e 11d6 11e2 126b 127d 12a9 12c2 12e6
+finish_curve                45   44    0    0    0       0          0
+collect                   outside policy
+ch_act                     281  292   13   96    4       0         60
+  strict sites 165a 1671 1716 17da 17f0 1817 181e 1829 182d 1849 184f 1880 188c 1891 1898 18a0 18c3 18db 1900 1908 190d 192e 1936 1950 1972 198a 19b4 19c4 19f9 1a10 1a1a 1a2d 1a3c 1a81 1aaa 1ac2 1ae4
+ch_valid                  outside policy
+
+OBJECT chord.o b8b22df34966beadfe320ab890dc0f56573eed7e2c8dae554ed2c4c00c34d0b5
+function                  insn  edges   jcc  mem   rep  unknown  strict-unknown
+pick                        22   23    2    5    0       0          0
+keep                        16   17    2    3    0       0          0
+below                       16   17    2    2    0       0          0
+exponents                   46   47    3    4    0       0          0
+output                      10   10    2    0    0       0          0
+fold                        29   28    0    0    0       0          0
+base_action                 28   27    0    0    0       0          0
+append                     122  129    8   14    0       0         11
+  strict sites 300 31c 32a 339 34d 383 3a0 3ac 3b8 3c6 3d5
+message                     31   30    0    2    0       0          0
+pop                        105  107    3   26    1       0         12
+  strict sites 51b 541 559 56e 599 5a9 5b0 5d0 5de 5f9
+draw_message               115  118    4   22    0       1         14
+  REVIEW chord.o+0x6c7 branch  jb 6ce
+    6b4 mov eax,0xff
+    6b9 movzx ecx,BYTE PTR [rbp-0x336]
+    6c0 mov r8d,eax
+    6c3 shr eax,1
+    6c5 cmp eax,ecx
+    6c7 jb 6ce
+  strict sites 6c7 722 744 763 782 7c2 7d1 7df 7ec
+unpack                    outside policy
+translate                   74   74    1    5    1       0          0
+apply_pad                  103  103    1   13    0       0          7
+  strict sites ad2 aee b1d b56 b6b ba0
+hash                        50   49    0   10    0       0          1
+  strict sites cab
+encrypt                    133  132    0   36    1       0         16
+  strict sites d82 d9e dea df7 e11 e24 e63 e87 e95 eaa ee6
+ch_keygen                  146  153    8   37    0       0         27
+  strict sites f73 f8c f9f fad fba fc7 1010 1021 104b 1060 10ab 10c4 10d9 10e5 1101 1113 117e 118d
+ch_encaps                  121  132   12   18    0       1         16
+  REVIEW chord.o+0x1301 branch  je 1398
+    12ec mov rsi,rax
+    12ef mov QWORD PTR [rbp-0x7a8],rax
+    12f6 call draw_message
+    12fb mov r13d,eax
+    12fe cmp eax,0xfffffffe
+    1301 je 1398
+  strict sites 1209 123a 1245 1259 1270 1286 12f6 1301 1324 133c 135d 13a4
+ch_decaps                  151  160   10   34    0       0         15
+  strict sites 13ff 140c 1439 1446 14ca 14dc 1519 1535 156d 15a5 15f6 1607
+
+OBJECT field.o 85281df2478437690d3956061ffee690a3870f2ad34ee90b6d84104a83879c3b
+function                  insn  edges   jcc  mem   rep  unknown  strict-unknown
+select_words                26   27    2    5    0       0          0
+add_words                   22   22    2    3    0       0          0
+sub_words                   31   31    2    3    0       0          0
+pad                         38   39    5    7    1       0          0
+reduce_once                 28   27    0    1    0       0          0
+ch_clear                    10   11    2    1    0       0          0
+ch_set                       9    9    1    1    0       0          0
+ch_select                    6    5    0    0    0       0          0
+ch_lt                       19   19    1    2    0       0          0
+ch_cmp                      24   23    0    0    0       0          0
+ch_zero                     12   12    1    1    0       0          0
+ch_bits                     22   23    3    2    0       0          0
+ch_at                       11   11    1    1    0       0          0
+ch_read                     40   42    3    2    0       0          0
+ch_write                    26   28    3    2    0       0          0
+ch_scale                    14   14    1    2    0       0          0
+ch_div                      17   17    1    2    0       0          0
+ch_iadd                      6    5    0    0    0       0          0
+ch_isub                      6    5    0    0    0       0          0
+ch_add                      18   17    0    1    0       0          0
+ch_sub                      37   36    0    1    0       0          0
+ch_half                     54   55    2    4    0       0          0
+ch_mul                     118  122    5   34    1       0          8
+  strict sites 800 824 8b7 8c6 8f6 905 91c
+ch_sqr                       6    5    0    0    0       0          0
+power                       71   74    4   12    2       0          1
+  strict sites a13
+ch_mont                      6    5    0    0    0       0          0
+ch_norm                     26   25    0    0    0       0          0
+ch_inv                      37   36    0    0    0       0          0
+ch_leg                      40   39    0    0    0       0          0
+ch_get_sizes              outside policy
+ch_init                   outside policy
+ch_bound                  outside policy
+
+OBJECT point.o e3b0430b1214bcfd7031c01676c71beda8e4f23a1a02d545b3def21bc80454f7
+function                  insn  edges   jcc  mem   rep  unknown  strict-unknown
+ch_param                    90   89    0   16    0       0          3
+  strict sites d9 102 15b
+
+OBJECT shake.o 55fc231f548a90d02e21239c340e215799fd07a9975012ac12b4da0e9079d6f9
+function                  insn  edges   jcc  mem   rep  unknown  strict-unknown
+rotate                      27   28    2    0    0       0          0
+xor_lane                     5    4    0    0    0       0          0
+wipe                        10   11    2    1    0       0          0
+permute                    232  238    7   86    0       0         45
+  strict sites c0 df e2 ed f1 f5 f9 fd 101 105 109 10d 111 115 119 11d 121 125 129 130 15c 160 17a 1ec 1f4 219 221 268 26b 2b6 2c6 2ce 2ed 317 320 3ba 3d9 403 40e 419 41e 440 444 448 47b
+half_at                      8    7    0    0    0       0          0
+absorb                      16   15    0    1    0       0          0
+ch_shake                    87   93    7    6    1       0          2
+  strict sites 5b2 5ed
+
+TOTAL analyzed functions 66 excluded 6
+reachable=4023 edges=4094 jcc=146 mem=787 rep=37 unknown=2 strict-unknown=376
+
+Reports include unresolved obligations. See README.md.

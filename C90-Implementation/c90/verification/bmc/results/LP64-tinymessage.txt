@@ -1,0 +1,141 @@
+CBMC version 6.11.0 (cbmc-6.11.0) 64-bit x86_64 linux
+Type-checking cases
+Generating GOTO Program
+Adding CPROVER library (x86_64)
+Removal of function pointers and virtual functions
+Removing unused functions
+Generic Property Instrumentation
+Starting Bounded Model Checking
+Passing problem to propositional reduction
+converting SSA
+Running propositional reduction
+SAT checker: instance is UNSATISFIABLE
+
+** Results:
+<builtin-library-memcpy> function memcpy
+[memcpy.pointer.1] line 33 same object violation in (const unsigned char *)(const void *)out >= (const unsigned char *)(void *)acc + (signed long int)n: SUCCESS
+[memcpy.pointer_arithmetic.1] line 33 pointer arithmetic: pointer NULL in (const unsigned char *)(void *)acc + (signed long int)n: SUCCESS
+[memcpy.pointer_arithmetic.2] line 33 pointer arithmetic: pointer invalid in (const unsigned char *)(void *)acc + (signed long int)n: SUCCESS
+[memcpy.pointer_arithmetic.3] line 33 pointer arithmetic: deallocated dynamic object in (const unsigned char *)(void *)acc + (signed long int)n: SUCCESS
+[memcpy.pointer_arithmetic.4] line 33 pointer arithmetic: dead object in (const unsigned char *)(void *)acc + (signed long int)n: SUCCESS
+[memcpy.pointer_arithmetic.5] line 33 pointer arithmetic: pointer outside object bounds in (const unsigned char *)(void *)acc + (signed long int)n: SUCCESS
+[memcpy.pointer_arithmetic.6] line 33 pointer arithmetic: invalid integer address in (const unsigned char *)(void *)acc + (signed long int)n: SUCCESS
+[memcpy.pointer_arithmetic.7] line 33 pointer relation: dead object in (const unsigned char *)(const void *)out: SUCCESS
+[memcpy.pointer.2] line 34 same object violation in (const unsigned char *)(void *)acc >= (const unsigned char *)(const void *)out + (signed long int)n: SUCCESS
+[memcpy.pointer_arithmetic.8] line 34 pointer arithmetic: dead object in (const unsigned char *)(const void *)out + (signed long int)n: SUCCESS
+[memcpy.pointer_arithmetic.9] line 34 pointer arithmetic: pointer outside object bounds in (const unsigned char *)(const void *)out + (signed long int)n: SUCCESS
+[memcpy.pointer_arithmetic.10] line 34 pointer relation: pointer NULL in (const unsigned char *)(void *)acc: SUCCESS
+[memcpy.pointer_arithmetic.11] line 34 pointer relation: pointer invalid in (const unsigned char *)(void *)acc: SUCCESS
+[memcpy.pointer_arithmetic.12] line 34 pointer relation: deallocated dynamic object in (const unsigned char *)(void *)acc: SUCCESS
+[memcpy.pointer_arithmetic.13] line 34 pointer relation: dead object in (const unsigned char *)(void *)acc: SUCCESS
+[memcpy.pointer_arithmetic.14] line 34 pointer relation: pointer outside object bounds in (const unsigned char *)(void *)acc: SUCCESS
+[memcpy.pointer_arithmetic.15] line 34 pointer relation: invalid integer address in (const unsigned char *)(void *)acc: SUCCESS
+
+cases.c function tinymessage_case
+[tinymessage_case.assertion.1] line 414 assertion ((unsigned)out[0] << 8) + out[1] == x*210U + y: SUCCESS
+
+chord.c function append
+[append.pointer_dereference.1] line 52 dereference failure: pointer NULL in c->sizes: SUCCESS
+[append.pointer_dereference.2] line 52 dereference failure: pointer invalid in c->sizes: SUCCESS
+[append.pointer_dereference.3] line 52 dereference failure: deallocated dynamic object in c->sizes: SUCCESS
+[append.pointer_dereference.4] line 52 dereference failure: dead object in c->sizes: SUCCESS
+[append.pointer_dereference.5] line 52 dereference failure: pointer outside object bounds in c->sizes: SUCCESS
+[append.pointer_dereference.6] line 52 dereference failure: invalid integer address in c->sizes: SUCCESS
+[append.precondition_instance.1] line 54 memset destination region writeable: SUCCESS
+[append.pointer_arithmetic.1] line 55 pointer arithmetic: dead object in out + (signed long int)n: SUCCESS
+[append.pointer_arithmetic.2] line 55 pointer arithmetic: pointer outside object bounds in out + (signed long int)n: SUCCESS
+[append.pointer_arithmetic.3] line 55 pointer arithmetic: dead object in (out + (signed long int)n) - (signed long int)m: SUCCESS
+[append.pointer_arithmetic.4] line 55 pointer arithmetic: pointer outside object bounds in (out + (signed long int)n) - (signed long int)m: SUCCESS
+[append.array_bounds.1] line 59 array 'b' upper bound in b[(signed long int)((m - (unsigned long int)1) - j)]: SUCCESS
+[append.array_bounds.2] line 59 array 'out' upper bound in out[(signed long int)(((n - (unsigned long int)1) - i) - j)]: SUCCESS
+[append.pointer_arithmetic.5] line 59 pointer arithmetic: pointer NULL in acc + (signed long int)((n - (unsigned long int)1) - i): SUCCESS
+[append.pointer_arithmetic.6] line 59 pointer arithmetic: pointer invalid in acc + (signed long int)((n - (unsigned long int)1) - i): SUCCESS
+[append.pointer_arithmetic.7] line 59 pointer arithmetic: deallocated dynamic object in acc + (signed long int)((n - (unsigned long int)1) - i): SUCCESS
+[append.pointer_arithmetic.8] line 59 pointer arithmetic: dead object in acc + (signed long int)((n - (unsigned long int)1) - i): SUCCESS
+[append.pointer_arithmetic.9] line 59 pointer arithmetic: pointer outside object bounds in acc + (signed long int)((n - (unsigned long int)1) - i): SUCCESS
+[append.pointer_arithmetic.10] line 59 pointer arithmetic: invalid integer address in acc + (signed long int)((n - (unsigned long int)1) - i): SUCCESS
+[append.pointer_dereference.7] line 59 dereference failure: pointer NULL in acc[(signed long int)((n - (unsigned long int)1) - i)]: SUCCESS
+[append.pointer_dereference.8] line 59 dereference failure: pointer invalid in acc[(signed long int)((n - (unsigned long int)1) - i)]: SUCCESS
+[append.pointer_dereference.9] line 59 dereference failure: deallocated dynamic object in acc[(signed long int)((n - (unsigned long int)1) - i)]: SUCCESS
+[append.pointer_dereference.10] line 59 dereference failure: dead object in acc[(signed long int)((n - (unsigned long int)1) - i)]: SUCCESS
+[append.pointer_dereference.11] line 59 dereference failure: pointer outside object bounds in acc[(signed long int)((n - (unsigned long int)1) - i)]: SUCCESS
+[append.pointer_dereference.12] line 59 dereference failure: invalid integer address in acc[(signed long int)((n - (unsigned long int)1) - i)]: SUCCESS
+[append.array_bounds.3] line 64 array 'out' upper bound in out[(signed long int)(((n - (unsigned long int)1) - i) - j)]: SUCCESS
+[append.precondition_instance.2] line 70 memcpy src/dst overlap: SUCCESS
+[append.precondition_instance.3] line 70 memcpy source region readable: SUCCESS
+[append.precondition_instance.4] line 70 memcpy destination region writeable: SUCCESS
+
+chord.c function message
+[message.pointer_dereference.1] line 103 dereference failure: pointer NULL in c->sizes: SUCCESS
+[message.pointer_dereference.2] line 103 dereference failure: pointer invalid in c->sizes: SUCCESS
+[message.pointer_dereference.3] line 103 dereference failure: deallocated dynamic object in c->sizes: SUCCESS
+[message.pointer_dereference.4] line 103 dereference failure: dead object in c->sizes: SUCCESS
+[message.pointer_dereference.5] line 103 dereference failure: pointer outside object bounds in c->sizes: SUCCESS
+[message.pointer_dereference.6] line 103 dereference failure: invalid integer address in c->sizes: SUCCESS
+[message.precondition_instance.1] line 104 memset destination region writeable: SUCCESS
+[message.pointer_arithmetic.1] line 105 pointer arithmetic: pointer NULL in out + (signed long int)n: SUCCESS
+[message.pointer_arithmetic.2] line 105 pointer arithmetic: pointer invalid in out + (signed long int)n: SUCCESS
+[message.pointer_arithmetic.3] line 105 pointer arithmetic: deallocated dynamic object in out + (signed long int)n: SUCCESS
+[message.pointer_arithmetic.4] line 105 pointer arithmetic: dead object in out + (signed long int)n: SUCCESS
+[message.pointer_arithmetic.5] line 105 pointer arithmetic: pointer outside object bounds in out + (signed long int)n: SUCCESS
+[message.pointer_arithmetic.6] line 105 pointer arithmetic: invalid integer address in out + (signed long int)n: SUCCESS
+[message.pointer_arithmetic.7] line 105 pointer arithmetic: pointer NULL in (out + (signed long int)n) - (signed long int)c->sizes.pk_bytes: SUCCESS
+[message.pointer_arithmetic.8] line 105 pointer arithmetic: pointer invalid in (out + (signed long int)n) - (signed long int)c->sizes.pk_bytes: SUCCESS
+[message.pointer_arithmetic.9] line 105 pointer arithmetic: deallocated dynamic object in (out + (signed long int)n) - (signed long int)c->sizes.pk_bytes: SUCCESS
+[message.pointer_arithmetic.10] line 105 pointer arithmetic: dead object in (out + (signed long int)n) - (signed long int)c->sizes.pk_bytes: SUCCESS
+[message.pointer_arithmetic.11] line 105 pointer arithmetic: pointer outside object bounds in (out + (signed long int)n) - (signed long int)c->sizes.pk_bytes: SUCCESS
+[message.pointer_arithmetic.12] line 105 pointer arithmetic: invalid integer address in (out + (signed long int)n) - (signed long int)c->sizes.pk_bytes: SUCCESS
+[message.pointer_dereference.7] line 105 dereference failure: pointer NULL in c->sizes: SUCCESS
+[message.pointer_dereference.8] line 105 dereference failure: pointer invalid in c->sizes: SUCCESS
+[message.pointer_dereference.9] line 105 dereference failure: deallocated dynamic object in c->sizes: SUCCESS
+[message.pointer_dereference.10] line 105 dereference failure: dead object in c->sizes: SUCCESS
+[message.pointer_dereference.11] line 105 dereference failure: pointer outside object bounds in c->sizes: SUCCESS
+[message.pointer_dereference.12] line 105 dereference failure: invalid integer address in c->sizes: SUCCESS
+
+field.c function ch_clear
+[ch_clear.pointer_arithmetic.1] line 15 pointer arithmetic: pointer NULL in q + 1l: SUCCESS
+[ch_clear.pointer_arithmetic.2] line 15 pointer arithmetic: pointer invalid in q + 1l: SUCCESS
+[ch_clear.pointer_arithmetic.3] line 15 pointer arithmetic: deallocated dynamic object in q + 1l: SUCCESS
+[ch_clear.pointer_arithmetic.4] line 15 pointer arithmetic: dead object in q + 1l: SUCCESS
+[ch_clear.pointer_arithmetic.5] line 15 pointer arithmetic: pointer outside object bounds in q + 1l: SUCCESS
+[ch_clear.pointer_arithmetic.6] line 15 pointer arithmetic: invalid integer address in q + 1l: SUCCESS
+[ch_clear.pointer_dereference.1] line 15 dereference failure: pointer NULL in *tmp_post_q: SUCCESS
+[ch_clear.pointer_dereference.2] line 15 dereference failure: pointer invalid in *tmp_post_q: SUCCESS
+[ch_clear.pointer_dereference.3] line 15 dereference failure: deallocated dynamic object in *tmp_post_q: SUCCESS
+[ch_clear.pointer_dereference.4] line 15 dereference failure: dead object in *tmp_post_q: SUCCESS
+[ch_clear.pointer_dereference.5] line 15 dereference failure: pointer outside object bounds in *tmp_post_q: SUCCESS
+[ch_clear.pointer_dereference.6] line 15 dereference failure: invalid integer address in *tmp_post_q: SUCCESS
+
+field.c function ch_set
+[ch_set.array_bounds.1] line 26 array.v dynamic object upper bound in a->v[(signed long int)i]: SUCCESS
+[ch_set.pointer_dereference.1] line 26 dereference failure: pointer NULL in a->v: SUCCESS
+[ch_set.pointer_dereference.2] line 26 dereference failure: pointer invalid in a->v: SUCCESS
+[ch_set.pointer_dereference.3] line 26 dereference failure: deallocated dynamic object in a->v: SUCCESS
+[ch_set.pointer_dereference.4] line 26 dereference failure: dead object in a->v: SUCCESS
+[ch_set.pointer_dereference.5] line 26 dereference failure: pointer outside object bounds in a->v: SUCCESS
+[ch_set.pointer_dereference.6] line 26 dereference failure: invalid integer address in a->v: SUCCESS
+
+field.c function ch_write
+[ch_write.pointer_arithmetic.1] line 122 pointer arithmetic: pointer NULL in out + (signed long int)((len - (unsigned long int)1) - i): SUCCESS
+[ch_write.pointer_arithmetic.2] line 122 pointer arithmetic: pointer invalid in out + (signed long int)((len - (unsigned long int)1) - i): SUCCESS
+[ch_write.pointer_arithmetic.3] line 122 pointer arithmetic: deallocated dynamic object in out + (signed long int)((len - (unsigned long int)1) - i): SUCCESS
+[ch_write.pointer_arithmetic.4] line 122 pointer arithmetic: dead object in out + (signed long int)((len - (unsigned long int)1) - i): SUCCESS
+[ch_write.pointer_arithmetic.5] line 122 pointer arithmetic: pointer outside object bounds in out + (signed long int)((len - (unsigned long int)1) - i): SUCCESS
+[ch_write.pointer_arithmetic.6] line 122 pointer arithmetic: invalid integer address in out + (signed long int)((len - (unsigned long int)1) - i): SUCCESS
+[ch_write.pointer_dereference.1] line 122 dereference failure: pointer NULL in out[(signed long int)((len - (unsigned long int)1) - i)]: SUCCESS
+[ch_write.pointer_dereference.2] line 122 dereference failure: pointer invalid in out[(signed long int)((len - (unsigned long int)1) - i)]: SUCCESS
+[ch_write.pointer_dereference.3] line 122 dereference failure: deallocated dynamic object in out[(signed long int)((len - (unsigned long int)1) - i)]: SUCCESS
+[ch_write.pointer_dereference.4] line 122 dereference failure: dead object in out[(signed long int)((len - (unsigned long int)1) - i)]: SUCCESS
+[ch_write.pointer_dereference.5] line 122 dereference failure: pointer outside object bounds in out[(signed long int)((len - (unsigned long int)1) - i)]: SUCCESS
+[ch_write.pointer_dereference.6] line 122 dereference failure: invalid integer address in out[(signed long int)((len - (unsigned long int)1) - i)]: SUCCESS
+[ch_write.array_bounds.1] line 123 array.v dynamic object upper bound in a->v[(signed long int)(i / (unsigned long int)(32 / 8))]: SUCCESS
+[ch_write.pointer_dereference.7] line 123 dereference failure: pointer NULL in a->v: SUCCESS
+[ch_write.pointer_dereference.8] line 123 dereference failure: pointer invalid in a->v: SUCCESS
+[ch_write.pointer_dereference.9] line 123 dereference failure: deallocated dynamic object in a->v: SUCCESS
+[ch_write.pointer_dereference.10] line 123 dereference failure: dead object in a->v: SUCCESS
+[ch_write.pointer_dereference.11] line 123 dereference failure: pointer outside object bounds in a->v: SUCCESS
+[ch_write.pointer_dereference.12] line 123 dereference failure: invalid integer address in a->v: SUCCESS
+[ch_write.undefined-shift.1] line 123 shift distance too large in a->v[(signed long int)(i / (unsigned long int)(32 / 8))] >> k: SUCCESS
+
+** 0 of 111 failed (1 iterations)
+VERIFICATION SUCCESSFUL

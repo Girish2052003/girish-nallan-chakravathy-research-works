@@ -58,6 +58,8 @@ The [bounded control model](c90/verification/control/README.md) checks selection
 
 The [bounded exchange theorem](c90/verification/exchange/README.md) connects successful message selection and encryption with acceptance when both required receiver computations finish. The [Frama-C Eva analysis](c90/verification/eva/README.md) reported zero alarms across 72 scoped runs.
 
+The [bounded model-checking suite](c90/verification/bmc/README.md) passed 20 CBMC drivers on each of LP64 and ILP32. The [binary review](c90/verification/binary/README.md) records two branch sites per pinned object build requiring additional interpretation. Its Lean lemmas explain those sites under stated assumptions. They do not prove a global constant-time property.
+
 The small-field Memcheck test requires Valgrind with development headers. It marks entropy and the decapsulation secret as undefined during selected calls and makes outputs public only on return. It exercises a successful exchange and a modified ciphertext on both limb configurations. The sanitizer and Memcheck results apply to the executions shown. Universal memory safety, binary constant time and an end-to-end equivalence theorem between the C and Lean programs remain open.
 
 The written single-recipient IND-CPA and IND-CCA bounds use a generated prediction premise and independent ideal hash oracles. They apply to the stated ideal algorithms under their hypotheses. The bounded evaluator can report failure. Its behavior on all tapes, accounting for failure probabilities, the concrete SHAKE256 instantiation, external review, global originality and deployment readiness remain separate obligations.

@@ -1,0 +1,16 @@
+test_canonical_inputs (test_chord.ChordKEMTests.test_canonical_inputs) ... ok
+test_coin_and_packing_boundaries (test_chord.ChordKEMTests.test_coin_and_packing_boundaries) ... ok
+test_full_profiles (test_chord.ChordKEMTests.test_full_profiles) ... ok
+test_generated_and_boundary_messages (test_chord.ChordKEMTests.test_generated_and_boundary_messages) ... ok
+test_identity_sender_and_salt_binding (test_chord.ChordKEMTests.test_identity_sender_and_salt_binding) ... ok
+test_both_roles (test_chord.ChordMathTests.test_both_roles) ... ok
+test_exact_fibers (test_chord.ChordMathTests.test_exact_fibers) ... ok
+test_linear_classification (test_chord.ChordMathTests.test_linear_classification) ... ok
+test_role_order (test_chord.ChordMathTests.test_role_order) ... ok
+test_translation (test_chord.ChordMathTests.test_translation) ... ok
+test_all_messages_both_signs (test_chord_agreement.ChordAgreementTests.test_all_messages_both_signs) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 16.392s
+
+OK

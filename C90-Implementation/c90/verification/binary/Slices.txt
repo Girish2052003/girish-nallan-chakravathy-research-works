@@ -1,0 +1,262 @@
+CH_W 32 chord.o 1d31a38fce528a415d6602a067cfea63e24279041ffe5353fbb23015ce6bd900
+draw_message base 0x640
+  +000 push rbp
+  +001 mov rbp,rsp
+  +004 push r15
+  +006 push r14
+  +008 lea r15,[rbp-0x336]
+  +00f mov r14,rdi
+  +012 push r13
+  +014 push r12
+  +016 mov r12,rsi
+  +019 push rbx
+  +01a sub rsp,0x358
+  +021 mov rbx,QWORD PTR [rdi+0x238]
+  +028 mov QWORD PTR [rbp-0x370],rdi
+  +02f mov rdi,r15
+  +032 mov QWORD PTR [rbp-0x378],rsi
+  +039 xor esi,esi
+  +03b mov QWORD PTR [rbp-0x350],rdx
+  +042 mov rdx,rbx
+  +045 mov QWORD PTR [rbp-0x358],rcx
+  +04c mov QWORD PTR [rbp-0x360],r15
+  +053 call memset
+  +058 mov rsi,QWORD PTR [r14+0x220]
+  +05f mov rdi,rbx
+  +062 lea rdx,[r14+0x348]
+  +069 sub rdi,rsi
+  +06c add rdi,r15
+  +06f call ch_write
+  +074 xor esi,esi
+  +076 mov rdi,r12
+  +079 call ch_set
+  +07e mov rcx,r12
+  +081 mov rdx,rbx
+  +084 mov rsi,r15
+  +087 mov rdi,r14
+  +08a call append
+  +08f mov edx,0x9
+  +094 mov eax,0xff
+  +099 movzx ecx,BYTE PTR [rbp-0x336]
+  +0a0 mov r8d,eax
+  +0a3 shr eax,1
+  +0a5 cmp eax,ecx
+  +0a7 jb ae
+  +0a9 sub edx,0x1
+  +0ac jne a0
+  +0ae lea rax,[rbp-0x132]
+  +0b5 mov rdx,rbx
+  +0b8 xor esi,esi
+  +0ba xor r12d,r12d
+  +0bd mov rdi,rax
+  +0c0 mov DWORD PTR [rbp-0x364],r8d
+  +0c7 mov r14d,0x100
+  +0cd lea r13,[rbp-0x234]
+  +0d4 mov QWORD PTR [rbp-0x348],rax
+  +0db call memset
+  +0e0 jmp 12f
+  +0e2 nop WORD PTR [rax+rax*1+0x0]
+  +0e8 mov rsi,QWORD PTR [rbp-0x360]
+  +0ef mov rdx,rbx
+  +0f2 mov rdi,r13
+  +0f5 movzx eax,BYTE PTR [rbp-0x364]
+  +0fc and BYTE PTR [rbp-0x234],al
+  +102 call below
+  +107 mov ecx,0x1
+  +10c mov rdx,rbx
+  +10f mov rsi,r13
+  +112 sub ecx,r12d
+  +115 mov rdi,QWORD PTR [rbp-0x348]
+  +11c mov r15d,eax
+  +11f and ecx,eax
+  +121 or r12d,r15d
+  +124 call pick
+  +129 sub r14d,0x1
+  +12d je 180
+  +12f mov rdi,QWORD PTR [rbp-0x358]
+  +136 mov rax,QWORD PTR [rbp-0x350]
+  +13d mov rdx,rbx
+  +140 mov rsi,r13
+  +143 call rax
+  +145 test eax,eax
+  +147 jne e8
+  +149 mov esi,0x102
+  +14e mov rdi,r13
+  +151 call ch_clear
+  +156 mov rdi,QWORD PTR [rbp-0x348]
+  +15d mov esi,0x102
+  +162 call ch_clear
+  +167 mov eax,0xfffffffe
+  +16c add rsp,0x358
+  +173 pop rbx
+  +174 pop r12
+  +176 pop r13
+  +178 pop r14
+  +17a pop r15
+  +17c pop rbp
+  +17d ret
+  +17e xchg ax,ax
+  +180 mov r14,QWORD PTR [rbp-0x348]
+  +187 mov r15,QWORD PTR [rbp-0x378]
+  +18e mov rdx,rbx
+  +191 mov rdi,QWORD PTR [rbp-0x370]
+  +198 lea rcx,[r15+0x84]
+  +19f mov rsi,r14
+  +1a2 call pop
+  +1a7 mov rax,QWORD PTR [rbp-0x370]
+  +1ae mov rdi,r15
+  +1b1 mov rdx,QWORD PTR [rax+0x220]
+  +1b8 sub rbx,rdx
+  +1bb lea rsi,[r14+rbx*1]
+  +1bf call ch_read
+  +1c4 mov esi,0x102
+  +1c9 mov rdi,r14
+  +1cc call ch_clear
+  +1d1 mov esi,0x102
+  +1d6 mov rdi,r13
+  +1d9 call ch_clear
+  +1de mov eax,r12d
+  +1e1 jmp 16c
+  +1e3 data16 cs nop WORD PTR [rax+rax*1+0x0]
+  +1ee xchg ax,ax
+ch_encaps base 0x11d0
+  +146 call draw_message
+  +14b mov r13d,eax
+  +14e cmp eax,0xfffffffe
+  +151 je 1e8
+  +1e8 mov rdi,QWORD PTR [rbp-0x7b8]
+  +1ef mov esi,0x108
+  +1f4 call ch_clear
+  +1f9 jmp 1ca
+  +1fb nop DWORD PTR [rax+rax*1+0x0]
+CH_W 16 chord.o b8b22df34966beadfe320ab890dc0f56573eed7e2c8dae554ed2c4c00c34d0b5
+draw_message base 0x620
+  +000 push rbp
+  +001 mov rbp,rsp
+  +004 push r15
+  +006 push r14
+  +008 lea r15,[rbp-0x336]
+  +00f mov r14,rdi
+  +012 push r13
+  +014 push r12
+  +016 mov r12,rsi
+  +019 push rbx
+  +01a sub rsp,0x358
+  +021 mov rbx,QWORD PTR [rdi+0x238]
+  +028 mov QWORD PTR [rbp-0x370],rdi
+  +02f mov rdi,r15
+  +032 mov QWORD PTR [rbp-0x378],rsi
+  +039 xor esi,esi
+  +03b mov QWORD PTR [rbp-0x350],rdx
+  +042 mov rdx,rbx
+  +045 mov QWORD PTR [rbp-0x358],rcx
+  +04c mov QWORD PTR [rbp-0x360],r15
+  +053 call memset
+  +058 mov rsi,QWORD PTR [r14+0x220]
+  +05f mov rdi,rbx
+  +062 lea rdx,[r14+0x344]
+  +069 sub rdi,rsi
+  +06c add rdi,r15
+  +06f call ch_write
+  +074 xor esi,esi
+  +076 mov rdi,r12
+  +079 call ch_set
+  +07e mov rcx,r12
+  +081 mov rdx,rbx
+  +084 mov rsi,r15
+  +087 mov rdi,r14
+  +08a call append
+  +08f mov edx,0x9
+  +094 mov eax,0xff
+  +099 movzx ecx,BYTE PTR [rbp-0x336]
+  +0a0 mov r8d,eax
+  +0a3 shr eax,1
+  +0a5 cmp eax,ecx
+  +0a7 jb ae
+  +0a9 sub edx,0x1
+  +0ac jne a0
+  +0ae lea rax,[rbp-0x132]
+  +0b5 mov rdx,rbx
+  +0b8 xor esi,esi
+  +0ba xor r12d,r12d
+  +0bd mov rdi,rax
+  +0c0 mov DWORD PTR [rbp-0x364],r8d
+  +0c7 mov r14d,0x100
+  +0cd lea r13,[rbp-0x234]
+  +0d4 mov QWORD PTR [rbp-0x348],rax
+  +0db call memset
+  +0e0 jmp 12f
+  +0e2 nop WORD PTR [rax+rax*1+0x0]
+  +0e8 mov rsi,QWORD PTR [rbp-0x360]
+  +0ef mov rdx,rbx
+  +0f2 mov rdi,r13
+  +0f5 movzx eax,BYTE PTR [rbp-0x364]
+  +0fc and BYTE PTR [rbp-0x234],al
+  +102 call below
+  +107 mov ecx,0x1
+  +10c mov rdx,rbx
+  +10f mov rsi,r13
+  +112 sub ecx,r12d
+  +115 mov rdi,QWORD PTR [rbp-0x348]
+  +11c mov r15d,eax
+  +11f and ecx,eax
+  +121 or r12d,r15d
+  +124 call pick
+  +129 sub r14d,0x1
+  +12d je 180
+  +12f mov rdi,QWORD PTR [rbp-0x358]
+  +136 mov rax,QWORD PTR [rbp-0x350]
+  +13d mov rdx,rbx
+  +140 mov rsi,r13
+  +143 call rax
+  +145 test eax,eax
+  +147 jne e8
+  +149 mov esi,0x102
+  +14e mov rdi,r13
+  +151 call ch_clear
+  +156 mov rdi,QWORD PTR [rbp-0x348]
+  +15d mov esi,0x102
+  +162 call ch_clear
+  +167 mov eax,0xfffffffe
+  +16c add rsp,0x358
+  +173 pop rbx
+  +174 pop r12
+  +176 pop r13
+  +178 pop r14
+  +17a pop r15
+  +17c pop rbp
+  +17d ret
+  +17e xchg ax,ax
+  +180 mov r14,QWORD PTR [rbp-0x348]
+  +187 mov r15,QWORD PTR [rbp-0x378]
+  +18e mov rdx,rbx
+  +191 mov rdi,QWORD PTR [rbp-0x370]
+  +198 lea rcx,[r15+0x82]
+  +19f mov rsi,r14
+  +1a2 call pop
+  +1a7 mov rax,QWORD PTR [rbp-0x370]
+  +1ae mov rdi,r15
+  +1b1 mov rdx,QWORD PTR [rax+0x220]
+  +1b8 sub rbx,rdx
+  +1bb lea rsi,[r14+rbx*1]
+  +1bf call ch_read
+  +1c4 mov esi,0x102
+  +1c9 mov rdi,r14
+  +1cc call ch_clear
+  +1d1 mov esi,0x102
+  +1d6 mov rdi,r13
+  +1d9 call ch_clear
+  +1de mov eax,r12d
+  +1e1 jmp 16c
+  +1e3 data16 cs nop WORD PTR [rax+rax*1+0x0]
+  +1ee xchg ax,ax
+ch_encaps base 0x11b0
+  +146 call draw_message
+  +14b mov r13d,eax
+  +14e cmp eax,0xfffffffe
+  +151 je 1e8
+  +1e8 mov rdi,QWORD PTR [rbp-0x7a8]
+  +1ef mov esi,0x104
+  +1f4 call ch_clear
+  +1f9 jmp 1ca
+  +1fb nop DWORD PTR [rax+rax*1+0x0]

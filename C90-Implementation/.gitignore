@@ -14,3 +14,4 @@ __pycache__/
 /c90/check-affine*
 .lake
 /c90/check-tiny*
+/c90/verification/bmc/replay/

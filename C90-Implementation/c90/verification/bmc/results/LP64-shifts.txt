@@ -1,0 +1,61 @@
+CBMC version 6.11.0 (cbmc-6.11.0) 64-bit x86_64 linux
+Type-checking cases
+Generating GOTO Program
+Adding CPROVER library (x86_64)
+Removal of function pointers and virtual functions
+Removing unused functions
+Generic Property Instrumentation
+Starting Bounded Model Checking
+Passing problem to propositional reduction
+converting SSA
+Running propositional reduction
+SAT checker inconsistent: instance is UNSATISFIABLE
+
+** Results:
+cases.c function shifts_case
+[shifts_case.array_bounds.1] line 348 array 'a'.v upper bound in a.v[(signed long int)i]: SUCCESS
+[shifts_case.assertion.1] line 348 assertion ch_at(&a, CH_W*i) == (a.v[i] & 1): SUCCESS
+[shifts_case.array_bounds.2] line 349 array 'a'.v upper bound in a.v[(signed long int)i]: SUCCESS
+[shifts_case.assertion.2] line 349 assertion ch_at(&a, CH_W*i+CH_W-1) == (a.v[i] >> (CH_W-1)): SUCCESS
+[shifts_case.assertion.3] line 351 assertion ch_at(&a, CH_LIMBS*CH_W) == 0: SUCCESS
+[shifts_case.assertion.4] line 353 assertion ch_bits(&r) == 0: SUCCESS
+[shifts_case.assertion.5] line 355 assertion ch_bits(&r) == 1: SUCCESS
+[shifts_case.assertion.6] line 357 assertion ch_bits(&r) == CH_LIMBS*CH_W: SUCCESS
+
+field.c function ch_at
+[ch_at.array_bounds.1] line 102 array.v dynamic object upper bound in a->v[(signed long int)(i / (unsigned int)32)]: SUCCESS
+[ch_at.pointer_dereference.1] line 102 dereference failure: pointer NULL in a->v: SUCCESS
+[ch_at.pointer_dereference.2] line 102 dereference failure: pointer invalid in a->v: SUCCESS
+[ch_at.pointer_dereference.3] line 102 dereference failure: deallocated dynamic object in a->v: SUCCESS
+[ch_at.pointer_dereference.4] line 102 dereference failure: dead object in a->v: SUCCESS
+[ch_at.pointer_dereference.5] line 102 dereference failure: pointer outside object bounds in a->v: SUCCESS
+[ch_at.pointer_dereference.6] line 102 dereference failure: invalid integer address in a->v: SUCCESS
+[ch_at.undefined-shift.1] line 102 shift distance too large in a->v[(signed long int)(i / (unsigned int)32)] >> i % (unsigned int)32: SUCCESS
+
+field.c function ch_bits
+[ch_bits.array_bounds.1] line 87 array.v dynamic object upper bound in a->v[(signed long int)(n - (unsigned int)1)]: SUCCESS
+[ch_bits.pointer_dereference.1] line 87 dereference failure: pointer NULL in a->v: SUCCESS
+[ch_bits.pointer_dereference.2] line 87 dereference failure: pointer invalid in a->v: SUCCESS
+[ch_bits.pointer_dereference.3] line 87 dereference failure: deallocated dynamic object in a->v: SUCCESS
+[ch_bits.pointer_dereference.4] line 87 dereference failure: dead object in a->v: SUCCESS
+[ch_bits.pointer_dereference.5] line 87 dereference failure: pointer outside object bounds in a->v: SUCCESS
+[ch_bits.pointer_dereference.6] line 87 dereference failure: invalid integer address in a->v: SUCCESS
+[ch_bits.array_bounds.2] line 90 array.v dynamic object upper bound in a->v[(signed long int)(n - (unsigned int)1)]: SUCCESS
+[ch_bits.pointer_dereference.7] line 90 dereference failure: pointer NULL in a->v: SUCCESS
+[ch_bits.pointer_dereference.8] line 90 dereference failure: pointer invalid in a->v: SUCCESS
+[ch_bits.pointer_dereference.9] line 90 dereference failure: deallocated dynamic object in a->v: SUCCESS
+[ch_bits.pointer_dereference.10] line 90 dereference failure: dead object in a->v: SUCCESS
+[ch_bits.pointer_dereference.11] line 90 dereference failure: pointer outside object bounds in a->v: SUCCESS
+[ch_bits.pointer_dereference.12] line 90 dereference failure: invalid integer address in a->v: SUCCESS
+
+field.c function ch_set
+[ch_set.array_bounds.1] line 26 array.v dynamic object upper bound in a->v[(signed long int)i]: SUCCESS
+[ch_set.pointer_dereference.1] line 26 dereference failure: pointer NULL in a->v: SUCCESS
+[ch_set.pointer_dereference.2] line 26 dereference failure: pointer invalid in a->v: SUCCESS
+[ch_set.pointer_dereference.3] line 26 dereference failure: deallocated dynamic object in a->v: SUCCESS
+[ch_set.pointer_dereference.4] line 26 dereference failure: dead object in a->v: SUCCESS
+[ch_set.pointer_dereference.5] line 26 dereference failure: pointer outside object bounds in a->v: SUCCESS
+[ch_set.pointer_dereference.6] line 26 dereference failure: invalid integer address in a->v: SUCCESS
+
+** 0 of 37 failed (1 iterations)
+VERIFICATION SUCCESSFUL

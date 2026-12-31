@@ -1,0 +1,178 @@
+CBMC version 6.11.0 (cbmc-6.11.0) 64-bit x86_64 linux
+Type-checking cases
+Generating GOTO Program
+Adding CPROVER library (x86_64)
+Removal of function pointers and virtual functions
+Removing unused functions
+Generic Property Instrumentation
+Starting Bounded Model Checking
+Passing problem to propositional reduction
+converting SSA
+Running propositional reduction
+SAT checker: instance is UNSATISFIABLE
+
+** Results:
+<builtin-library-memcpy> function memcpy
+[memcpy.pointer.1] line 33 same object violation in (const unsigned char *)(const void *)a >= (const unsigned char *)(void *)&r + (signed long int)sizeof(natural::1::packed) /*132ul*/ : SUCCESS
+[memcpy.pointer_arithmetic.1] line 33 pointer arithmetic: dead object in (const unsigned char *)(void *)&r + (signed long int)sizeof(natural::1::packed) /*132ul*/ : SUCCESS
+[memcpy.pointer_arithmetic.2] line 33 pointer relation: pointer NULL in (const unsigned char *)(const void *)a: SUCCESS
+[memcpy.pointer_arithmetic.3] line 33 pointer relation: pointer invalid in (const unsigned char *)(const void *)a: SUCCESS
+[memcpy.pointer_arithmetic.4] line 33 pointer relation: deallocated dynamic object in (const unsigned char *)(const void *)a: SUCCESS
+[memcpy.pointer_arithmetic.5] line 33 pointer relation: dead object in (const unsigned char *)(const void *)a: SUCCESS
+[memcpy.pointer_arithmetic.6] line 33 pointer relation: pointer outside object bounds in (const unsigned char *)(const void *)a: SUCCESS
+[memcpy.pointer_arithmetic.7] line 33 pointer relation: invalid integer address in (const unsigned char *)(const void *)a: SUCCESS
+[memcpy.pointer.2] line 34 same object violation in (const unsigned char *)(void *)&r >= (const unsigned char *)(const void *)a + (signed long int)sizeof(natural::1::packed) /*132ul*/ : SUCCESS
+[memcpy.pointer_arithmetic.8] line 34 pointer arithmetic: pointer NULL in (const unsigned char *)(const void *)a + (signed long int)sizeof(natural::1::packed) /*132ul*/ : SUCCESS
+[memcpy.pointer_arithmetic.9] line 34 pointer arithmetic: pointer invalid in (const unsigned char *)(const void *)a + (signed long int)sizeof(natural::1::packed) /*132ul*/ : SUCCESS
+[memcpy.pointer_arithmetic.10] line 34 pointer arithmetic: deallocated dynamic object in (const unsigned char *)(const void *)a + (signed long int)sizeof(natural::1::packed) /*132ul*/ : SUCCESS
+[memcpy.pointer_arithmetic.11] line 34 pointer arithmetic: dead object in (const unsigned char *)(const void *)a + (signed long int)sizeof(natural::1::packed) /*132ul*/ : SUCCESS
+[memcpy.pointer_arithmetic.12] line 34 pointer arithmetic: pointer outside object bounds in (const unsigned char *)(const void *)a + (signed long int)sizeof(natural::1::packed) /*132ul*/ : SUCCESS
+[memcpy.pointer_arithmetic.13] line 34 pointer arithmetic: invalid integer address in (const unsigned char *)(const void *)a + (signed long int)sizeof(natural::1::packed) /*132ul*/ : SUCCESS
+[memcpy.pointer_arithmetic.14] line 34 pointer relation: dead object in (const unsigned char *)(void *)&r: SUCCESS
+
+cases.c function natural
+[natural.assertion.1] line 21 assertion sizeof r == sizeof *a: SUCCESS
+[natural.precondition_instance.1] line 22 memcpy src/dst overlap: SUCCESS
+[natural.precondition_instance.2] line 22 memcpy source region readable: SUCCESS
+[natural.precondition_instance.3] line 22 memcpy destination region writeable: SUCCESS
+
+cases.c function tinypop_case
+[tinypop_case.assertion.1] line 220 assertion natural(&t) < 210: SUCCESS
+[tinypop_case.assertion.2] line 221 assertion ((unsigned)acc[0] * 256 + acc[1])*210U + t.v[0] == x: SUCCESS
+
+chord.c function pop
+[pop.pointer_arithmetic.1] line 85 pointer arithmetic: pointer NULL in a + (signed long int)i: SUCCESS
+[pop.pointer_arithmetic.2] line 85 pointer arithmetic: pointer invalid in a + (signed long int)i: SUCCESS
+[pop.pointer_arithmetic.3] line 85 pointer arithmetic: deallocated dynamic object in a + (signed long int)i: SUCCESS
+[pop.pointer_arithmetic.4] line 85 pointer arithmetic: dead object in a + (signed long int)i: SUCCESS
+[pop.pointer_arithmetic.5] line 85 pointer arithmetic: pointer outside object bounds in a + (signed long int)i: SUCCESS
+[pop.pointer_arithmetic.6] line 85 pointer arithmetic: invalid integer address in a + (signed long int)i: SUCCESS
+[pop.pointer_dereference.1] line 85 dereference failure: pointer NULL in a[(signed long int)i]: SUCCESS
+[pop.pointer_dereference.2] line 85 dereference failure: pointer invalid in a[(signed long int)i]: SUCCESS
+[pop.pointer_dereference.3] line 85 dereference failure: deallocated dynamic object in a[(signed long int)i]: SUCCESS
+[pop.pointer_dereference.4] line 85 dereference failure: dead object in a[(signed long int)i]: SUCCESS
+[pop.pointer_dereference.5] line 85 dereference failure: pointer outside object bounds in a[(signed long int)i]: SUCCESS
+[pop.pointer_dereference.6] line 85 dereference failure: invalid integer address in a[(signed long int)i]: SUCCESS
+[pop.undefined-shift.1] line 85 shift distance too large in (unsigned int)a[(signed long int)i] >> j - (unsigned int)1: SUCCESS
+[pop.pointer_dereference.7] line 91 dereference failure: pointer NULL in *v: SUCCESS
+[pop.pointer_dereference.8] line 91 dereference failure: pointer invalid in *v: SUCCESS
+[pop.pointer_dereference.9] line 91 dereference failure: deallocated dynamic object in *v: SUCCESS
+[pop.pointer_dereference.10] line 91 dereference failure: dead object in *v: SUCCESS
+[pop.pointer_dereference.11] line 91 dereference failure: pointer outside object bounds in *v: SUCCESS
+[pop.pointer_dereference.12] line 91 dereference failure: invalid integer address in *v: SUCCESS
+[pop.pointer_arithmetic.7] line 94 pointer arithmetic: pointer NULL in a + (signed long int)i: SUCCESS
+[pop.pointer_arithmetic.8] line 94 pointer arithmetic: pointer invalid in a + (signed long int)i: SUCCESS
+[pop.pointer_arithmetic.9] line 94 pointer arithmetic: deallocated dynamic object in a + (signed long int)i: SUCCESS
+[pop.pointer_arithmetic.10] line 94 pointer arithmetic: dead object in a + (signed long int)i: SUCCESS
+[pop.pointer_arithmetic.11] line 94 pointer arithmetic: pointer outside object bounds in a + (signed long int)i: SUCCESS
+[pop.pointer_arithmetic.12] line 94 pointer arithmetic: invalid integer address in a + (signed long int)i: SUCCESS
+[pop.pointer_dereference.13] line 94 dereference failure: pointer NULL in a[(signed long int)i]: SUCCESS
+[pop.pointer_dereference.14] line 94 dereference failure: pointer invalid in a[(signed long int)i]: SUCCESS
+[pop.pointer_dereference.15] line 94 dereference failure: deallocated dynamic object in a[(signed long int)i]: SUCCESS
+[pop.pointer_dereference.16] line 94 dereference failure: dead object in a[(signed long int)i]: SUCCESS
+[pop.pointer_dereference.17] line 94 dereference failure: pointer outside object bounds in a[(signed long int)i]: SUCCESS
+[pop.pointer_dereference.18] line 94 dereference failure: invalid integer address in a[(signed long int)i]: SUCCESS
+
+field.c function add_words
+[add_words.array_bounds.1] line 163 array.v dynamic object upper bound in a->v[(signed long int)i]: SUCCESS
+[add_words.array_bounds.2] line 163 array.v dynamic object upper bound in b->v[(signed long int)i]: SUCCESS
+[add_words.pointer_dereference.1] line 163 dereference failure: pointer NULL in a->v: SUCCESS
+[add_words.pointer_dereference.2] line 163 dereference failure: pointer invalid in a->v: SUCCESS
+[add_words.pointer_dereference.3] line 163 dereference failure: deallocated dynamic object in a->v: SUCCESS
+[add_words.pointer_dereference.4] line 163 dereference failure: dead object in a->v: SUCCESS
+[add_words.pointer_dereference.5] line 163 dereference failure: pointer outside object bounds in a->v: SUCCESS
+[add_words.pointer_dereference.6] line 163 dereference failure: invalid integer address in a->v: SUCCESS
+[add_words.pointer_dereference.7] line 163 dereference failure: pointer NULL in b->v: SUCCESS
+[add_words.pointer_dereference.8] line 163 dereference failure: pointer invalid in b->v: SUCCESS
+[add_words.pointer_dereference.9] line 163 dereference failure: deallocated dynamic object in b->v: SUCCESS
+[add_words.pointer_dereference.10] line 163 dereference failure: dead object in b->v: SUCCESS
+[add_words.pointer_dereference.11] line 163 dereference failure: pointer outside object bounds in b->v: SUCCESS
+[add_words.pointer_dereference.12] line 163 dereference failure: invalid integer address in b->v: SUCCESS
+[add_words.array_bounds.3] line 164 array.v dynamic object upper bound in r->v[(signed long int)i]: SUCCESS
+[add_words.pointer_dereference.13] line 164 dereference failure: pointer NULL in r->v: SUCCESS
+[add_words.pointer_dereference.14] line 164 dereference failure: pointer invalid in r->v: SUCCESS
+[add_words.pointer_dereference.15] line 164 dereference failure: deallocated dynamic object in r->v: SUCCESS
+[add_words.pointer_dereference.16] line 164 dereference failure: dead object in r->v: SUCCESS
+[add_words.pointer_dereference.17] line 164 dereference failure: pointer outside object bounds in r->v: SUCCESS
+[add_words.pointer_dereference.18] line 164 dereference failure: invalid integer address in r->v: SUCCESS
+
+field.c function ch_clear
+[ch_clear.pointer_arithmetic.1] line 15 pointer arithmetic: pointer NULL in q + 1l: SUCCESS
+[ch_clear.pointer_arithmetic.2] line 15 pointer arithmetic: pointer invalid in q + 1l: SUCCESS
+[ch_clear.pointer_arithmetic.3] line 15 pointer arithmetic: deallocated dynamic object in q + 1l: SUCCESS
+[ch_clear.pointer_arithmetic.4] line 15 pointer arithmetic: dead object in q + 1l: SUCCESS
+[ch_clear.pointer_arithmetic.5] line 15 pointer arithmetic: pointer outside object bounds in q + 1l: SUCCESS
+[ch_clear.pointer_arithmetic.6] line 15 pointer arithmetic: invalid integer address in q + 1l: SUCCESS
+[ch_clear.pointer_dereference.1] line 15 dereference failure: pointer NULL in *tmp_post_q: SUCCESS
+[ch_clear.pointer_dereference.2] line 15 dereference failure: pointer invalid in *tmp_post_q: SUCCESS
+[ch_clear.pointer_dereference.3] line 15 dereference failure: deallocated dynamic object in *tmp_post_q: SUCCESS
+[ch_clear.pointer_dereference.4] line 15 dereference failure: dead object in *tmp_post_q: SUCCESS
+[ch_clear.pointer_dereference.5] line 15 dereference failure: pointer outside object bounds in *tmp_post_q: SUCCESS
+[ch_clear.pointer_dereference.6] line 15 dereference failure: invalid integer address in *tmp_post_q: SUCCESS
+
+field.c function ch_lt
+[ch_lt.array_bounds.1] line 60 array.v dynamic object upper bound in a->v[(signed long int)i]: SUCCESS
+[ch_lt.array_bounds.2] line 60 array.v dynamic object upper bound in b->v[(signed long int)i]: SUCCESS
+[ch_lt.pointer_dereference.1] line 60 dereference failure: pointer NULL in a->v: SUCCESS
+[ch_lt.pointer_dereference.2] line 60 dereference failure: pointer invalid in a->v: SUCCESS
+[ch_lt.pointer_dereference.3] line 60 dereference failure: deallocated dynamic object in a->v: SUCCESS
+[ch_lt.pointer_dereference.4] line 60 dereference failure: dead object in a->v: SUCCESS
+[ch_lt.pointer_dereference.5] line 60 dereference failure: pointer outside object bounds in a->v: SUCCESS
+[ch_lt.pointer_dereference.6] line 60 dereference failure: invalid integer address in a->v: SUCCESS
+[ch_lt.pointer_dereference.7] line 60 dereference failure: pointer NULL in b->v: SUCCESS
+[ch_lt.pointer_dereference.8] line 60 dereference failure: pointer invalid in b->v: SUCCESS
+[ch_lt.pointer_dereference.9] line 60 dereference failure: deallocated dynamic object in b->v: SUCCESS
+[ch_lt.pointer_dereference.10] line 60 dereference failure: dead object in b->v: SUCCESS
+[ch_lt.pointer_dereference.11] line 60 dereference failure: pointer outside object bounds in b->v: SUCCESS
+[ch_lt.pointer_dereference.12] line 60 dereference failure: invalid integer address in b->v: SUCCESS
+
+field.c function ch_set
+[ch_set.array_bounds.1] line 26 array.v dynamic object upper bound in a->v[(signed long int)i]: SUCCESS
+[ch_set.pointer_dereference.1] line 26 dereference failure: pointer NULL in a->v: SUCCESS
+[ch_set.pointer_dereference.2] line 26 dereference failure: pointer invalid in a->v: SUCCESS
+[ch_set.pointer_dereference.3] line 26 dereference failure: deallocated dynamic object in a->v: SUCCESS
+[ch_set.pointer_dereference.4] line 26 dereference failure: dead object in a->v: SUCCESS
+[ch_set.pointer_dereference.5] line 26 dereference failure: pointer outside object bounds in a->v: SUCCESS
+[ch_set.pointer_dereference.6] line 26 dereference failure: invalid integer address in a->v: SUCCESS
+
+field.c function select_words
+[select_words.array_bounds.1] line 41 array.v dynamic object upper bound in dst->v[(signed long int)i]: SUCCESS
+[select_words.pointer_dereference.1] line 41 dereference failure: pointer NULL in dst->v: SUCCESS
+[select_words.pointer_dereference.2] line 41 dereference failure: pointer invalid in dst->v: SUCCESS
+[select_words.pointer_dereference.3] line 41 dereference failure: deallocated dynamic object in dst->v: SUCCESS
+[select_words.pointer_dereference.4] line 41 dereference failure: dead object in dst->v: SUCCESS
+[select_words.pointer_dereference.5] line 41 dereference failure: pointer outside object bounds in dst->v: SUCCESS
+[select_words.pointer_dereference.6] line 41 dereference failure: invalid integer address in dst->v: SUCCESS
+[select_words.array_bounds.2] line 42 array.v dynamic object upper bound in src->v[(signed long int)i]: SUCCESS
+[select_words.pointer_dereference.7] line 42 dereference failure: pointer NULL in src->v: SUCCESS
+[select_words.pointer_dereference.8] line 42 dereference failure: pointer invalid in src->v: SUCCESS
+[select_words.pointer_dereference.9] line 42 dereference failure: deallocated dynamic object in src->v: SUCCESS
+[select_words.pointer_dereference.10] line 42 dereference failure: dead object in src->v: SUCCESS
+[select_words.pointer_dereference.11] line 42 dereference failure: pointer outside object bounds in src->v: SUCCESS
+[select_words.pointer_dereference.12] line 42 dereference failure: invalid integer address in src->v: SUCCESS
+
+field.c function sub_words
+[sub_words.array_bounds.1] line 177 array.v dynamic object upper bound in a->v[(signed long int)i]: SUCCESS
+[sub_words.array_bounds.2] line 177 array.v dynamic object upper bound in b->v[(signed long int)i]: SUCCESS
+[sub_words.pointer_dereference.1] line 177 dereference failure: pointer NULL in a->v: SUCCESS
+[sub_words.pointer_dereference.2] line 177 dereference failure: pointer invalid in a->v: SUCCESS
+[sub_words.pointer_dereference.3] line 177 dereference failure: deallocated dynamic object in a->v: SUCCESS
+[sub_words.pointer_dereference.4] line 177 dereference failure: dead object in a->v: SUCCESS
+[sub_words.pointer_dereference.5] line 177 dereference failure: pointer outside object bounds in a->v: SUCCESS
+[sub_words.pointer_dereference.6] line 177 dereference failure: invalid integer address in a->v: SUCCESS
+[sub_words.pointer_dereference.7] line 177 dereference failure: pointer NULL in b->v: SUCCESS
+[sub_words.pointer_dereference.8] line 177 dereference failure: pointer invalid in b->v: SUCCESS
+[sub_words.pointer_dereference.9] line 177 dereference failure: deallocated dynamic object in b->v: SUCCESS
+[sub_words.pointer_dereference.10] line 177 dereference failure: dead object in b->v: SUCCESS
+[sub_words.pointer_dereference.11] line 177 dereference failure: pointer outside object bounds in b->v: SUCCESS
+[sub_words.pointer_dereference.12] line 177 dereference failure: invalid integer address in b->v: SUCCESS
+[sub_words.array_bounds.3] line 178 array.v dynamic object upper bound in r->v[(signed long int)i]: SUCCESS
+[sub_words.pointer_dereference.13] line 178 dereference failure: pointer NULL in r->v: SUCCESS
+[sub_words.pointer_dereference.14] line 178 dereference failure: pointer invalid in r->v: SUCCESS
+[sub_words.pointer_dereference.15] line 178 dereference failure: deallocated dynamic object in r->v: SUCCESS
+[sub_words.pointer_dereference.16] line 178 dereference failure: dead object in r->v: SUCCESS
+[sub_words.pointer_dereference.17] line 178 dereference failure: pointer outside object bounds in r->v: SUCCESS
+[sub_words.pointer_dereference.18] line 178 dereference failure: invalid integer address in r->v: SUCCESS
+
+** 0 of 142 failed (1 iterations)
+VERIFICATION SUCCESSFUL
