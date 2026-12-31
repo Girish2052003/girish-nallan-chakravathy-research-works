@@ -33,3 +33,18 @@ This register covers the model and build in this directory. The [mathematical sp
 | Publication | Independent technical review, systematic novelty assessment, implementation audit and production validation are outstanding. No external endorsement is claimed |
 
 This is a scoped register. It cannot exhaust every future platform, side channel, deployment policy or research hypothesis.
+
+## How the newer results use these premises
+
+| Result | Discharged in this tree | Required to apply it to a deployment |
+| --- | --- | --- |
+| [Ciphertext spread](assurance/spread-certificate/README.md) | Profile prime lists, tape arithmetic and conditional low-bit injectivity | Concrete ideal class and norm interpretation, splitting and a free oriented action |
+| [Distribution laws](assurance/distributions/README.md) | First-eligible laws, abort mass, finite table laws and reduction arithmetic | Correct recipient distribution, independent uniform coins, total ideal action, and a justified bound for every separate failure term |
+| [Classical observation games](assurance/easycrypt/README.md) | Exact re-encryption rule, coupled executions, two-stage event bounds and conditional transfer | Terminating observers, matching ideal distributions, query-event bounds, two joint distributions with the intended marginals and agreement off the exception events |
+| [SHAKE256](c90/verification/keccak/README.md) | Deterministic round and sponge models, C source checks and framing tests | Representation and compiler correspondence. Equality of deterministic outputs supplies no ideal-oracle theorem |
+| [Field arrays](c90/verification/limbs/README.md) and [message recovery](c90/verification/zmod/README.md) | Arithmetic equations, loop and alias checks and lossless two-coordinate translation under action agreement | Correct C reads, writes, zero padding and calling conditions. Required actions must succeed and realize the specified oriented coefficients |
+| [Order test](c90/verification/validation/README.md) and [affine charts](c90/verification/geometry/README.md) | Curve and twist order sum, ordinary-coordinate coverage, exceptional points, leaf divisibility, early stopping and a conditional acceptance equivalence | Affine chart bijections, group structure, inversion and tangent formulas, Hasse's bound, discriminant and correspondence of the concrete projective computation |
+| [Core](c90/verification/guards/README.md) and [checked](c90/checked/README.md) interfaces | Modeled guard, byte and status behavior and actual full-size last-candidate fixtures | Especially distinguish a failed core initialization from a failed wrapper call. Use live full-capacity destinations for the wrapper. Wiping the destination does not erase every other copy |
+| [Instruction traces](c90/verification/trace/README.md) | Kernel checks for modeled observation dependencies and nested calls, plus [wrapper loops](c90/verification/checked-trace/README.md) | Correct extraction, instruction transfer facts, call routing, register conventions, public data, store extents, library behavior, stack discipline, hardware and the observations permitted by the application |
+
+A classical H-query event bound cannot be reused as a quantum query argument. The [game notes](SECURITY_GAMES.md) distinguish the EasyCrypt experiments from the external reduction results. No result here establishes the computational prediction premise. No in-house review can certify independent academic acceptance.

@@ -5,14 +5,23 @@ Use a fresh checkout of this repository. Keep the `research-isogenies/round18` f
 | Command | Scope and dependencies |
 | --- | --- |
 | `sh replay.sh fast` | GCC-compatible C90 compiler, Make, ar, cmp, Python 3.10+ and a Unix-like host. Builds the code, checks the single-file distribution and fixtures, exercises the tiny exchange and errors, and runs the arithmetic, SHAKE256 and codec oracles |
-| `sh replay.sh vectors` | Long-running full-size KATs, exhaustive small-field checks, 11 Python reference tests and instrumented trace regeneration. Use public test inputs only |
-| `sh replay.sh lean` | Standard-library proofs with Lean 4.19.0, GNU sha256sum and an LP64 C compiler. Each group builds local dependencies in a fresh directory |
-| `sh replay.sh mathlib` | Lean 4.19.0, Lake, Git, Python with pycparser 3.00 and a C preprocessor. Requires the pinned Mathlib dependency graph. The script builds the necessary modules and rechecks the generated ladder and recorded visits |
+| `sh replay.sh vectors` | Full-size core and checked-wrapper exchanges, exhaustive small-field checks, 11 Python reference tests and instrumented trace regeneration. Use public test inputs only |
+| `sh replay.sh lean` | Standard-library proofs with Lean 4.19.0, GNU sha256sum and an LP64 C compiler. Includes the Keccak, sponge and full digit-array arithmetic proofs. Each group builds local dependencies in a fresh directory |
+| `sh replay.sh mathlib` | Lean 4.19.0, Lake, Git, Python with pycparser 3.00 and a C preprocessor. Requires the pinned Mathlib dependency graph. The script builds the necessary modules and rechecks the generated ladder and recorded visits. Also replays finite distributions, spread implications, the limb-to-field bridge, public order test and geometry proofs |
 | `sh replay.sh helpers` | Run after the Mathlib build. Prints dependencies of additional helper theorems using temporary source copies with reporting commands inserted. Then checks the saved evidence for consistency |
-| `sh replay.sh tools` | GCC with AddressSanitizer and UndefinedBehaviorSanitizer, Valgrind 3.24.0 with headers, the [pinned GCC and binutils](c90/verification/binary/README.md), Lean 4.19.0, [Frama-C Eva](c90/verification/eva/README.md), [CBMC 6.11.0](c90/verification/bmc/README.md) and appropriate development headers for both ABIs |
-| `sh replay.sh all` | Runs all six groups. The proof build and the long C checks can each take many minutes |
+| `sh replay.sh tools` | Core and checked-interface runs with GCC, AddressSanitizer and UndefinedBehaviorSanitizer, Valgrind 3.24.0 with headers, the [pinned GCC and binutils](c90/verification/binary/README.md), Lean 4.19.0, [Frama-C Eva](c90/verification/eva/README.md), [CBMC 6.11.0](c90/verification/bmc/README.md) and appropriate development headers for both ABIs |
+| `sh replay.sh inventory` | Check the publication manifest and stored proof records, regenerate the summary and compare it with the published inventory |
+| `sh replay.sh easycrypt` | Replay both classical game files with [EasyCrypt and Why3](assurance/easycrypt/README.md) and check that a false lemma fails |
+| `sh replay.sh objects` | Rebuild and compare the optimized x86-64 [library](c90/verification/trace/README.md) and [checked wrappers](c90/verification/checked-trace/README.md), regenerate Lean certificates and check both sets |
+| `sh replay.sh calls` | Check wrapper, [guard](c90/verification/guards/README.md), [dispatch](c90/verification/dispatch/README.md), round and sponge drivers. Use CBMC 6.11.0, Z3 4.12.6 and GCC multilib headers |
+| `sh replay.sh arithmetic` | Compare complete [limb](c90/verification/limbs/README.md) and [field bridge](c90/verification/zmod/README.md) CBMC records with fresh runs. Requires Z3 4.13.3 and the same CBMC installation |
+| `sh replay.sh all` | Run every group serially. Allow several hours, especially for full-size exchanges, proof compilation and solver runs |
 
 The scripts stop on a failing command. No script turns a missing tool into a passing result. To replay a single proof, use the relevant `check.sh` listed in its directory. Proof groups have separate namespaces and paths. In particular, the two `Chord.lean` models use different representations, so do not place both on the same Lean search path.
+
+## Matching the recorded tools
+
+Use `CC`, `CBMC`, `FRAMAC` and `EASYCRYPT` to select tools where supported. The binary trace replay pins its own compiler path. For a combined run keep Z3 4.12.6 on PATH and point `ARITH_Z3_DIR` at the directory containing Z3 4.13.3. EasyCrypt uses its Why3 configuration. The recorded compiler, solver versions, source digests and raw properties can affect byte comparisons. A difference should be reviewed before replacing a log. The project requires the same Python packages for regenerated source checks as for the Mathlib proof build.
 
 ## Interpreting the logs
 

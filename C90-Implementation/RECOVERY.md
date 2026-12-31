@@ -25,7 +25,7 @@ The previous work reported 101 mathematical and 413 C-related Lean dependency re
 
 The reproducibility target for the KEM is equality of the serialized public and private keys, ciphertext and shared key with the checked-in test fixtures. Those comparisons concern particular public test inputs. They do not establish identity of all behaviors, C sources, proofs or machine code.
 
-## Comparison with the new runs
+## Baseline comparison at 58098b4
 
 | Earlier reference point | Evidence from this tree |
 | --- | --- |
@@ -36,6 +36,10 @@ The reproducibility target for the KEM is equality of the serialized public and 
 | 72 Eva analyses | 72 fresh zero-alarm entry point runs. The harnesses and scope differ |
 | Prior CBMC property total | 40 new runs across two ABIs, with 6,689 properties reported by CBMC. The larger historical set is unavailable. Some expanded arithmetic experiments remain unresolved |
 | Earlier instruction analysis | Two pinned scalar object sets with 66 analyzed functions per configuration and six public routines excluded. The detailed review records conditional branch refinements and assumptions |
-| Earlier Lean tree | 51 Lean source files rechecked. The current inventory has 374 explicit dependency requests and 123 additional helper reports across the separate builds. These counts do not imply identity with, or coverage of, the earlier theorem set |
+| Earlier Lean tree | 51 Lean source files rechecked. The baseline inventory had 374 explicit dependency requests and 123 additional helper reports across the separate builds. These counts do not imply identity with, or coverage of, the earlier theorem set |
+
+## Subsequent verification
+
+The [current inventory](evidence/inventory.txt) includes the later theorem reports and solver checks. Subsequent commits add a [C90 checked interface](c90/checked/README.md), [classical games](assurance/easycrypt/README.md), [distribution laws](assurance/distributions/README.md), [arithmetic](c90/verification/limbs/README.md), [public order arguments](c90/verification/validation/README.md) and [optimized object analysis](c90/verification/trace/README.md). The [review manuscript](review/Chord-v1-review.pdf) describes the baseline. Its counts predate these additions. The baseline C source digests and historical comparison remain unchanged.
 
 See the [replay guide](REPLAY.md), [results index](evidence/README.md) and [assumption register](ASSUMPTIONS.md). No earlier verification status was copied to the current source by default.

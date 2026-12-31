@@ -27,7 +27,7 @@ The code requires eight-bit bytes and adequate stack space. It selects 32-bit li
 1. Call `ch_get_sizes(profile, &sizes)`. Supply separate, live, nonoverlapping objects of the stated byte lengths, initialized where read. The profile is external to the encoding. The shared-key length is `CH_KEY_BYTES`.
 2. Pass an entropy callback and its state to `ch_keygen` and `ch_encaps`. A nonzero callback result promises that every requested byte was freshly filled. A short read must return zero. The library cannot check uniformity or independence.
 3. Pass the original local secret key and received ciphertext to `ch_decaps`. Only `CH_OK` permits using an output. Treat every failed exchange as failed and discard its outputs. Clear private buffers with `ch_clear`. No guarantee covers other copies in registers, the stack, runtime, entropy provider or storage.
-4. Supported profiles clear non-null output buffers of the exact declared size on failure. Unsupported profiles and incorrect buffer lengths have no such guarantee. Buffer capacity is a caller obligation even when a length argument is accepted.
+4. After context initialization, the core clears each non-null output of the exact declared size independently. Failed initialization, including an unsupported profile, leaves outputs untouched. A wrong-size output also stays untouched. See the [argument checks](verification/guards/README.md). Buffer capacity is a caller obligation even when a length argument is accepted.
 
 | Status | Meaning |
 | --- | --- |

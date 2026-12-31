@@ -11,6 +11,7 @@ case "${1:-fast}" in
         ;;
     vectors)
         make -C c90 full
+        sh c90/checked/run.sh full
         make -C c90 affine actions
         (cd ../research-isogenies/round18 && python3 -BS -m unittest -v test_chord test_chord_agreement)
         python3 -IBS c90/verification/visits/replay.py
@@ -18,14 +19,20 @@ case "${1:-fast}" in
     lean)
         for group in assurance/standalone assurance/fields assurance/codec assurance/sampling \
                      c90/verification/lanes c90/verification/arithmetic \
-                     c90/verification/control c90/verification/exchange
+                     c90/verification/control c90/verification/exchange c90/verification/keccak
         do
             echo "Checking $group"
             sh "$group/check.sh"
         done
+        sh c90/verification/limbs/check-lean.sh
         ;;
     mathlib)
         sh assurance/formal/check.sh
+        sh assurance/distributions/check.sh
+        sh assurance/spread-certificate/check.sh
+        sh c90/verification/zmod/check-lean.sh
+        sh c90/verification/validation/check.sh
+        sh c90/verification/geometry/check.sh
         ;;
     helpers)
         (cd assurance/formal && python3 -IBS ../helper_audit.py std)
@@ -34,19 +41,38 @@ case "${1:-fast}" in
         ;;
     tools)
         make -C c90 sanitize
+        sh c90/checked/run.sh light
         sh c90/verification/ct/run.sh
         sh c90/verification/binary/check-branches.sh
         sh c90/verification/eva/run.sh
         sh c90/verification/bmc/run.sh
         ;;
+    easycrypt)
+        sh assurance/easycrypt/check.sh
+        ;;
+    objects)
+        sh c90/verification/trace/check.sh
+        sh c90/verification/checked-trace/check.sh
+        ;;
+    calls|arithmetic)
+        sh assurance/replay-sources.sh "$1"
+        ;;
+    inventory)
+        sha256sum --quiet -c SHA256SUMS
+        output=$(mktemp)
+        trap 'rm -f "$output"' EXIT
+        python3 -IB audit.py > "$output"
+        cat "$output"
+        diff -u evidence/inventory.txt "$output"
+        ;;
     all)
-        for phase in fast vectors lean mathlib helpers tools
+        for phase in inventory fast vectors lean mathlib helpers easycrypt objects tools calls arithmetic
         do
             sh ./replay.sh "$phase"
         done
         ;;
     *)
-        echo "Usage: sh replay.sh [fast|vectors|lean|mathlib|helpers|tools|all]" >&2
+        echo "Usage: sh replay.sh [fast|vectors|lean|mathlib|helpers|tools|easycrypt|objects|calls|arithmetic|inventory|all]" >&2
         exit 2
         ;;
 esac
