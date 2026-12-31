@@ -23,6 +23,7 @@ This is a **reconstruction**. Two C files match previously recorded hashes. The 
 | [Argument guards](c90/verification/guards/README.md) and [dispatch](c90/verification/dispatch/README.md) | Failure precedence, clearing and every API output position under helper contracts | Valid storage, successful context setup and correct helper effects |
 | [Checked C90 interface](c90/checked/README.md) | Complete destination masking, Boolean result, last-candidate fixtures and [optimized wrapper proofs](c90/verification/checked-trace/README.md) | Caller storage, core operation and machine model |
 | [Optimized objects](c90/verification/trace/README.md) | Conditional equality of branch and address observations across 90 function/build pairs | Instruction and register interpretation, ABI, memory ranges, callbacks and hardware |
+| [Write ranges](c90/verification/ranges/README.md) | 232 of 232 previously listed write sites and six initialization records under the object contracts | Correct extraction and interpretation, input ranges, ABI, memory separation, library and helper effects |
 | [Confidentiality](SECURITY_GAMES.md) | [EasyCrypt classical game and exception bounds](assurance/easycrypt/README.md) | Computational premise, reduction mechanization and transfer to the bounded implementation |
 
 ## Reproduce the baseline

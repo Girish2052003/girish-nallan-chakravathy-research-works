@@ -55,6 +55,7 @@ case "${1:-fast}" in
     objects)
         sh c90/verification/trace/check.sh
         sh c90/verification/checked-trace/check.sh
+        sh c90/verification/ranges/check.sh
         ;;
     calls|composition|radix|arithmetic)
         sh assurance/replay-sources.sh "$1"

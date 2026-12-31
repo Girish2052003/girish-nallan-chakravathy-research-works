@@ -1,0 +1,104 @@
+profile 128 n 75 bits 520 salt 438 sizes 65 38 250 130
+profile 192 n 104 bits 777 salt 665 sizes 97 52 374 194
+profile 256 n 131 bits 1030 salt 894 sizes 129 66 498 258
+CH_W 32
+chord.o d6a0277181ac816c6526479ea2a798764bb410a31fe97332376b68f0e2c6977e text 7f3c2122d6e9cbbe4aa14cfb4d46af8cedc91a2c55008c690ef7c2dcd6a13524
+append sites 3 cases 6 steps 3801870 bands 36
+pop sites 1 cases 6 steps 628926 bands 6
+encrypt sites 6 cases 3 steps 15769 bands 60
+ch_keygen sites 5 cases 3 steps 42409 bands 34
+ch_encaps sites 4 cases 3 steps 31866 bands 36
+ch_decaps sites 2 cases 3 steps 18740 bands 33
+action.o bad5932ac4865d4a60b02cb62c840deacaef1a51c83eea9da6724e6d704c0b2d text ac662939526555406fb9f6ffb7ff34fbfb9b26e5605d18df75d3120780267066
+multiple sites 1 cases 8 steps 1992 bands 1
+collect sites 1 cases 261 steps 77447 bands 1
+recursive transfers 260 distinct leaf offsets 131
+ch_act sites 13 cases 134 steps 918306 bands 28
+ch_valid sites 1 cases 3 steps 199552 bands 4
+validation initialized prefixes 310
+point.o 02e444730269223b619a13e29c5bc913306881bfbaea0363385ad03863d44dfd text 88bef103fd167e4122a57747d9cd46ee5b532024b3c2f65f4e356d0bf7627ae6
+ch_param sites 2 cases 3 steps 135 bands 14
+field.o cd5819cb12fd96d11753a4b633c341926e2938f979e3749729ba0f4305e19dbd text 011abf8c3288ae0054dabbde2df0bc7e2f359478fddf20afe966484c86fba675
+initializer 128 instructions 454072 ch_bits 129 bits 520 words 17 native match f94b1e4fa70d5602f85531313e70a762cea6327281f88820924cf26cb32ddc4e
+initializer 192 instructions 929257 ch_bits 73 bits 777 words 25 native match 8b26bb616e4f70d588317633fe453204275a1ba351ce57f5910dfc36c8e4f0a1
+initializer 256 instructions 1545575 ch_bits 17 bits 1030 words 33 native match 6d0cad754be03bbd39303c1dfe1b6dba0cea4912c552482f2382c8ca0818abb8
+ch_clear sites 1 direct loop proof clear_bounds
+ch_set sites 1 cases 1 steps 168 bands 1
+ch_read sites 2 cases 8 steps 14904 bands 3
+ch_write matched reverse byte loop with capacity 132
+ch_write sites 1 cases 4 steps 4716 bands 4
+ch_scale sites 1 cases 1 steps 269 bands 1
+ch_div sites 1 cases 1 steps 335 bands 1
+ch_iadd sites 1 cases 1 steps 302 bands 1
+ch_isub sites 1 cases 1 steps 366 bands 1
+ch_add sites 5 cases 34 steps 14034 bands 37
+ch_sub sites 5 cases 34 steps 14000 bands 37
+ch_half sites 5 cases 34 steps 12934 bands 37
+ch_mul sites 7 cases 34 steps 307040 bands 39
+ch_norm sites 1 cases 1 steps 171 bands 1
+ch_inv sites 2 cases 1 steps 636 bands 2
+ch_leg sites 3 cases 1 steps 990 bands 3
+ch_init sites 22 cases 45 steps 262196 bands 85
+ch_bound sites 3 cases 1 steps 13634 bands 3
+shake.o 76c197e93ea2457daeeb0d35e856c216e98edddedab29b7d30a7e56b6d24ccaf text dea70ce0627aa62a3fabb99da5937eac7900d859f9dd6ce4317cabdb776de853
+permute sites 2 cases 1 steps 11173 bands 2
+ch_shake sites 6 cases 9 steps 90856 bands 24
+additional helper sites incoming=14 limit=23 unreached=1
+helpers 25 tested input pairs, 57 distinct requests at 19 call sites
+Ranges32.lean e64131cb5e2f2fc77d0fa9b0558783effbf1ed1a607a6cdce7b087fadbd208f2
+coverage call-dynamic-base=20 dynamic=76 repeat=5 unresolved=8
+covered 109 of 109 remaining 0
+CH_W 16
+chord.o 728f1ad20dcb9dd0d952ce72f5ba99b2566d834d48dfe565ef8ad803aba3a6f8 text 9c66573008855a9479f1bcd52b22d768f86813ea29a75611c99cfa7cd1c25aaf
+append sites 3 cases 6 steps 3801870 bands 36
+pop sites 1 cases 6 steps 628926 bands 6
+encrypt sites 6 cases 3 steps 15781 bands 60
+ch_keygen sites 5 cases 3 steps 42403 bands 34
+ch_encaps sites 4 cases 3 steps 31866 bands 36
+ch_decaps sites 2 cases 3 steps 18740 bands 33
+action.o aac2710007061b4b0e1645edc5b1e950af1df617f3c1641a936146e8cef0ed19 text 319dfbc436ee03e8f8ce8649c5bd6ccc0a9b7603c9741b01df018fda04e13b6b
+multiple sites 1 cases 8 steps 2120 bands 2
+collect sites 1 cases 261 steps 77447 bands 1
+recursive transfers 260 distinct leaf offsets 131
+ch_act sites 14 cases 134 steps 958438 bands 29
+ch_valid sites 1 cases 3 steps 199552 bands 4
+validation initialized prefixes 310
+point.o 40d5dc422ee92741adbcdd094b2d754e90e0701d53dab57050a8ad54be9c35f4 text eb740cc978f530caf3546fc11f311d8e15b55df7b8f526383156862cf60d4e52
+ch_param sites 2 cases 3 steps 135 bands 14
+field.o 2dc0e74c45b877ca5f2c7c262b6d8407bac407e3b0a612594dcc46a90a80f2fb text 1e2a304e0846626f8c1c1e420944f91bc1694558213121277db62799872d64e8
+initializer 128 instructions 778947 ch_bits 208 bits 520 words 33 native match af386121e5eb12f13843b4fdf4fa4fc7afe1126443304ccd7786ae8b10729a32
+initializer 192 instructions 1641994 ch_bits 112 bits 777 words 49 native match 48991aec66b2d39c9b6136221df5222e6729346e94038c4335adcb594eb46471
+initializer 256 instructions 2790338 ch_bits 16 bits 1030 words 65 native match 08b70050c3bae77d8c45d7e7a2224be89b75f27ec0908bb74837510e2fc3c060
+ch_clear sites 1 direct loop proof clear_bounds
+ch_set sites 1 cases 1 steps 328 bands 1
+ch_read sites 2 cases 8 steps 14680 bands 3
+ch_write matched reverse byte loop with capacity 130
+ch_write sites 1 cases 4 steps 4716 bands 4
+ch_scale sites 1 cases 1 steps 525 bands 1
+ch_div sites 1 cases 1 steps 655 bands 1
+ch_iadd sites 1 cases 1 steps 589 bands 1
+ch_isub sites 1 cases 1 steps 718 bands 1
+ch_add sites 7 cases 66 steps 49277 bands 71
+ch_sub sites 7 cases 66 steps 49211 bands 71
+ch_half sites 7 cases 66 steps 49754 bands 71
+ch_mul sites 9 cases 66 steps 2224703 bands 73
+ch_norm sites 1 cases 1 steps 331 bands 1
+ch_inv sites 2 cases 1 steps 1250 bands 2
+ch_leg sites 3 cases 1 steps 1916 bands 3
+ch_init sites 27 cases 77 steps 669590 bands 153
+ch_bound sites 3 cases 1 steps 51972 bands 3
+shake.o 76c197e93ea2457daeeb0d35e856c216e98edddedab29b7d30a7e56b6d24ccaf text dea70ce0627aa62a3fabb99da5937eac7900d859f9dd6ce4317cabdb776de853
+permute sites 2 cases 1 steps 11173 bands 2
+ch_shake sites 6 cases 9 steps 90856 bands 24
+additional helper sites incoming=14 limit=23 unreached=1
+helpers 25 tested input pairs, 57 distinct requests at 19 call sites
+Ranges16.lean 39d58b325f714c0104af339bd2262f96d98d2ba07a714890cfa6a348f75114d1
+coverage call-dynamic-base=21 dynamic=88 repeat=6 unresolved=8
+covered 123 of 123 remaining 0
+HelperBounds.tsv 7f05b0e3a50ab4e4dc5026812f31d1c7b992fbba3b5b06484cc126d3bc2a30a8
+Setup.tsv 580213f87cce671a77543a7d29c437ee75f578bd01fea8388bd7adb0ff728601
+Coverage.tsv 3e2d60ba7fc504d293ab9d4687dd44864fcdca0f0b55bd68a902eb09c280c9f8
+Transfers.tsv b9713d48776f95993ec99cb612f5f782fc22b560461564b1eb9686a74046df16
+Slices.tsv 19a8604c6277139c6624c83e11320b842d680cc5a29b83bcfc376ed9edbaf1cb
+Bands.tsv 5daefe5c9f450bd10c0e6b9c8a67df9891c408d54c9d4ee24d85b794bebf1be7
+Remaining.tsv 71e1448c951be95fb486bf2640de74e564d93d4a4e9c7337987b4dbae506972a

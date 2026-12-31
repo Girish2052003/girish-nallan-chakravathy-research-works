@@ -175,10 +175,35 @@ def composition():
     print(f"{len(api)+len(group)} additional zero-alarm Eva summaries, {a+b} valid reached properties")
 
 
+def write_ranges():
+    folder = V / "ranges"
+    check_sums(folder, (folder / "Reviewed.sha256").read_text())
+    log = (folder / "Report.txt").read_text()
+    counts = {"Coverage": 232, "Remaining": 0, "Bands": 1276, "HelperBounds": 132,
+              "Setup": 6, "Transfers": 114, "Slices": 520}
+    for name, count in counts.items():
+        path = folder / (name + ".tsv")
+        require(path.name + " " + hashlib.sha256(path.read_bytes()).hexdigest()
+                in log.splitlines(), path)
+        require(len(path.read_text().splitlines()) == count + 1, path)
+    source = (V/"trace/Ranges.tsv").read_text().splitlines()[1:]
+    covered = (folder/"Coverage.tsv").read_text().splitlines()[1:]
+    def keys(rows):
+        return [tuple(line.split("\t")[:4]) for line in rows]
+    require(len(source) == len(set(keys(source))) == 232, "trace ranges")
+    require(sorted(keys(source)) == sorted(keys(covered)), "optimized write coverage")
+    names = {line.split("\t")[-1] for line in covered}
+    records = (folder/"CHECKS.txt").read_text()
+    for name in names:
+        require("." + name + "' " in records, name)
+    print(f"{len(covered)} optimized write entries matched to {len(names)} range theorems")
+
+
 def check_records():
     script_proofs()
     bounded_checks()
     composition()
+    write_ranges()
 
 
 if __name__ == "__main__":
