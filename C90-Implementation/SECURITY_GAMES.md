@@ -53,6 +53,16 @@ $$
 
 This is a classical bound on explicit events. It does not evaluate these probabilities, supply the two implementation couplings or justify quantum oracle access.
 
+## Single attempt with a private setup decision
+
+The [third EasyCrypt program](assurance/easycrypt/Failure.ec) admits an arbitrary joint law of world and challenge message. Unsuccessful setup gives a fixed response before the observer starts. Each receiver decision uses deterministic recovery, an optional failure gate and the same full re-encryption comparison, independently of H. In this experiment let $E'$ be a pre-reveal CCA request that would return H of the challenge message. Write $S$ for successful setup. The [checked result](assurance/easycrypt/README.md#one-attempt-with-local-failures) is
+
+$$
+\operatorname{bias} \leq \tfrac12\Pr_{\rm independent}[D\cup E'] \leq \tfrac12\Pr[S].
+$$
+
+Here $E'$ implies $E$. In CPA mode $E'$ is empty. This bound applies directly to the modeled failure policy. A different experiment, including one that reveals several failure reasons or starts the observer before setup succeeds, requires another justification. The value of the event probability remains open. This statement gives no estimate of practical security.
+
 ## The exact sampler-only error
 
 Write $z$ for the probability of an identity recipient in one ideal raw draw. For the message, let $L$ be the size of the masked raw space and $M$ the cardinality of the message set. Define $r=((L-M)/L)^{256}$. Under the profile and low-bit hypotheses, with independent uniform bytes, total arithmetic, an explicit abort outcome and both pools as specified, the [joint sampler proof](assurance/distributions/Experiment.lean) gives

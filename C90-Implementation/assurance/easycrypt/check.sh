@@ -10,8 +10,8 @@ grep -q 'Z3@4.12.6' "$work/config" || {
     exit 1
 }
 echo "EasyCrypt proof replay with Z3 4.12.6"
-sha256sum Chord.ec TwoStage.ec
-for proof in Chord.ec TwoStage.ec; do
+sha256sum Chord.ec TwoStage.ec Failure.ec
+for proof in Chord.ec TwoStage.ec Failure.ec; do
     if grep -Eiw 'admit|axiom|abort|pragma|sorry|admitted' "$proof"; then exit 1; fi
     if ! "$ec" compile -no-eco -script -p Z3 -timeout 30 "$proof" > "$work/report" 2>&1 ||
        ! grep -Eq '^P [0-9]+ [0-9]+ 1\.00000 ' "$work/report" ||

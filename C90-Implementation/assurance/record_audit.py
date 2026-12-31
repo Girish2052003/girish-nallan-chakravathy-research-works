@@ -38,13 +38,13 @@ def check_sums(directory, data, generated=None):
 
 def script_proofs():
     folder = ROOT / "assurance/easycrypt"
-    source = "\n".join((folder / f).read_text() for f in ["Chord.ec", "TwoStage.ec"])
+    source = "\n".join((folder / f).read_text() for f in ["Chord.ec", "TwoStage.ec", "Failure.ec"])
     report = (folder / "CHECKS.txt").read_text()
     check_sums(folder, report)
     lemmas = re.findall(r"^lemma (\w+)\b", source, re.M)
-    require(len(set(lemmas)) == len(lemmas) == source.count("qed.") == 27, lemmas)
+    require(len(set(lemmas)) == len(lemmas) == source.count("qed.") == 42, lemmas)
     require(not re.search(r"\b(?:admit|axiom|abort|realize|admitted)\b", source), "EasyCrypt")
-    require(report.splitlines()[3:] == ["verified " + x for x in lemmas] +
+    require(report.splitlines()[4:] == ["verified " + x for x in lemmas] +
             ["False lemma rejected in separate negative control.", "Proof replay completed."],
             "EasyCrypt replay markers")
     print(f"{len(lemmas)} EasyCrypt lemma records and one rejected false statement")

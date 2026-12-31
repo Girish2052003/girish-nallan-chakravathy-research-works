@@ -1,6 +1,7 @@
 EasyCrypt proof replay with Z3 4.12.6
 e5a90118031fc133f5501254b2b77f7b1b6581632fee0040e75906a7b281b7e7  Chord.ec
 07014a93a516ca43fe7d9a8896b686d3848181ae302ce6e0516e14f3a83b66a7  TwoStage.ec
+df0e03eae75a38c6ca1f5469a8f3b0666c57438e03ff54c516bd306545da0dd5  Failure.ec
 verified checked_image
 verified exact_acceptance
 verified excluded
@@ -28,5 +29,20 @@ verified early_cpa
 verified online_bias
 verified online_cpa
 verified online_bounded
+verified received_iff
+verified response_match
+verified earlier_prior
+verified deliver_reject
+verified deliver_except
+verified attempt_coupling
+verified gated_classify
+verified attempt_distance
+verified gated_split
+verified gated_early_cpa
+verified attempt_bias
+verified attempt_cpa
+verified attempt_setup
+verified setup_law
+verified attempt_joint
 False lemma rejected in separate negative control.
 Proof replay completed.

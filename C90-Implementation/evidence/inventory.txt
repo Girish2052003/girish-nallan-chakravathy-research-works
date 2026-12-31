@@ -6,6 +6,6 @@ This consistency check did not rerun CBMC.
 33 recorded actions, 68508 visits, 4224 batches
 Both generated Lean sources match
 72 distinct zero-alarm Eva summaries
-27 EasyCrypt lemma records and one rejected false statement
+42 EasyCrypt lemma records and one rejected false statement
 534 additional CBMC analyses, 49903 property instances
 Evidence consistency checks passed. Run replay.sh to repeat the verification.
