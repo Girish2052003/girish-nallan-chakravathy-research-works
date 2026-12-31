@@ -1,0 +1,189 @@
+Build completed successfully.
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+../fields/Certificates.lean
+'Chord.Certificates.primes128' depends on axioms: [propext, Quot.sound]
+'Chord.Certificates.primes192' depends on axioms: [propext, Quot.sound]
+'Chord.Certificates.primes256' depends on axioms: [propext, Quot.sound]
+../../c90/verification/arithmetic/Montgomery.lean
+'Chord.C90.Montgomery.digit_bound' depends on axioms: [propext, Quot.sound]
+'Chord.C90.Montgomery.carry_bound' depends on axioms: [propext, Quot.sound]
+'Chord.C90.Montgomery.scan_value' depends on axioms: [propext, Quot.sound]
+'Chord.C90.Montgomery.cancellation' depends on axioms: [propext]
+'Chord.C90.Montgomery.exact_step' depends on axioms: [propext]
+'Chord.C90.Montgomery.step_bound' depends on axioms: [propext, Quot.sound]
+'Chord.C90.Montgomery.run_value' depends on axioms: [propext, Quot.sound]
+'Chord.C90.Montgomery.canonical' depends on axioms: [propext, Quot.sound]
+../../c90/verification/limbs/Packed.lean
+'Chord.C90.Limbs.no_borrow' depends on axioms: [propext, Quot.sound]
+'Chord.C90.Limbs.with_borrow' depends on axioms: [propext, Quot.sound]
+'Chord.C90.Limbs.conditional_sub_eq' depends on axioms: [propext, Quot.sound]
+'Chord.C90.Limbs.reduce_eq_mod' depends on axioms: [propext, Quot.sound]
+'Chord.C90.Limbs.plus_field' depends on axioms: [propext, Quot.sound]
+'Chord.C90.Limbs.minus_field' depends on axioms: [propext, Quot.sound]
+'Chord.C90.Limbs.half_field' depends on axioms: [propext, Quot.sound]
+../../c90/verification/limbs/Rows.lean
+'Chord.C90.Limbs.exact_accum' depends on axioms: [propext, Quot.sound]
+'Chord.C90.Limbs.low_product' depends on axioms: [propext, Quot.sound]
+'Chord.C90.Limbs.digits_bound' depends on axioms: [propext, Quot.sound]
+'Chord.C90.Limbs.last_digit' depends on axioms: [propext]
+'Chord.C90.Limbs.low_digit' depends on axioms: [propext]
+'Chord.C90.Limbs.row_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+../../c90/verification/limbs/Round.lean
+'Chord.C90.Limbs.radix_succ' does not depend on any axioms
+'Chord.C90.Limbs.low_prefix' depends on axioms: [propext]
+'Chord.C90.Limbs.dropped_digits' depends on axioms: [propext, Quot.sound]
+'Chord.C90.Limbs.body_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+../../c90/verification/limbs/Product.lean
+'Chord.C90.Limbs.rounds_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.C90.Limbs.initialized' depends on axioms: [propext]
+'Chord.C90.Limbs.product_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+../../c90/verification/limbs/Memory.lean
+'Chord.C90.Limbs.cursor' depends on axioms: [propext]
+'Chord.C90.Limbs.following' depends on axioms: [propext]
+'Chord.C90.Limbs.replace' depends on axioms: [propext]
+'Chord.C90.Limbs.row_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.C90.Limbs.first_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.C90.Limbs.second_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.C90.Limbs.in_place_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+../../c90/verification/limbs/LimbScan.lean
+'Chord.C90.Limbs.bit_ops' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.C90.Limbs.add_column' depends on axioms: [propext, Quot.sound]
+'Chord.C90.Limbs.low_diff' depends on axioms: [propext, Quot.sound]
+'Chord.C90.Limbs.sub_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.C90.Limbs.scan_plus' depends on axioms: [propext, Quot.sound]
+'Chord.C90.Limbs.scan_minus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.C90.Limbs.scan_plus_packed' depends on axioms: [propext, Quot.sound]
+'Chord.C90.Limbs.scan_minus_packed' depends on axioms: [propext, Classical.choice, Quot.sound]
+../../c90/verification/limbs/Scalar.lean
+'Chord.C90.Limbs.scale_row' depends on axioms: [propext]
+'Chord.C90.Limbs.scale_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.C90.Limbs.div_step' depends on axioms: [propext, Quot.sound]
+'Chord.C90.Limbs.div_exact' depends on axioms: [propext, Quot.sound]
+'Chord.C90.Limbs.div_value' depends on axioms: [propext, Quot.sound]
+'Chord.C90.Limbs.halves_div' depends on axioms: [propext, Quot.sound]
+'Chord.C90.Limbs.halves_exact' depends on axioms: [propext, Quot.sound]
+../../c90/verification/limbs/Schoolbook.lean
+'Chord.C90.Limbs.first_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.C90.Limbs.square_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.C90.Limbs.rows_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.C90.Limbs.square_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+../../c90/verification/limbs/Comparison.lean
+'Chord.C90.Limbs.high_exact' depends on axioms: [propext, Quot.sound]
+'Chord.C90.Limbs.order_step' depends on axioms: [propext, Quot.sound]
+'Chord.C90.Limbs.compare_high_exact' depends on axioms: [propext, Quot.sound]
+'Chord.C90.Limbs.append_digits' depends on axioms: [propext]
+'Chord.C90.Limbs.exceeds_correct' depends on axioms: [propext, Quot.sound]
+'Chord.C90.Limbs.bound_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+../../c90/verification/validation/Order.lean
+'Chord.Validation.gap_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.Validation.leaf_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.Validation.children' depends on axioms: [propext, Quot.sound]
+'Chord.Validation.root_node' depends on axioms: [propext]
+'Chord.Validation.singleton' depends on axioms: [propext]
+'Chord.Validation.coprime_rest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.Validation.distinct_product' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.Validation.either_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.Validation.force_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.Validation.valid_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.Validation.capacity' does not depend on any axioms
+../../c90/verification/validation/Collector.lean
+'Chord.Validation.route_witness' depends on axioms: [propext, Quot.sound]
+'Chord.Validation.selected_leaf' depends on axioms: [propext, Quot.sound]
+'Chord.Validation.profiles_fit' depends on axioms: [propext]
+'Chord.Validation.collector_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+../../c90/verification/validation/Existence.lean
+'Chord.Validation.coprime_omission' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.Validation.witness_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.Validation.certificate_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+../../c90/verification/validation/Traversal.lean
+'Chord.Validation.merge_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.Validation.visit_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+../../c90/verification/validation/Coverage.lean
+'Chord.Validation.walk_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.Validation.record_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.Validation.scan_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+../../c90/verification/validation/Enumeration.lean
+'Chord.Validation.hit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.Validation.complete_scan' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.Validation.exceeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+../../c90/verification/validation/Mixed.lean
+'Chord.Validation.one_leaf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.Validation.mixed_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.Validation.mixed_complete' depends on axioms: [propext, Classical.choice, Quot.sound]
+../../c90/verification/validation/Events.lean
+'Chord.Validation.visit_once' depends on axioms: [propext, Quot.sound]
+'Chord.Validation.one_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.Validation.events_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.Validation.final_perm' depends on axioms: [propext, Classical.choice, Quot.sound]
+../../c90/verification/validation/Stopping.lean
+'Chord.Validation.stop_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.Validation.acceptance_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.Validation.killed_prefix' depends on axioms: [propext, Quot.sound]
+'Chord.Validation.whole_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.Validation.order_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+../../c90/verification/validation/CoordinatesScan.lean
+'Chord.Validation.abscissae_exact' depends on axioms: [propext, Quot.sound]
+'Chord.Validation.ready' depends on axioms: [propext, Quot.sound]
+'Chord.Validation.profile_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+../fields/OrderCheck.lean
+../fields/Cyclic.lean
+../fields/Plane.lean
+../fields/Bound.lean
+../fields/Sound.lean
+'Chord.OrderCheck.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+../fields/FieldCertificates.lean
+'Chord.OrderCheck.check128' depends on axioms: [propext]
+'Chord.OrderCheck.p128' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.OrderCheck.check192' depends on axioms: [propext]
+'Chord.OrderCheck.p192' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.OrderCheck.check256' depends on axioms: [propext]
+'Chord.OrderCheck.p256' depends on axioms: [propext, Classical.choice, Quot.sound]
+Primality.lean
+'Chord.Primality.p128' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.Primality.p192' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.Primality.p256' depends on axioms: [propext, Classical.choice, Quot.sound]
+../../c90/verification/geometry/RationalFibers.lean
+'Chord.Affine.two_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.Affine.signs_distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.Affine.fermat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.Affine.minus_one_nonsquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.Affine.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.Affine.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.Affine.same_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.Affine.ordinate_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.Affine.root_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.Affine.root_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.Affine.fiber_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.Affine.order_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+../../c90/verification/geometry/Tangent.lean
+'Chord.Affine.Chart.coord_infinity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.Affine.Chart.coord_finite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.Affine.Chart.range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.Affine.Chart.nonidentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.Affine.Chart.same_abscissa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.Affine.Chart.double_zero_y' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.Affine.Chart.double_zero_x' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.Affine.Chart.four_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.Affine.Chart.exceptional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.Affine.slope_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.Affine.double_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+../../c90/verification/geometry/ScanRepresentatives.lean
+'Chord.Affine.Chart.selected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.Affine.Chart.select_coord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.Affine.Chart.select_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.Affine.Chart.selected_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.Affine.Chart.geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.Affine.rhs_ne_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.Affine.one_side' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.Affine.scan_entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.Affine.group_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.Affine.curve_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.Affine.twist_geometry' depends on axioms: [propext, Classical.choice, Quot.sound]
+../../c90/verification/geometry/CertifiedScan.lean
+'Chord.Affine.shape' depends on axioms: [propext, Quot.sound]
+'Chord.Affine.using_charts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.Affine.verify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.Affine.profile128' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.Affine.profile192' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.Affine.profile256' depends on axioms: [propext, Classical.choice, Quot.sound]
+All geometry modules checked.

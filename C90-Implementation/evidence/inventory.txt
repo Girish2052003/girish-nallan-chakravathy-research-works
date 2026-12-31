@@ -1,4 +1,4 @@
-123 local Lean files, 945 source dependency-report requests covered
+127 local Lean files, 985 source dependency-report requests covered
 123 additional helper reports checked
 Dependency logs contain only propext, Quot.sound, Classical.choice or no axioms
 11 input hashes match. 40 recorded reports agree with the summary.
