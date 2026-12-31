@@ -1,0 +1,19 @@
+EasyCrypt proof replay with Z3 4.12.6
+e5a90118031fc133f5501254b2b77f7b1b6581632fee0040e75906a7b281b7e7  Chord.ec
+verified checked_image
+verified exact_acceptance
+verified excluded
+verified off_point
+verified coupled_start
+verified no_H
+verified adaptive_coupling
+verified adaptive_distance
+verified bias_distance
+verified no_H_bias
+verified adaptive_bias
+verified exception_distance
+verified bounded_transfer
+verified conditional_cca
+verified conditional_no_H
+False lemma rejected in separate negative control.
+Proof replay completed.

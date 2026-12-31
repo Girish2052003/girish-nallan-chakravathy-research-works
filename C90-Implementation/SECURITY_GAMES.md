@@ -9,6 +9,18 @@ For the precise mathematical definitions, use [Chord proofs, sections 1 and 4–
 3. Draw an independent uniform message in the square of folded digits. Generate the canonical challenge ciphertext and real key, and sample an independent uniform 32-byte string. A fair bit selects which key accompanies the challenge. Advantage is absolute guessing bias over one half.
 4. In the chosen-ciphertext experiment classical decapsulation is available on strings other than the challenge. For chosen plaintext there are no decapsulation queries. In the quantum random-oracle model the named hash oracles may be queried in superposition. Coherent decapsulation, multiple recipients and a combined oracle spanning profiles are outside this model.
 
+## Machine-checked classical game
+
+[The EasyCrypt model](assurance/easycrypt/README.md) checks explicit rejection, the direct-H-query event and an exception bound. In the ideal game let `hit` be the event that the observer directly queries H at the challenge message. For any adaptive classical observer satisfying the termination conditions, the checked result is
+
+$$
+\operatorname{bias} \leq \tfrac12\Pr_{\rm independent}[\mathrm{hit}].
+$$
+
+It gives exactly zero bias when H is inaccessible. The observer may query G and request decapsulation of other ciphertexts. The proof uses the full re-encryption comparison. It does not need H outputs at different messages to be distinct.
+
+For an implementation experiment, suppose the real-key and independent-key observations each admit a coupling to their ideal counterparts. Let the respective exceptional probabilities be $e_R$ and $e_I$. If the output bits agree outside those events, EasyCrypt bounds the increase in bias by $(e_R+e_I)/2$. The new result states what the implementation experiment must supply. The two couplings, the failure estimates and a numerical upper bound on the direct-query event remain obligations.
+
 ## Conditional implications in the written argument
 
 The [reduction](../research-isogenies/round18/CHORD_PROOFS.md#6-conditional-ind-cca-and-ind-cpa-statement) invokes Hövelmanns, Hülsing and Majenz, [Corollaries 2 and 8](https://arxiv.org/abs/2203.10182). The premises include exact correctness, the specified randomized-encryption one-way bound `η` and the per-key spread argument. The latter uses the low-bit distinctness lemma, independent salt and canonical encoding. With `n` degrees and `s` salt bits, `n − 1 + s = 4t`. The parameter `t` labels the profile.
@@ -23,7 +35,7 @@ $$ 8(d+q_D)\sqrt{w\,\eta_{\rm qu}} + 24 q_D(q_G+4q_D)\,2^{-2t}. $$
 
 Here `q_G` and `q_H` count oracle calls, `q_D` counts classical decapsulations, and `d` and `w` denote combined hash-query depth and width. The chosen-plaintext specialization sets `q_D = 0`. The no-H-query argument is separate in the linked source. Costs include simulation, public computations, reversible evaluation, memory and uncomputation, as applicable. A bound for the underlying prediction premise must be stated at the enlarged budget for the corresponding computational model.
 
-These are transcriptions of conditional arguments. The Lean files check functional lemmas and sampling identities. They do not mechanize the external FO theorem, compressed quantum oracle, quantitative reduction or computational premise.
+The external FO theorem, compressed quantum oracle and computational premise remain outside the checked classical game. The direct-query bound alone does not give the displayed numerical estimates.
 
 ## Why this build needs additional justification
 
