@@ -1,0 +1,3 @@
+128 prime verified, counted 74/75, product bits 516, SHA-256 ffd1a013161b6a407b4054dd139afdff3ba2aad2f84971951ea29b12af0f6bc9
+192 prime verified, counted 101/104, product bits 762, SHA-256 7bf07cd1fa77c06f290e87000e5ca86b7e01b364cbea0aefdd4b64343a806aee
+256 prime verified, counted 130/131, product bits 1022, SHA-256 b91d782844ab48d8df2299680ee46e5112e83ca3ca2c6aab2fa87a1812e43f1b

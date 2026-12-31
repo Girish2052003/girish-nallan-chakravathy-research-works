@@ -1,0 +1,8 @@
+0: 32-bit limbs, 675 pairs passed
+128: 32-bit limbs, 304 pairs passed
+192: 32-bit limbs, 328 pairs passed
+256: 32-bit limbs, 352 pairs passed
+0: 16-bit limbs, 675 pairs passed
+128: 16-bit limbs, 352 pairs passed
+192: 16-bit limbs, 400 pairs passed
+256: 16-bit limbs, 448 pairs passed

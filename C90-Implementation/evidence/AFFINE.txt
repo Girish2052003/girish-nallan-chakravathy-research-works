@@ -1,0 +1,6 @@
+F_419, 32-bit limbs: 417 curves, 175140 inputs, 26 scalars, two representations
+Ordinary nonzero 86945, twist nonzero 86945, y=0 833, infinity 417
+9107280 in-place comparisons passed, including 212292 infinity outputs
+F_419, 16-bit limbs: 417 curves, 175140 inputs, 26 scalars, two representations
+Ordinary nonzero 86945, twist nonzero 86945, y=0 833, infinity 417
+9107280 in-place comparisons passed, including 212292 infinity outputs

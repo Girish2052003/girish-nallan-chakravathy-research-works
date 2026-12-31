@@ -1,0 +1,35 @@
+cc  -O3 -std=c90 -pedantic-errors -Wall -Wextra -Werror -c chord.c -o chord.o
+cc  -O3 -std=c90 -pedantic-errors -Wall -Wextra -Werror -c action.c -o action.o
+cc  -O3 -std=c90 -pedantic-errors -Wall -Wextra -Werror -c point.c -o point.o
+cc  -O3 -std=c90 -pedantic-errors -Wall -Wextra -Werror -c field.c -o field.o
+cc  -O3 -std=c90 -pedantic-errors -Wall -Wextra -Werror -c shake.c -o shake.o
+cc  -O3 -std=c90 -pedantic-errors -Wall -Wextra -Werror -DCH_TEST_TINY chord.c action.c point.c field.c shake.c tests/kat.c -o kat
+cc  -O3 -std=c90 -pedantic-errors -Wall -Wextra -Werror -DCH_TEST_TINY -DCH_SMALL chord.c action.c point.c field.c shake.c tests/kat.c -o kat-small
+sh amalgamate.sh | cmp - single/chord_bounded.c
+cc  -O3 -std=c90 -pedantic-errors -Wall -Wextra -Werror -DCH_DEMO single/chord_bounded.c -o demo-single
+python3 -IBS tests/vectors.py | cmp - tests/vectors.h
+python3 -IBS tests/table.py | cmp - tests/velu.h
+ar rcs libchord.a chord.o action.o point.o field.o shake.o
+cc  -O3 -std=c90 -pedantic-errors -Wall -Wextra -Werror demo.c libchord.a -o chord_demo
+cc  -O3 -std=c90 -pedantic-errors -Wall -Wextra -Werror -DCH_TEST_TINY single/chord_bounded.c tests/kat.c -o kat-single
+./kat-single light
+Profile 0 lengths, invalid encodings, entropy failure and clearing passed
+Profile 0 key generation, ciphertext, sender and recipient key matched
+Tiny re-encryption rejection, pool exhaustion and invalid secret passed
+Profile 128 lengths, invalid encodings, entropy failure and clearing passed
+Profile 192 lengths, invalid encodings, entropy failure and clearing passed
+Profile 256 lengths, invalid encodings, entropy failure and clearing passed
+./kat light
+Profile 0 lengths, invalid encodings, entropy failure and clearing passed
+Profile 0 key generation, ciphertext, sender and recipient key matched
+Tiny re-encryption rejection, pool exhaustion and invalid secret passed
+Profile 128 lengths, invalid encodings, entropy failure and clearing passed
+Profile 192 lengths, invalid encodings, entropy failure and clearing passed
+Profile 256 lengths, invalid encodings, entropy failure and clearing passed
+./kat-small light
+Profile 0 lengths, invalid encodings, entropy failure and clearing passed
+Profile 0 key generation, ciphertext, sender and recipient key matched
+Tiny re-encryption rejection, pool exhaustion and invalid secret passed
+Profile 128 lengths, invalid encodings, entropy failure and clearing passed
+Profile 192 lengths, invalid encodings, entropy failure and clearing passed
+Profile 256 lengths, invalid encodings, entropy failure and clearing passed

@@ -1,5 +1,13 @@
 # Girish Nallan Chakravathy — Research Works
 
+## Round 18 · SG-DIFRA Chord KEM v1 in C90
+
+[Build the C90 implementation](C90-Implementation/README.md) · [Machine-checked Lean proofs](C90-Implementation/assurance/standalone/README.md) · [Conditional security bounds](research-isogenies/round18/CHORD_PROOFS.md) · [Recovery record](C90-Implementation/RECOVERY.md)
+
+Chord uses one folded public coefficient and an ordered pair of folded coordinates. The reconstructed C90 library includes key generation, encapsulation, explicit-rejection decapsulation and SHAKE256. Lean checks the mathematical claims T1–T8 and byte-level agreement under stated action and validation assumptions.
+
+**Research only.** The single-recipient IND-CPA and IND-CCA arguments depend on a generated prediction assumption and ideal hash oracles. The 128, 192 and 256 labels are targets. Full C-to-Lean equivalence, universal completion of the bounded schedule, memory safety and constant-time execution remain unproved.
+
 ## Round 18 · A compact KEM from four isogeny differences
 
 This separate research candidate uses two pairs of sign classes in a CSIDH-style group action. The sender and receiver compute the same polynomial value even when their chosen signs differ. All three profiles ran end to end. At the 192 target, the public key occupies 194 bytes, the private key 104 bytes and the ciphertext 388 bytes.

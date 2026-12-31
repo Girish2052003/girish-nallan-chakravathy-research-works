@@ -1,0 +1,16 @@
+cc -std=c90 -pedantic-errors -Wall -Wextra -Werror -DCH_TEST_TINY -O1 -g -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer chord.c action.c point.c field.c shake.c tests/kat.c -o kat-sanitize
+./kat-sanitize light
+Profile 0 lengths, invalid encodings, entropy failure and clearing passed
+Profile 0 key generation, ciphertext, sender and recipient key matched
+Tiny re-encryption rejection, pool exhaustion and invalid secret passed
+Profile 128 lengths, invalid encodings, entropy failure and clearing passed
+Profile 192 lengths, invalid encodings, entropy failure and clearing passed
+Profile 256 lengths, invalid encodings, entropy failure and clearing passed
+cc -std=c90 -pedantic-errors -Wall -Wextra -Werror -DCH_TEST_TINY -DCH_SMALL -O1 -g -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer chord.c action.c point.c field.c shake.c tests/kat.c -o kat-sanitize-small
+./kat-sanitize-small light
+Profile 0 lengths, invalid encodings, entropy failure and clearing passed
+Profile 0 key generation, ciphertext, sender and recipient key matched
+Tiny re-encryption rejection, pool exhaustion and invalid secret passed
+Profile 128 lengths, invalid encodings, entropy failure and clearing passed
+Profile 192 lengths, invalid encodings, entropy failure and clearing passed
+Profile 256 lengths, invalid encodings, entropy failure and clearing passed

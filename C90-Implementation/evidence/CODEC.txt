@@ -1,0 +1,12 @@
+Default limb configuration
+SHAKE256: 256 input/output length pairs matched hashlib
+0: 128 packs, translations and hash frames, 140 splits, 5 parses, 419 folds, 37 pools passed
+128: 128 packs, translations and hash frames, 140 splits, 5 parses, 135 folds, 37 pools passed
+192: 128 packs, translations and hash frames, 140 splits, 5 parses, 135 folds, 37 pools passed
+256: 128 packs, translations and hash frames, 140 splits, 5 parses, 135 folds, 37 pools passed
+CH_SMALL
+SHAKE256: 256 input/output length pairs matched hashlib
+0: 128 packs, translations and hash frames, 140 splits, 5 parses, 419 folds, 37 pools passed
+128: 128 packs, translations and hash frames, 140 splits, 5 parses, 135 folds, 37 pools passed
+192: 128 packs, translations and hash frames, 140 splits, 5 parses, 135 folds, 37 pools passed
+256: 128 packs, translations and hash frames, 140 splits, 5 parses, 135 folds, 37 pools passed

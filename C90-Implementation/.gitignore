@@ -1,0 +1,14 @@
+*.o
+*.a
+*.so
+*.olean
+*.ilean
+*.pyc
+__pycache__/
+.lake/
+/c90/chord_demo
+/c90/demo-single
+/c90/kat
+/c90/kat-*
+/c90/check-actions*
+/c90/check-affine*

@@ -1,0 +1,74 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Wire.lean
+'ChordWire.length_encode' depends on axioms: [propext]
+'ChordWire.decode_encode' depends on axioms: [propext, Quot.sound]
+'ChordWire.encode_decode' depends on axioms: [propext, Quot.sound]
+'ChordWire.decode_bound' depends on axioms: [propext, Quot.sound]
+'ChordWire.read_encode' depends on axioms: [propext, Quot.sound]
+'ChordWire.canonical' depends on axioms: [propext, Quot.sound]
+Chord.lean
+'Chord.T1_range' depends on axioms: [propext, Quot.sound]
+'Chord.T1' depends on axioms: [propext, Quot.sound]
+'Chord.fold_lift' depends on axioms: [propext, Quot.sound]
+'Chord.lift_fold' depends on axioms: [propext, Quot.sound]
+'Chord.T2_left' depends on axioms: [propext, Quot.sound]
+'Chord.T2_right' depends on axioms: [propext, Quot.sound]
+'Chord.T3' depends on axioms: [propext, Quot.sound]
+'Chord.T3_onto' depends on axioms: [propext, Quot.sound]
+'Chord.T4_sender' depends on axioms: [propext, Quot.sound]
+'Chord.T4_receiver' depends on axioms: [propext, Quot.sound]
+'Chord.T4' depends on axioms: [propext, Quot.sound]
+'Chord.target_well_defined' depends on axioms: [propext, Quot.sound]
+'Chord.T5' depends on axioms: [propext, Quot.sound]
+'Chord.T6_raw' depends on axioms: [propext, Quot.sound]
+'Chord.T6' depends on axioms: [propext, Quot.sound]
+'Chord.injection' depends on axioms: [propext, Quot.sound]
+'Chord.T7' depends on axioms: [propext, Quot.sound]
+'Chord.T8' depends on axioms: [propext, Quot.sound]
+'Chord.reject_iff' depends on axioms: [propext, Quot.sound]
+Bridge.lean
+'Chord.Concrete.join_bound' does not depend on any axioms
+'Chord.Concrete.limit_formula' depends on axioms: [propext, Quot.sound]
+'Chord.Concrete.split_join' depends on axioms: [propext, Quot.sound]
+'Chord.Concrete.join_split' depends on axioms: [propext]
+'Chord.Concrete.decoded' depends on axioms: [propext, Quot.sound]
+'Chord.Concrete.original' depends on axioms: [propext, Quot.sound]
+'Chord.Concrete.honest_parser' depends on axioms: [propext, Quot.sound]
+'Chord.Concrete.honest_bytes' depends on axioms: [propext, Quot.sound]
+'Chord.Concrete.accepted_bytes' depends on axioms: [propext, Quot.sound]
+'Chord.Concrete.image_injective' depends on axioms: [propext, Quot.sound]
+Transcript.lean
+'Chord.Transcript.frame_size' depends on axioms: [propext]
+'Chord.Transcript.names' depends on axioms: [propext, Quot.sound]
+'Chord.Transcript.separated' depends on axioms: [propext]
+'Chord.Transcript.coin_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.Transcript.signed_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.Transcript.kept_bits' depends on axioms: [propext]
+Limits.lean
+'Chord.Layout.widthsTiny' does not depend on any axioms
+'Chord.Layout.widths128' does not depend on any axioms
+'Chord.Layout.widths192' does not depend on any axioms
+'Chord.Layout.widths256' does not depend on any axioms
+'Chord.Layout.specialize' depends on axioms: [propext, Quot.sound]
+'Chord.Layout.tiny' depends on axioms: [propext, Quot.sound]
+'Chord.Layout.v128' depends on axioms: [propext, Quot.sound]
+'Chord.Layout.v192' depends on axioms: [propext, Quot.sound]
+'Chord.Layout.v256' depends on axioms: [propext, Quot.sound]
+API.lean
+'Chord.API.vector_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.API.packM_bound' does not depend on any axioms
+'Chord.API.unpackM_packM' depends on axioms: [propext, Quot.sound]
+'Chord.API.readFin_exact' depends on axioms: [propext, Quot.sound]
+'Chord.API.readFin_canonical' depends on axioms: [propext, Quot.sound]
+'Chord.API.encaps_generated' depends on axioms: [propext, Quot.sound]
+'Chord.API.accepted' depends on axioms: [propext, Quot.sound]
+'Chord.API.agreement' depends on axioms: [propext, Quot.sound]
+'Chord.API.accepted_exact' depends on axioms: [propext, Quot.sound]
+'Chord.API.bad_pk' depends on axioms: [propext, Quot.sound]
+'Chord.API.bad_sk' depends on axioms: [propext, Quot.sound]
+'Chord.API.identity_pk' depends on axioms: [propext, Quot.sound]
+'Chord.API.profileTiny' depends on axioms: [propext]
+'Chord.API.profile128' depends on axioms: [propext]
+'Chord.API.profile192' depends on axioms: [propext]
+'Chord.API.profile256' depends on axioms: [propext]
+All Lean modules checked.

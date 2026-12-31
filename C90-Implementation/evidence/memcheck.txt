@@ -1,0 +1,6 @@
+cc (Debian 14.2.0-19) 14.2.0
+valgrind-3.24.0
+-UCH_SMALL
+Tiny key generation, encapsulation, acceptance and rejection passed
+-DCH_SMALL
+Tiny key generation, encapsulation, acceptance and rejection passed
