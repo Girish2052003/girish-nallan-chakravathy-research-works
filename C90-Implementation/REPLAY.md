@@ -33,6 +33,6 @@ The two [Std](assurance/helpers-std.txt) and [Mathlib](assurance/helpers-mathlib
 
 ## Paper and integrity
 
-The [review manuscript](review/Chord-v1-review.pdf) is a new document for this reconstruction. Rebuild it with `python3 review/build.py` using ReportLab 4.4.9 and DejaVu Sans and Serif. The script accepts `DEJAVU_DIR` if the fonts are outside Debian’s default location.
+The [review manuscript](review/Chord-v1-review.pdf) is a new document for this reconstruction. Rebuild it with `python3 review/build.py` using ReportLab 4.4.9 and DejaVu Sans and Serif. The [four-page verification supplement](review/Chord-v1-supplement.pdf) uses `python3 review/supplement.py` with the same dependencies. Both scripts accept `DEJAVU_DIR` if the fonts are outside Debian’s default location.
 
 Use `sha256sum -c SHA256SUMS` to check the publication manifest from this directory. The manifest covers this release and the Round 18 reference files used for replay. It excludes itself, generated object files, the compiler and external packages. The [older digests](evidence/previous-c90.sha256) are separately labeled for the historical comparison and will report differences.

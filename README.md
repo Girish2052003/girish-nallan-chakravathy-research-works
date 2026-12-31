@@ -2,7 +2,7 @@
 
 ## Round 18 · SG-DIFRA Chord KEM v1 in C90
 
-[C90 source and results](C90-Implementation/README.md) · [Review manuscript](C90-Implementation/review/Chord-v1-review.pdf) · [Machine-checked Lean proofs](C90-Implementation/assurance/standalone/README.md) · [Projective proofs](C90-Implementation/assurance/formal/README.md) · [Security assumptions](C90-Implementation/ASSUMPTIONS.md) · [Conditional bounds](research-isogenies/round18/CHORD_PROOFS.md) · [Recovery record](C90-Implementation/RECOVERY.md)
+[C90 source and results](C90-Implementation/README.md) · [Review manuscript](C90-Implementation/review/Chord-v1-review.pdf) · [Verification supplement (PDF)](C90-Implementation/review/Chord-v1-supplement.pdf) · [Machine-checked Lean proofs](C90-Implementation/assurance/standalone/README.md) · [Projective proofs](C90-Implementation/assurance/formal/README.md) · [Security assumptions](C90-Implementation/ASSUMPTIONS.md) · [Conditional bounds](research-isogenies/round18/CHORD_PROOFS.md) · [Recovery record](C90-Implementation/RECOVERY.md)
 
 The [portable C90 implementation](C90-Implementation/c90/README.md) includes key generation, encapsulation, explicit rejection, SHAKE256 and an optional [fixed-capacity interface](C90-Implementation/c90/checked/README.md). For each full-size profile the reconstructed code matched the published public key, secret key, ciphertext and shared key byte for byte. It also passed [exchanges using the last allowed draws](C90-Implementation/c90/checked/FULL.txt). Only two of eight historical core files match their earlier digests.
 

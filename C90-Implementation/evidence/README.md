@@ -1,6 +1,6 @@
 # Evidence index
 
-The records here are outputs from the reconstruction. See [provenance](../RECOVERY.md) for what could be compared with the earlier build. Commands below run from the parent `C90-Implementation` directory.
+The records here are outputs from the reconstruction. The [verification supplement](../review/Chord-v1-supplement.pdf) explains how to interpret them. See [provenance](../RECOVERY.md) for what could be compared with the earlier build. Commands below run from the parent `C90-Implementation` directory.
 
 | Record | Replay | What the result means |
 | --- | --- | --- |
