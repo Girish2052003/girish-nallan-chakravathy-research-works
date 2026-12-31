@@ -1,0 +1,69 @@
+/*@ axiomatic Events {
+    logic integer extent;
+    logic integer probe;
+    logic integer tape(integer j);
+    logic integer low(integer turn,integer k);
+    logic integer high(integer turn,integer k);
+} */
+/*@ logic integer piece(integer turn,integer k) =
+        (k & 4)!=0 ? (unsigned long)high(turn,k/8) : (unsigned long)low(turn,k/8);
+    logic integer byte_at(integer turn,integer k) =
+        (unsigned char)(piece(turn,k) >> (8*(k%4)));
+    predicate current{L}(lane *a,integer turn) =
+        \forall integer j; 0<=j<25 ==> a[j].lo==(unsigned long)low(turn,j) &&
+                                      a[j].hi==(unsigned long)high(turn,j);
+    predicate sent{L}(unsigned char *p,integer base,integer n) =
+        0<=probe<n ==> p[probe]==byte_at(base+1+probe/RATE,probe%RATE);
+*/
+size_t seen, rounds;
+unsigned suffix;
+/*@ ghost size_t absorbed_blocks; */
+
+/*@ requires \valid(a+(0..24)) && \initialized(a+(0..24));
+    requires \separated(a+(0..24),&seen,&rounds,&suffix);
+    requires 0<=seen<=extent && suffix<=1 && i<RATE;
+    requires suffix==0 ==> i+RATE*rounds==seen;
+    requires suffix==0 && seen<extent ==> v==(unsigned char)tape(seen);
+    requires suffix==0 && seen==extent ==> v==31;
+    requires suffix==1 ==> seen==extent && i==RATE-1 && v==128;
+    assigns seen,suffix,a[0..24];
+    ensures seen==(\old(seen)<extent ? \old(seen)+1 : \old(seen));
+    ensures suffix==(\old(seen)<extent ? \old(suffix) : \old(suffix)+1);
+    ensures \initialized(a+(0..24));
+*/
+static void absorb(lane *a,unsigned i,unsigned char v);
+
+/*@ requires \valid(a+(0..24)) && \initialized(a+(0..24));
+    requires \separated(a+(0..24),&seen,&rounds,&suffix);
+    requires suffix==0 || suffix==2;
+    requires suffix==0 ==> seen==RATE*(rounds+1);
+    requires suffix==2 ==> seen==extent;
+    requires rounds<((size_t)-1);
+    assigns rounds,a[0..24];
+    ensures rounds==\old(rounds)+1;
+    ensures \initialized(a+(0..24));
+    ensures current(a,rounds);
+*/
+static void permute(lane a[25]);
+
+/*@ requires \initialized(a+(0 .. 24));
+    requires \valid(a+(0 .. 24));
+    requires i < RATE;
+    assigns \result \from a,i;
+    ensures \valid(\result);
+    ensures \result == ((i & 4) != 0 ? &a[i/8].hi : &a[i/8].lo);
+    ensures \initialized(\result); */
+@@HALF@@
+
+/*@ requires \valid_read(in+(0..in_len-1)) && \initialized(in+(0..in_len-1));
+    requires \valid(out+(0..out_len-1));
+    requires \separated(in+(0..in_len-1),out+(0..out_len-1),&seen,&rounds,&suffix,&absorbed_blocks);
+    requires seen==0 && suffix==0 && rounds==0 && extent==in_len;
+    requires \forall integer j; 0<=j<in_len ==> in[j]==(unsigned char)tape(j);
+    assigns out[0..out_len-1],seen,suffix,rounds,absorbed_blocks;
+    ensures consumed: seen==in_len && suffix==2;
+    ensures absorb_count: RATE*absorbed_blocks<=in_len<RATE*(absorbed_blocks+1);
+    ensures squeeze_count: out_len<=RATE*(rounds-absorbed_blocks)<out_len+RATE;
+    ensures exact: sent(out,absorbed_blocks,out_len);
+    ensures produced: \initialized(out+(0..out_len-1));
+*/

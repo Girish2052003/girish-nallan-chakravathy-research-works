@@ -41,6 +41,7 @@ case "${1:-fast}" in
         sh c90/verification/validation/check.sh
         sh c90/verification/geometry/check.sh
         sh c90/verification/abscissa/check.sh
+        sh assurance/replay-deep.sh action-links
         ;;
     helpers)
         (cd assurance/formal && python3 -IBS ../helper_audit.py std)
@@ -58,7 +59,14 @@ case "${1:-fast}" in
     easycrypt)
         sh assurance/easycrypt/check.sh
         ;;
+    game-lift)
+        sh assurance/game-lift/check.sh
+        ;;
+    tape|tape-init|provider|big-endian|byte-loops|sampler-wp|deductive|source-flow|shake-init|codec-init|validation-init)
+        sh assurance/replay-deep.sh "$1"
+        ;;
     objects)
+        sh c90/verification/tape-trace/check.sh
         sh c90/verification/trace/check.sh
         sh c90/verification/checked-trace/check.sh
         sh c90/verification/ranges/check.sh
@@ -80,13 +88,13 @@ case "${1:-fast}" in
         diff -u evidence/inventory.txt "$output"
         ;;
     all)
-        for phase in inventory fast packages vectors extended memcheck lean mathlib helpers easycrypt objects tools calls composition radix arithmetic
+        for phase in inventory fast packages vectors extended memcheck tape tape-init provider big-endian lean mathlib helpers easycrypt game-lift source-flow objects tools calls composition radix arithmetic byte-loops sampler-wp deductive shake-init codec-init validation-init
         do
             sh ./replay.sh "$phase"
         done
         ;;
     *)
-        echo "Usage: sh replay.sh [fast|packages|vectors|extended|memcheck|lean|mathlib|helpers|tools|easycrypt|objects|calls|composition|radix|arithmetic|inventory|all]" >&2
+        echo "Usage: sh replay.sh [fast|packages|vectors|extended|memcheck|lean|mathlib|helpers|tools|easycrypt|objects|calls|composition|radix|arithmetic|tape|tape-init|provider|big-endian|byte-loops|sampler-wp|deductive|source-flow|game-lift|shake-init|codec-init|validation-init|inventory|all]" >&2
         exit 2
         ;;
 esac

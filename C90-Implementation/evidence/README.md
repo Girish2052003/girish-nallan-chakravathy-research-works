@@ -38,3 +38,13 @@ The first full-size executions preceded a comment edit in `chord.c` and a test-c
 The static i386 executable used GCC 14.2.0-19 with `-m32 -static -O3`, Debian glibc multilib files from 2.41-12+deb13u5 and QEMU i386 10.0.13. It ran on an x86-64 host. Emulation supplies evidence for the 32-bit program's behavior on those inputs. The host sanitizer run and compiler-specific object analyses are separate. A first host small-limb driver produced the expected lines but failed when the shell script changed during execution. Only the successful, fixed-source replay is counted here.
 
 The original C build used GCC 14.2 on x86-64 Linux with eight-bit bytes and LP64. The `CH_SMALL` switch exercises the 16-bit digit implementation on this host. For the Memcheck runs, Valgrind 3.24.0 and the matching local Debian glibc loader and debug-symbol packages were used. The runtime search paths were local to that build. The report retains the compiler and Valgrind versions. The checker uses Memcheck's undefined-value tracking, so the results depend on that analysis and the exercised paths. No timing distribution or latency claim is made.
+
+## Additional C90 proof and replay records
+
+The [C90 verification ledger](../VERIFICATION.md) links each proof family to its exact inputs and assumptions. The [deductive records](../c90/verification/deductive/results/) contain property names, multiplicities and hashes. [Context comparisons](../c90/verification/deductive/CONTEXT.txt) bind the initializer to the numerical constants extracted from Lean. [Big-endian transcripts](../c90/verification/big-endian/RESULTS.txt) and [tape results](../c90/tape/README.md) provide additional execution evidence.
+
+The [inductive byte-loop report](../c90/verification/byte-loops/RESULTS.txt) deliberately preserves six diagnostic failures from a separate unsigned-overflow policy. Each identifies an expected mask subtraction. The normal verification uses the C rules for unsigned wrap. The replay compares both outputs and requires a changed zeroing store to fail a preservation check. These diagnostics are excluded from the count of successful properties.
+
+## Scope of the execution replay
+
+The extended core and checked records come from the earlier release at [0fca126](https://github.com/Girish2052003/girish-nallan-chakravathy-research-works/commit/0fca1267925519abd67deeca60455886b209dd85). The C sources they use are unchanged. Replays matched the small-limb and ASan/UBSan core runs, all four Memcheck runs and the full vector suite. A repeat of the older i386 core test was interrupted. The prior [i386 result](i386-full.txt) remains the evidence for that configuration. The [new tape runs](../c90/tape/README.md) have a separate record.

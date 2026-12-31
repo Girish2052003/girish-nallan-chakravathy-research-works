@@ -35,7 +35,7 @@ The [solver manifest](results/checks.tsv) records 15 successful calls and 1,158 
 
 ## Replay
 
-The [Lean report](CHECKS.txt) includes the core arithmetic replay, the upstream Chord axiom reports, all 36 local theorem reports and three additional definitions. The script uses the Lean 4.19.0 Mathlib project under `assurance/formal`. Install that project's pinned dependencies and build its Mathlib imports first. With the dependencies available, run from this directory.
+The [Lean report](CHECKS.txt) includes the core arithmetic replay, the upstream Chord axiom reports, all 43 local theorem reports and three additional definitions. The script uses the Lean 4.19.0 Mathlib project under `assurance/formal`. Install that project's pinned dependencies and build its Mathlib imports first. With the dependencies available, run from this directory.
 
 ```sh
 sh check-lean.sh > /tmp/chord-zmod.txt
@@ -52,3 +52,7 @@ diff -ur results "$out"
 ```
 
 The `--native-only` option after the output directory runs the deterministic C90 fixtures without CBMC. Fixture samples do not establish exhaustive equivalence. Solver property counts include repeated checks and are not counts of independent claims.
+
+## Public loop progress
+
+[Scan.lean](Scan.lean) interprets the [WP progress contracts](../deductive/progress.py) using active Montgomery limbs. Decoding multiplies by ordinary one. On a represented input the packed integer vanishes exactly when the decoded value vanishes. Adding represented one increments the decoded value and wraps to zero at the last residue. Starting with the sum of two represented units, the natural distance is $p-2$. Each nonterminal update decreases that distance by exactly one. This argument places a finite bound on the number of increments under the helper contracts. It supplies no practical running-time guarantee.

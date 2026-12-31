@@ -1,0 +1,154 @@
+/*@ axiomatic Parameter {
+    logic integer profile_id;
+    logic integer batch;
+    logic integer coefficient(integer k);
+    logic integer normalized(integer k);
+    logic integer wire(integer j);
+    logic integer squeezed(integer j);
+    logic integer decoded(integer k);
+    logic integer two(integer k);
+    logic integer less;
+    logic integer mont(integer k);
+} */
+/*@ logic integer raw_byte(integer j) = (unsigned char)squeezed(j);
+    logic integer chosen(integer j) = less==0 ? (ch_word)decoded(j) : (ch_word)two(j);
+    predicate literal{L}(unsigned char *p) =
+      p[0]==67 && p[1]==104 && p[2]==111 && p[3]==114 && p[4]==100 && p[5]==47 &&
+      p[6]==112 && p[7]==97 && p[8]==105 && p[9]==114 && p[10]==47 &&
+      p[11]==118 && p[12]==49 && p[13]==0;
+    predicate header{L}(unsigned char *p) =
+      literal(p) && p[14]==(unsigned char)(profile_id>>8) && p[15]==(unsigned char)profile_id;
+    predicate serialization{L}(unsigned char *p, integer width) =
+      \forall integer j; 0<=j<width ==> p[16+j]==(unsigned char)wire(j);
+    predicate suffix{L}(unsigned char *p, integer width) =
+      p[16+width]==(unsigned char)(batch>>8) && p[17+width]==(unsigned char)batch;
+    predicate input_frame{L}(unsigned char *p, integer width) = header(p) && serialization(p,width) && suffix(p,width);
+*/
+/*@ requires n==14 && \valid(d+(0..n-1)) && \valid_read(s+(0..n-1));
+    requires \separated(d+(0..n-1),s+(0..n-1));
+    requires \initialized(s+(0..n-1));
+    assigns d[0..n-1];
+    ensures \initialized(d+(0..n-1));
+    ensures \forall integer j; 0<=j<n ==> d[j]==s[j];
+*/
+void copy_bytes(unsigned char *d,const unsigned char *s,size_t n);
+/*@ requires \valid(p+(0..n-1));
+    assigns p[0..n-1];
+*/
+void clear_bytes(unsigned char *p,size_t n);
+/*@ requires \valid(p) && n==sizeof(*p);
+    assigns *p;
+*/
+void erase_num(ch_num *p,size_t n);
+/*@ requires \valid_read(a) && \initialized(a->v+(0 .. CH_LIMBS-1));
+    requires a->v[0]!=0 && a->v[CH_LIMBS-1]<=255;
+    assigns \nothing;
+    ensures checked_width: 1<=\result<=8*CH_PK_MAX;
+*/
+@BITS@
+
+extern unsigned width_observation;
+static unsigned observed_width(const ch_num *a)
+{
+    return width_observation;
+}
+#define ch_bits observed_width
+
+
+/*@ requires \valid_read(c) && \initialized(&c->words) && 1<=c->words<=CH_LIMBS &&
+          \initialized(&c->factor) && \initialized(c->p.v+(0 .. CH_LIMBS-1)) && \initialized(c->rr.v+(0 .. CH_LIMBS-1)) && \valid(r) && \valid_read(a) && \initialized(a->v+(0 .. CH_LIMBS-1));
+    requires \separated(c,r);
+    requires \forall integer j; 0<=j< CH_LIMBS ==> a->v[j]==(ch_word)coefficient(j);
+    assigns *r;
+    ensures \initialized(r->v+(0 .. CH_LIMBS-1));
+    ensures \forall integer j; 0<=j< CH_LIMBS ==> r->v[j]==(ch_word)normalized(j);
+*/
+void ch_norm(const ch_ctx *c,ch_num *r,const ch_num *a);
+/*@ requires \valid_read(a) && \initialized(a->v+(0 .. CH_LIMBS-1)) && \valid(out+(0..len-1));
+    requires \separated(a,out+(0..len-1));
+    requires 1<=len<=CH_PK_MAX;
+    requires \forall integer j; 0<=j< CH_LIMBS ==> a->v[j]==(ch_word)normalized(j);
+    assigns out[0..len-1];
+    ensures \initialized(out+(0..len-1));
+    ensures \forall integer j; 0<=j<len ==> out[j]==(unsigned char)wire(j);
+*/
+void emit_wire(unsigned char *out,size_t len,const ch_num *a);
+
+/*@ requires \valid_read(a) && \initialized(a->v+(0 .. CH_LIMBS-1)) && \valid(out+(-16..len-1));
+    requires \separated(a,out+(-16..len-1));
+    requires 1<=len<=CH_PK_MAX;
+    requires \forall integer j; 0<=j< CH_LIMBS ==> a->v[j]==(ch_word)normalized(j);
+    requires header(out-16) && \initialized(out+(-16 .. -1));
+    assigns out[0..len-1];
+    ensures retained: header(out-16);
+    ensures retained_init: \initialized(out+(-16 .. -1));
+    ensures sent_init: \forall integer j; 16<=j<16+len ==> \initialized(&out[j-16]);
+    ensures sent_value: \forall integer j; 0<=j<len ==> out[j]==(unsigned char)wire(j);
+*/
+void ch_write(unsigned char *out,size_t len,const ch_num *a)
+{
+    emit_wire(out,len,a);
+}
+/*@ requires \valid_read(in+(0..in_len-1)) && \initialized(in+(0..in_len-1));
+    requires \valid(out+(0..out_len-1));
+    requires 1<=out_len<=CH_PK_MAX && in_len==18+out_len;
+    requires input_frame(in,out_len);
+    assigns out[0..out_len-1];
+    ensures \initialized(out+(0..out_len-1));
+    ensures \initialized(&out[0]);
+    ensures out[0]==raw_byte(0);
+    ensures \forall integer j; 0<=j<out_len ==> out[j]==raw_byte(j);
+*/
+void ch_shake(unsigned char *out,size_t out_len,const unsigned char *in,size_t in_len);
+/*@ requires \valid(a) && \valid_read(in+(0..len-1));
+    requires \separated(a,in+(0..len-1));
+    requires \initialized(in+(0..len-1));
+    requires 1<=len<=CH_PK_MAX;
+    assigns *a;
+    ensures \initialized(a->v+(0 .. CH_LIMBS-1));
+    ensures \forall integer j; 0<=j< CH_LIMBS ==> a->v[j]==(ch_word)decoded(j);
+*/
+void ch_read(ch_num *a,const unsigned char *in,size_t len);
+/*@ requires \valid(a) && x==2;
+    assigns *a;
+    ensures \initialized(a->v+(0 .. CH_LIMBS-1));
+    ensures \forall integer j; 0<=j< CH_LIMBS ==> a->v[j]==(ch_word)two(j);
+*/
+void ch_set(ch_num *a,unsigned x);
+/*@ requires \valid_read(a) && \valid_read(b) && \initialized(a->v+(0 .. CH_LIMBS-1)) && \initialized(b->v+(0 .. CH_LIMBS-1));
+    requires \forall integer j; 0<=j< CH_LIMBS ==> a->v[j]==(ch_word)decoded(j) && b->v[j]==(ch_word)two(j);
+    assigns \nothing;
+    ensures \result==(less==0 ? 0:1);
+*/
+unsigned ch_lt(const ch_num *a,const ch_num *b);
+/*@ requires \valid(dst) && \valid_read(src) && \initialized(dst->v+(0 .. CH_LIMBS-1)) && \initialized(src->v+(0 .. CH_LIMBS-1));
+    requires \separated(dst,src);
+    requires bit==(less==0 ? 0:1);
+    assigns *dst;
+    ensures \initialized(dst->v+(0 .. CH_LIMBS-1));
+    ensures \forall integer j; 0<=j< CH_LIMBS ==> dst->v[j]==(bit==1 ? src->v[j] : \old(dst->v[j]));
+*/
+void ch_select(ch_num *dst,const ch_num *src,unsigned bit);
+/*@ requires \valid_read(c) && \valid(r) && \valid_read(a);
+    requires \initialized(a->v+(0 .. CH_LIMBS-1));
+    requires \initialized(&c->words) && \initialized(&c->factor) &&
+         \initialized(c->p.v+(0 .. CH_LIMBS-1)) && \initialized(c->rr.v+(0 .. CH_LIMBS-1));
+    requires 1<=c->words<=CH_LIMBS;
+    requires \separated(c,r) && r==a;
+    requires \forall integer j; 0<=j< CH_LIMBS ==> a->v[j]==chosen(j);
+    assigns *r;
+    ensures \initialized(r->v+(0 .. CH_LIMBS-1));
+    ensures \forall integer j; 0<=j< CH_LIMBS ==> r->v[j]==(ch_word)mont(j);
+*/
+void ch_mont(const ch_ctx *c,ch_num *r,const ch_num *a);
+/*@ requires \valid_read(c) && \initialized(&c->words) && 1<=c->words<=CH_LIMBS &&
+          \initialized(&c->factor) && \initialized(c->p.v+(0 .. CH_LIMBS-1)) && \initialized(c->rr.v+(0 .. CH_LIMBS-1)) && \initialized(&c->profile);
+    requires \valid(r) && \separated(c,r) && \valid_read(a) && \initialized(a->v+(0 .. CH_LIMBS-1));
+    requires c->p.v[0]!=0 && c->p.v[CH_LIMBS-1]<=255;
+    requires \initialized(&width_observation) && 1<=width_observation<=8*CH_PK_MAX;
+    requires step==batch && c->profile==profile_id;
+    requires \forall integer j; 0<=j< CH_LIMBS ==> a->v[j]==(ch_word)coefficient(j);
+    assigns *r;
+    ensures initialized: \initialized(r->v+(0 .. CH_LIMBS-1));
+    ensures value: \forall integer j; 0<=j< CH_LIMBS ==> r->v[j]==(ch_word)mont(j);
+*/

@@ -1,0 +1,45 @@
+before     while (in_len) {
+/*@ loop invariant i<RATE;
+        loop invariant \initialized(&i) && \initialized(&in) && \initialized(&in_len);
+        loop invariant \initialized(a+(0..24));
+        loop invariant in_len<=\at(in_len,Pre);
+        loop invariant in==\at(in,Pre)+(\at(in_len,Pre)-in_len);
+        loop invariant seen==extent-in_len && suffix==0;
+        loop invariant turns: seen==RATE*rounds+i;
+        loop assigns in,in_len,i,a[0..24],seen,suffix,rounds;
+        loop variant in_len; */
+before         absorb(a, i++, *in++);
+/*@ assert byte: *in==(unsigned char)tape(seen); */
+before     absorb(a, i, 31);
+/*@ ghost absorbed_blocks=rounds; */
+    /*@ assert full: RATE*absorbed_blocks<=extent<RATE*(absorbed_blocks+1); */
+before     while (out_len) {
+/*@ loop invariant 1<=i<=RATE;
+        loop invariant \initialized(&i) && \initialized(&out) && \initialized(&out_len);
+        loop invariant \initialized(a+(0..24));
+        loop invariant out_len<=\at(out_len,Pre);
+        loop invariant out==\at(out,Pre)+(\at(out_len,Pre)-out_len);
+        loop invariant \initialized(\at(out,Pre)+(0 .. \at(out_len,Pre)-out_len-1));
+        loop invariant numbers: \at(out_len,Pre)-out_len+RATE-i==RATE*(rounds-absorbed_blocks);
+        loop invariant active: i<RATE ==> current(&a[0],rounds);
+        loop invariant done: sent(\at(out,Pre),absorbed_blocks,\at(out_len,Pre)-out_len);
+        loop assigns out,out_len,i,a[0..24],rounds,\at(out,Pre)[0 .. \at(out_len,Pre)-1];
+        loop variant out_len; */
+before         *out++ = (unsigned char)(*half_at(a,i) >> (8*(i%4)));
+/*@ assert state: current(&a[0],rounds); */
+        /*@ assert bounds: 0<=i<RATE; */
+        /*@ assert position: \at(out_len,Pre)-out_len==RATE*(rounds-absorbed_blocks-1)+i; */
+        /*@ assert unique: \forall integer b,k; 0<=b && 0<=k<RATE &&
+               RATE*b+k==\at(out_len,Pre)-out_len ==> b==rounds-absorbed_blocks-1 && k==i; */
+        /*@ assert lo: a[i/8].lo==(unsigned long)low(rounds,i/8); */
+        /*@ assert hi: a[i/8].hi==(unsigned long)high(rounds,i/8); */
+        /*@ assert round_id: (\at(out_len,Pre)-out_len)/RATE==rounds-absorbed_blocks-1; */
+        /*@ assert offset_id: (\at(out_len,Pre)-out_len)%RATE==i; */
+        /*@ assert so_far: sent(\at(out,Pre),absorbed_blocks,\at(out_len,Pre)-out_len); */
+before         ++i;
+/*@ assert extracted: out[-1]==byte_at(rounds,i); */
+        /*@ assert initial_bytes: sent(\at(out,Pre),absorbed_blocks,\at(out_len,Pre)-out_len); */
+        /*@ assert last_byte: \at(out,Pre)[\at(out_len,Pre)-out_len]==byte_at(absorbed_blocks+1+(\at(out_len,Pre)-out_len)/RATE,(\at(out_len,Pre)-out_len)%RATE); */
+        /*@ assert final_probe: probe==\at(out_len,Pre)-out_len ==>
+           \at(out,Pre)[probe]==byte_at(absorbed_blocks+1+probe/RATE,probe%RATE); */
+        /*@ assert grown: sent(\at(out,Pre),absorbed_blocks,\at(out_len,Pre)-out_len+1); */

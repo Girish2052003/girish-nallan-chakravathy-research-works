@@ -1,0 +1,1406 @@
+Frama-C 25.0-beta (Manganese), WP with Qed, CVC4 1.8 and Z3 4.13.3, CBMC 6.11.0
+9f93b2c32f81c5eb263b1af7f0d70aa7b91f7bfd762366ea8c8aa44b5ba9411c  ../../chord.c
+2c40dcc810324e0199013f380714a99d74b7fe93c283ff9a6304f490ea0bf222  ../../field.c
+7bb227c2cd476783fc86ab214c6b73242769a27ac85ed79042736641dd8df0e9  ../../chord.h
+d05645f569fa8d2af0f1ec7a0914e607deefc8c3b9ac30897ded51e95d3328ce  ../../internal.h
+5d4204ef03eaa9887915ac5955a9e4f55a84148c0b7e742cc5cb27bd906eb952  ../../shake.h
+8e6093f1357f43a311333c5339bb11bef74c610e50714612176ae15d48d69d4d  ../deductive/add.py
+a01f10721723e03d4eeff17c3bc3f75e6092ce1b44600be26afc04a467bd4c8d  ../deductive/defined.py
+7d9257a476f9372a85ef996d17dfa08ba55a4292753c2cd2b42e53da6073e92c  helpers.acsl
+5d6ee0e051feeb5893982d42edecf513697e135a334de0b58b9ff4a2e1035cfd  pair.acsl
+e80c9a9a892b36f639890915cead10dbad57c8b5cb0294dc6939f6a947746891  bridge.in
+afc57a8f8cd832e3568a6b595430a4f915e27ee6e926b054ba2ad1b7da876ed1  extract.py
+3cbbeb104cea582103f5fdc69fdcc738c24ee0eb8cc0daff09d13a64148dc077  run.py
+632a2a096fba6dc0f9826eddbcfe8c37a24110cef63b197ada948750da4803a1  check.sh
+WP unit efb1931b5bbccfcf272914c69b71685b407a316ec0de0458386241d91de7dc05
+CBMC unit 8ab8ecf7de368be57236c31b4688432f6a3123dc35d9469864455ed6a82618b7
+WP ILP32 x86_32 -UCH_SMALL
+function add_words 36 10 16 0
+function append 116 32 39 26
+function apply_pad 259 2 2 205
+function base_action 53 1 1 40
+function ch_iadd 9 0 0 6
+function ch_isub 9 0 0 6
+function ch_lt 29 9 13 0
+function ch_read 33 8 13 1
+function ch_set 23 5 7 0
+function ch_write 30 8 13 0
+function copy_bytes 26 4 6 0
+function copy_packet 26 4 6 0
+function encrypt 279 21 30 187
+function exponents 56 14 20 1
+function fold 41 0 0 28
+function hash 85 16 25 26
+function initialized_copy 24 4 8 0
+function initialized_pair 16 0 0 8
+function lemmas 2 0 0 0
+function message 43 7 11 23
+function pop 97 14 17 27
+function sub_words 36 10 16 0
+function translate 72 1 1 44
+function unpack 141 20 27 73
+function write_segment 35 8 13 0
+function zero_bytes 21 3 4 0
+total 1597
+warning ILP32 Memory model hypotheses for function 'append': /*@ behavior wp_typed: requires \valid(c); requires \separated(c, acc + (..)); requires \separated(c, v); */ static void append(ch_ctx const *c, unsigned char *acc, size_t n, ch_num const *v);
+warning ILP32 Memory model hypotheses for function 'apply_pad': /*@ behavior wp_typed: requires \valid(c); requires \separated(c, e + (..)); requires \separated(c, body); requires \separated(c, peer); */ static int apply_pad(ch_ctx const *c, pair *body, ch_num const *peer, signed char const *e, int sender);
+warning ILP32 Memory model hypotheses for function 'base_action': /*@ behavior wp_typed: requires \valid(c); requires \separated(c, e + (..)); requires \separated(c, u); */ static int base_action(ch_ctx const *c, ch_num *u, signed char const *e);
+warning ILP32 Memory model hypotheses for function 'ch_act': /*@ behavior wp_typed: requires \valid(c); requires \separated(c, e + (..)); requires \separated(c, a); requires \separated(c, out); */ int ch_act(ch_ctx const *c, ch_num *out, ch_num const *a, signed char const *e);
+warning ILP32 Memory model hypotheses for function 'ch_add': /*@ behavior wp_typed: requires \valid(c); requires \separated(c, {a, b}); requires \separated(c, r); */ void ch_add(ch_ctx const *c, ch_num *r, ch_num const *a, ch_num const *b);
+warning ILP32 Memory model hypotheses for function 'ch_half': /*@ behavior wp_typed: requires \valid(c); requires \separated(c, a); requires \separated(c, r); */ void ch_half(ch_ctx const *c, ch_num *r, ch_num const *a);
+warning ILP32 Memory model hypotheses for function 'ch_mont': /*@ behavior wp_typed: requires \valid(c); requires \separated(c, a); requires \separated(c, r); */ void ch_mont(ch_ctx const *c, ch_num *r, ch_num const *a);
+warning ILP32 Memory model hypotheses for function 'ch_norm': /*@ behavior wp_typed: requires \valid(c); requires \separated(c, a); requires \separated(c, r); */ void ch_norm(ch_ctx const *c, ch_num *r, ch_num const *a);
+warning ILP32 Memory model hypotheses for function 'ch_sub': /*@ behavior wp_typed: requires \valid(c); requires \separated(c, {a, b}); requires \separated(c, r); */ void ch_sub(ch_ctx const *c, ch_num *r, ch_num const *a, ch_num const *b);
+warning ILP32 Memory model hypotheses for function 'ch_valid': /*@ behavior wp_typed: requires \valid(c); requires \separated(c, a); */ int ch_valid(ch_ctx const *c, ch_num const *a);
+warning ILP32 Memory model hypotheses for function 'encrypt': /*@ behavior wp_typed: requires \valid(c); requires \separated(c, {ct + (..), key + (..)}); requires \separated(c, pk + (..)); requires \separated(c, m); requires \separated(c, u); */ static int encrypt(ch_ctx const *c, unsigned char *ct, unsigned char *key, unsigned char const *pk, ch_num const *u, pair const *m);
+warning ILP32 Memory model hypotheses for function 'exponents': /*@ behavior wp_typed: requires \valid(c); requires \separated(c, a + (..)); requires \separated(c, e + (..)); */ static void exponents(ch_ctx const *c, signed char *e, unsigned char const *a, size_t n, unsigned int offset);
+warning ILP32 Memory model hypotheses for function 'fold': /*@ behavior wp_typed: requires \valid(c); requires \separated(c, a); */ static void fold(ch_ctx const *c, ch_num *a);
+warning ILP32 Memory model hypotheses for function 'hash': /*@ behavior wp_typed: requires \valid(c); requires \separated( out + (0 .. n - 1), (unsigned char const *)hash_prefix + (..) ); requires \separated( c, (unsigned char const *)hash_prefix + (..), {pk + (..), m + (..), held + (..)} ); requires \separated(c, out + (..), (unsigned char const *)hash_prefix + (..)); */ static void hash(ch_ctx const *c, unsigned char *out, size_t n, unsigned int tag, unsigned char const *pk, unsigned char const *m, unsigned char const *held, size_t count);
+warning ILP32 Memory model hypotheses for function 'message': /*@ behavior wp_typed: requires \valid(c); requires \separated(c, out + (..)); requires \separated(c, m); */ static void message(ch_ctx const *c, unsigned char *out, pair const *m);
+warning ILP32 Memory model hypotheses for function 'pop': /*@ behavior wp_typed: requires \valid(c); requires \separated(c, a + (..)); requires \separated(c, v); */ static void pop(ch_ctx const *c, unsigned char *a, size_t n, ch_num *v);
+warning ILP32 Memory model hypotheses for function 'translate': /*@ behavior wp_typed: requires \valid(c); requires \separated(c, pad); requires \separated(c, v); */ static void translate(ch_ctx const *c, ch_num *v, ch_num const *pad, int undo);
+warning ILP32 Memory model hypotheses for function 'unpack': /*@ behavior wp_typed: requires \valid(c); requires \separated(c, ct + (..)); requires \separated(c, body); requires \separated(c, v); */ static int unpack(ch_ctx const *c, unsigned char const *ct, ch_num *v, pair *body);
+WP LP64-small x86_64 -DCH_SMALL
+function add_words 36 10 16 0
+function append 116 32 39 26
+function apply_pad 259 2 2 205
+function base_action 53 1 1 40
+function ch_iadd 9 0 0 6
+function ch_isub 9 0 0 6
+function ch_lt 29 9 13 0
+function ch_read 33 8 13 1
+function ch_set 23 5 7 0
+function ch_write 30 8 13 0
+function copy_bytes 26 4 6 0
+function copy_packet 26 4 6 0
+function encrypt 279 21 30 187
+function exponents 56 14 20 1
+function fold 41 0 0 28
+function hash 85 16 25 26
+function initialized_copy 24 4 8 0
+function initialized_pair 16 0 0 8
+function lemmas 2 0 0 0
+function message 43 7 11 23
+function pop 97 14 17 27
+function sub_words 36 10 16 0
+function translate 72 1 1 44
+function unpack 141 20 27 73
+function write_segment 35 8 13 0
+function zero_bytes 21 3 4 0
+total 1597
+warning LP64-small Memory model hypotheses for function 'append': /*@ behavior wp_typed: requires \valid(c); requires \separated(c, acc + (..)); requires \separated(c, v); */ static void append(ch_ctx const *c, unsigned char *acc, size_t n, ch_num const *v);
+warning LP64-small Memory model hypotheses for function 'apply_pad': /*@ behavior wp_typed: requires \valid(c); requires \separated(c, e + (..)); requires \separated(c, body); requires \separated(c, peer); */ static int apply_pad(ch_ctx const *c, pair *body, ch_num const *peer, signed char const *e, int sender);
+warning LP64-small Memory model hypotheses for function 'base_action': /*@ behavior wp_typed: requires \valid(c); requires \separated(c, e + (..)); requires \separated(c, u); */ static int base_action(ch_ctx const *c, ch_num *u, signed char const *e);
+warning LP64-small Memory model hypotheses for function 'ch_act': /*@ behavior wp_typed: requires \valid(c); requires \separated(c, e + (..)); requires \separated(c, a); requires \separated(c, out); */ int ch_act(ch_ctx const *c, ch_num *out, ch_num const *a, signed char const *e);
+warning LP64-small Memory model hypotheses for function 'ch_add': /*@ behavior wp_typed: requires \valid(c); requires \separated(c, {a, b}); requires \separated(c, r); */ void ch_add(ch_ctx const *c, ch_num *r, ch_num const *a, ch_num const *b);
+warning LP64-small Memory model hypotheses for function 'ch_half': /*@ behavior wp_typed: requires \valid(c); requires \separated(c, a); requires \separated(c, r); */ void ch_half(ch_ctx const *c, ch_num *r, ch_num const *a);
+warning LP64-small Memory model hypotheses for function 'ch_mont': /*@ behavior wp_typed: requires \valid(c); requires \separated(c, a); requires \separated(c, r); */ void ch_mont(ch_ctx const *c, ch_num *r, ch_num const *a);
+warning LP64-small Memory model hypotheses for function 'ch_norm': /*@ behavior wp_typed: requires \valid(c); requires \separated(c, a); requires \separated(c, r); */ void ch_norm(ch_ctx const *c, ch_num *r, ch_num const *a);
+warning LP64-small Memory model hypotheses for function 'ch_sub': /*@ behavior wp_typed: requires \valid(c); requires \separated(c, {a, b}); requires \separated(c, r); */ void ch_sub(ch_ctx const *c, ch_num *r, ch_num const *a, ch_num const *b);
+warning LP64-small Memory model hypotheses for function 'ch_valid': /*@ behavior wp_typed: requires \valid(c); requires \separated(c, a); */ int ch_valid(ch_ctx const *c, ch_num const *a);
+warning LP64-small Memory model hypotheses for function 'encrypt': /*@ behavior wp_typed: requires \valid(c); requires \separated(c, {ct + (..), key + (..)}); requires \separated(c, pk + (..)); requires \separated(c, m); requires \separated(c, u); */ static int encrypt(ch_ctx const *c, unsigned char *ct, unsigned char *key, unsigned char const *pk, ch_num const *u, pair const *m);
+warning LP64-small Memory model hypotheses for function 'exponents': /*@ behavior wp_typed: requires \valid(c); requires \separated(c, a + (..)); requires \separated(c, e + (..)); */ static void exponents(ch_ctx const *c, signed char *e, unsigned char const *a, size_t n, unsigned int offset);
+warning LP64-small Memory model hypotheses for function 'fold': /*@ behavior wp_typed: requires \valid(c); requires \separated(c, a); */ static void fold(ch_ctx const *c, ch_num *a);
+warning LP64-small Memory model hypotheses for function 'hash': /*@ behavior wp_typed: requires \valid(c); requires \separated( out + (0 .. n - 1), (unsigned char const *)hash_prefix + (..) ); requires \separated( c, (unsigned char const *)hash_prefix + (..), {pk + (..), m + (..), held + (..)} ); requires \separated(c, out + (..), (unsigned char const *)hash_prefix + (..)); */ static void hash(ch_ctx const *c, unsigned char *out, size_t n, unsigned int tag, unsigned char const *pk, unsigned char const *m, unsigned char const *held, size_t count);
+warning LP64-small Memory model hypotheses for function 'message': /*@ behavior wp_typed: requires \valid(c); requires \separated(c, out + (..)); requires \separated(c, m); */ static void message(ch_ctx const *c, unsigned char *out, pair const *m);
+warning LP64-small Memory model hypotheses for function 'pop': /*@ behavior wp_typed: requires \valid(c); requires \separated(c, a + (..)); requires \separated(c, v); */ static void pop(ch_ctx const *c, unsigned char *a, size_t n, ch_num *v);
+warning LP64-small Memory model hypotheses for function 'translate': /*@ behavior wp_typed: requires \valid(c); requires \separated(c, pad); requires \separated(c, v); */ static void translate(ch_ctx const *c, ch_num *v, ch_num const *pad, int undo);
+warning LP64-small Memory model hypotheses for function 'unpack': /*@ behavior wp_typed: requires \valid(c); requires \separated(c, ct + (..)); requires \separated(c, body); requires \separated(c, v); */ static int unpack(ch_ctx const *c, unsigned char const *ct, ch_num *v, pair *body);
+WP LP64 x86_64 -UCH_SMALL
+function add_words 36 10 16 0
+function append 116 32 39 26
+function apply_pad 259 2 2 205
+function base_action 53 1 1 40
+function ch_iadd 9 0 0 6
+function ch_isub 9 0 0 6
+function ch_lt 29 9 13 0
+function ch_read 33 8 13 1
+function ch_set 23 5 7 0
+function ch_write 30 8 13 0
+function copy_bytes 26 4 6 0
+function copy_packet 26 4 6 0
+function encrypt 279 21 30 187
+function exponents 56 14 20 1
+function fold 41 0 0 28
+function hash 85 16 25 26
+function initialized_copy 24 4 8 0
+function initialized_pair 16 0 0 8
+function lemmas 2 0 0 0
+function message 43 7 11 23
+function pop 97 14 17 27
+function sub_words 36 10 16 0
+function translate 72 1 1 44
+function unpack 141 20 27 73
+function write_segment 35 8 13 0
+function zero_bytes 21 3 4 0
+total 1597
+warning LP64 Memory model hypotheses for function 'append': /*@ behavior wp_typed: requires \valid(c); requires \separated(c, acc + (..)); requires \separated(c, v); */ static void append(ch_ctx const *c, unsigned char *acc, size_t n, ch_num const *v);
+warning LP64 Memory model hypotheses for function 'apply_pad': /*@ behavior wp_typed: requires \valid(c); requires \separated(c, e + (..)); requires \separated(c, body); requires \separated(c, peer); */ static int apply_pad(ch_ctx const *c, pair *body, ch_num const *peer, signed char const *e, int sender);
+warning LP64 Memory model hypotheses for function 'base_action': /*@ behavior wp_typed: requires \valid(c); requires \separated(c, e + (..)); requires \separated(c, u); */ static int base_action(ch_ctx const *c, ch_num *u, signed char const *e);
+warning LP64 Memory model hypotheses for function 'ch_act': /*@ behavior wp_typed: requires \valid(c); requires \separated(c, e + (..)); requires \separated(c, a); requires \separated(c, out); */ int ch_act(ch_ctx const *c, ch_num *out, ch_num const *a, signed char const *e);
+warning LP64 Memory model hypotheses for function 'ch_add': /*@ behavior wp_typed: requires \valid(c); requires \separated(c, {a, b}); requires \separated(c, r); */ void ch_add(ch_ctx const *c, ch_num *r, ch_num const *a, ch_num const *b);
+warning LP64 Memory model hypotheses for function 'ch_half': /*@ behavior wp_typed: requires \valid(c); requires \separated(c, a); requires \separated(c, r); */ void ch_half(ch_ctx const *c, ch_num *r, ch_num const *a);
+warning LP64 Memory model hypotheses for function 'ch_mont': /*@ behavior wp_typed: requires \valid(c); requires \separated(c, a); requires \separated(c, r); */ void ch_mont(ch_ctx const *c, ch_num *r, ch_num const *a);
+warning LP64 Memory model hypotheses for function 'ch_norm': /*@ behavior wp_typed: requires \valid(c); requires \separated(c, a); requires \separated(c, r); */ void ch_norm(ch_ctx const *c, ch_num *r, ch_num const *a);
+warning LP64 Memory model hypotheses for function 'ch_sub': /*@ behavior wp_typed: requires \valid(c); requires \separated(c, {a, b}); requires \separated(c, r); */ void ch_sub(ch_ctx const *c, ch_num *r, ch_num const *a, ch_num const *b);
+warning LP64 Memory model hypotheses for function 'ch_valid': /*@ behavior wp_typed: requires \valid(c); requires \separated(c, a); */ int ch_valid(ch_ctx const *c, ch_num const *a);
+warning LP64 Memory model hypotheses for function 'encrypt': /*@ behavior wp_typed: requires \valid(c); requires \separated(c, {ct + (..), key + (..)}); requires \separated(c, pk + (..)); requires \separated(c, m); requires \separated(c, u); */ static int encrypt(ch_ctx const *c, unsigned char *ct, unsigned char *key, unsigned char const *pk, ch_num const *u, pair const *m);
+warning LP64 Memory model hypotheses for function 'exponents': /*@ behavior wp_typed: requires \valid(c); requires \separated(c, a + (..)); requires \separated(c, e + (..)); */ static void exponents(ch_ctx const *c, signed char *e, unsigned char const *a, size_t n, unsigned int offset);
+warning LP64 Memory model hypotheses for function 'fold': /*@ behavior wp_typed: requires \valid(c); requires \separated(c, a); */ static void fold(ch_ctx const *c, ch_num *a);
+warning LP64 Memory model hypotheses for function 'hash': /*@ behavior wp_typed: requires \valid(c); requires \separated( out + (0 .. n - 1), (unsigned char const *)hash_prefix + (..) ); requires \separated( c, (unsigned char const *)hash_prefix + (..), {pk + (..), m + (..), held + (..)} ); requires \separated(c, out + (..), (unsigned char const *)hash_prefix + (..)); */ static void hash(ch_ctx const *c, unsigned char *out, size_t n, unsigned int tag, unsigned char const *pk, unsigned char const *m, unsigned char const *held, size_t count);
+warning LP64 Memory model hypotheses for function 'message': /*@ behavior wp_typed: requires \valid(c); requires \separated(c, out + (..)); requires \separated(c, m); */ static void message(ch_ctx const *c, unsigned char *out, pair const *m);
+warning LP64 Memory model hypotheses for function 'pop': /*@ behavior wp_typed: requires \valid(c); requires \separated(c, a + (..)); requires \separated(c, v); */ static void pop(ch_ctx const *c, unsigned char *a, size_t n, ch_num *v);
+warning LP64 Memory model hypotheses for function 'translate': /*@ behavior wp_typed: requires \valid(c); requires \separated(c, pad); requires \separated(c, v); */ static void translate(ch_ctx const *c, ch_num *v, ch_num const *pad, int undo);
+warning LP64 Memory model hypotheses for function 'unpack': /*@ behavior wp_typed: requires \valid(c); requires \separated(c, ct + (..)); requires \separated(c, body); requires \separated(c, v); */ static int unpack(ch_ctx const *c, unsigned char const *ct, ch_num *v, pair *body);
+WP int16 x86_16 -UCH_SMALL
+function add_words 36 10 16 0
+function append 116 32 39 26
+function apply_pad 259 2 2 205
+function base_action 53 1 1 40
+function ch_iadd 9 0 0 6
+function ch_isub 9 0 0 6
+function ch_lt 29 9 13 0
+function ch_read 33 8 13 1
+function ch_set 23 5 7 0
+function ch_write 30 8 13 0
+function copy_bytes 26 4 6 0
+function copy_packet 26 4 6 0
+function encrypt 279 21 30 187
+function exponents 56 14 20 1
+function fold 41 0 0 28
+function hash 85 16 25 26
+function initialized_copy 24 4 8 0
+function initialized_pair 16 0 0 8
+function lemmas 2 0 0 0
+function message 43 7 11 23
+function pop 97 14 17 27
+function sub_words 36 10 16 0
+function translate 72 1 1 44
+function unpack 141 20 27 73
+function write_segment 35 8 13 0
+function zero_bytes 21 3 4 0
+total 1597
+warning int16 Memory model hypotheses for function 'append': /*@ behavior wp_typed: requires \valid(c); requires \separated(c, acc + (..)); requires \separated(c, v); */ static void append(ch_ctx const *c, unsigned char *acc, size_t n, ch_num const *v);
+warning int16 Memory model hypotheses for function 'apply_pad': /*@ behavior wp_typed: requires \valid(c); requires \separated(c, e + (..)); requires \separated(c, body); requires \separated(c, peer); */ static int apply_pad(ch_ctx const *c, pair *body, ch_num const *peer, signed char const *e, int sender);
+warning int16 Memory model hypotheses for function 'base_action': /*@ behavior wp_typed: requires \valid(c); requires \separated(c, e + (..)); requires \separated(c, u); */ static int base_action(ch_ctx const *c, ch_num *u, signed char const *e);
+warning int16 Memory model hypotheses for function 'ch_act': /*@ behavior wp_typed: requires \valid(c); requires \separated(c, e + (..)); requires \separated(c, a); requires \separated(c, out); */ int ch_act(ch_ctx const *c, ch_num *out, ch_num const *a, signed char const *e);
+warning int16 Memory model hypotheses for function 'ch_add': /*@ behavior wp_typed: requires \valid(c); requires \separated(c, {a, b}); requires \separated(c, r); */ void ch_add(ch_ctx const *c, ch_num *r, ch_num const *a, ch_num const *b);
+warning int16 Memory model hypotheses for function 'ch_half': /*@ behavior wp_typed: requires \valid(c); requires \separated(c, a); requires \separated(c, r); */ void ch_half(ch_ctx const *c, ch_num *r, ch_num const *a);
+warning int16 Memory model hypotheses for function 'ch_mont': /*@ behavior wp_typed: requires \valid(c); requires \separated(c, a); requires \separated(c, r); */ void ch_mont(ch_ctx const *c, ch_num *r, ch_num const *a);
+warning int16 Memory model hypotheses for function 'ch_norm': /*@ behavior wp_typed: requires \valid(c); requires \separated(c, a); requires \separated(c, r); */ void ch_norm(ch_ctx const *c, ch_num *r, ch_num const *a);
+warning int16 Memory model hypotheses for function 'ch_sub': /*@ behavior wp_typed: requires \valid(c); requires \separated(c, {a, b}); requires \separated(c, r); */ void ch_sub(ch_ctx const *c, ch_num *r, ch_num const *a, ch_num const *b);
+warning int16 Memory model hypotheses for function 'ch_valid': /*@ behavior wp_typed: requires \valid(c); requires \separated(c, a); */ int ch_valid(ch_ctx const *c, ch_num const *a);
+warning int16 Memory model hypotheses for function 'encrypt': /*@ behavior wp_typed: requires \valid(c); requires \separated(c, {ct + (..), key + (..)}); requires \separated(c, pk + (..)); requires \separated(c, m); requires \separated(c, u); */ static int encrypt(ch_ctx const *c, unsigned char *ct, unsigned char *key, unsigned char const *pk, ch_num const *u, pair const *m);
+warning int16 Memory model hypotheses for function 'exponents': /*@ behavior wp_typed: requires \valid(c); requires \separated(c, a + (..)); requires \separated(c, e + (..)); */ static void exponents(ch_ctx const *c, signed char *e, unsigned char const *a, size_t n, unsigned int offset);
+warning int16 Memory model hypotheses for function 'fold': /*@ behavior wp_typed: requires \valid(c); requires \separated(c, a); */ static void fold(ch_ctx const *c, ch_num *a);
+warning int16 Memory model hypotheses for function 'hash': /*@ behavior wp_typed: requires \valid(c); requires \separated( out + (0 .. n - 1), (unsigned char const *)hash_prefix + (..) ); requires \separated( c, (unsigned char const *)hash_prefix + (..), {pk + (..), m + (..), held + (..)} ); requires \separated(c, out + (..), (unsigned char const *)hash_prefix + (..)); */ static void hash(ch_ctx const *c, unsigned char *out, size_t n, unsigned int tag, unsigned char const *pk, unsigned char const *m, unsigned char const *held, size_t count);
+warning int16 Memory model hypotheses for function 'message': /*@ behavior wp_typed: requires \valid(c); requires \separated(c, out + (..)); requires \separated(c, m); */ static void message(ch_ctx const *c, unsigned char *out, pair const *m);
+warning int16 Memory model hypotheses for function 'pop': /*@ behavior wp_typed: requires \valid(c); requires \separated(c, a + (..)); requires \separated(c, v); */ static void pop(ch_ctx const *c, unsigned char *a, size_t n, ch_num *v);
+warning int16 Memory model hypotheses for function 'translate': /*@ behavior wp_typed: requires \valid(c); requires \separated(c, pad); requires \separated(c, v); */ static void translate(ch_ctx const *c, ch_num *v, ch_num const *pad, int undo);
+warning int16 Memory model hypotheses for function 'unpack': /*@ behavior wp_typed: requires \valid(c); requires \separated(c, ct + (..)); requires \separated(c, body); requires \separated(c, v); */ static int unpack(ch_ctx const *c, unsigned char const *ct, ch_num *v, pair *body);
+multiplicities ILP32 LP64-small LP64 int16
+goal add_words add_words_assert_rte_index_bound 1 1 1 1
+goal add_words add_words_assert_rte_index_bound_2 1 1 1 1
+goal add_words add_words_assert_rte_index_bound_3 1 1 1 1
+goal add_words add_words_assert_rte_initialization 1 1 1 1
+goal add_words add_words_assert_rte_initialization_10 1 1 1 1
+goal add_words add_words_assert_rte_initialization_2 1 1 1 1
+goal add_words add_words_assert_rte_initialization_3 1 1 1 1
+goal add_words add_words_assert_rte_initialization_4 1 1 1 1
+goal add_words add_words_assert_rte_initialization_5 1 1 1 1
+goal add_words add_words_assert_rte_initialization_6 1 1 1 1
+goal add_words add_words_assert_rte_initialization_7 1 1 1 1
+goal add_words add_words_assert_rte_initialization_8 1 1 1 1
+goal add_words add_words_assert_rte_initialization_9 1 1 1 1
+goal add_words add_words_assert_rte_mem_access 1 1 1 1
+goal add_words add_words_assert_rte_mem_access_2 1 1 1 1
+goal add_words add_words_assert_rte_mem_access_3 1 1 1 1
+goal add_words add_words_assigns 3 3 3 3
+goal add_words add_words_ensures 1 1 1 1
+goal add_words add_words_loop_assigns 2 2 2 2
+goal add_words add_words_loop_invariant 2 2 2 2
+goal add_words add_words_loop_invariant_2 2 2 2 2
+goal add_words add_words_loop_invariant_3 2 2 2 2
+goal add_words add_words_loop_invariant_4 2 2 2 2
+goal add_words add_words_loop_invariant_5 2 2 2 2
+goal add_words add_words_loop_invariant_6 2 2 2 2
+goal add_words add_words_loop_variant 2 2 2 2
+goal append append_assert 1 1 1 1
+goal append append_assert_rte_index_bound 1 1 1 1
+goal append append_assert_rte_index_bound_2 1 1 1 1
+goal append append_assert_rte_index_bound_3 1 1 1 1
+goal append append_assert_rte_index_bound_4 1 1 1 1
+goal append append_assert_rte_index_bound_5 1 1 1 1
+goal append append_assert_rte_initialization 1 1 1 1
+goal append append_assert_rte_initialization_10 1 1 1 1
+goal append append_assert_rte_initialization_11 1 1 1 1
+goal append append_assert_rte_initialization_12 1 1 1 1
+goal append append_assert_rte_initialization_13 1 1 1 1
+goal append append_assert_rte_initialization_14 1 1 1 1
+goal append append_assert_rte_initialization_15 1 1 1 1
+goal append append_assert_rte_initialization_16 1 1 1 1
+goal append append_assert_rte_initialization_17 1 1 1 1
+goal append append_assert_rte_initialization_18 1 1 1 1
+goal append append_assert_rte_initialization_19 1 1 1 1
+goal append append_assert_rte_initialization_2 1 1 1 1
+goal append append_assert_rte_initialization_20 1 1 1 1
+goal append append_assert_rte_initialization_21 1 1 1 1
+goal append append_assert_rte_initialization_22 1 1 1 1
+goal append append_assert_rte_initialization_23 1 1 1 1
+goal append append_assert_rte_initialization_24 1 1 1 1
+goal append append_assert_rte_initialization_25 1 1 1 1
+goal append append_assert_rte_initialization_26 1 1 1 1
+goal append append_assert_rte_initialization_27 1 1 1 1
+goal append append_assert_rte_initialization_28 1 1 1 1
+goal append append_assert_rte_initialization_29 1 1 1 1
+goal append append_assert_rte_initialization_3 1 1 1 1
+goal append append_assert_rte_initialization_30 1 1 1 1
+goal append append_assert_rte_initialization_31 1 1 1 1
+goal append append_assert_rte_initialization_32 1 1 1 1
+goal append append_assert_rte_initialization_4 1 1 1 1
+goal append append_assert_rte_initialization_5 1 1 1 1
+goal append append_assert_rte_initialization_6 1 1 1 1
+goal append append_assert_rte_initialization_7 1 1 1 1
+goal append append_assert_rte_initialization_8 1 1 1 1
+goal append append_assert_rte_initialization_9 1 1 1 1
+goal append append_assert_rte_mem_access 1 1 1 1
+goal append append_assert_rte_mem_access_2 1 1 1 1
+goal append append_assigns 16 16 16 16
+goal append append_ensures 1 1 1 1
+goal append append_loop_assigns 1 1 1 1
+goal append append_loop_assigns_2 1 1 1 1
+goal append append_loop_assigns_3 1 1 1 1
+goal append append_loop_invariant 2 2 2 2
+goal append append_loop_invariant_10 2 2 2 2
+goal append append_loop_invariant_11 2 2 2 2
+goal append append_loop_invariant_12 2 2 2 2
+goal append append_loop_invariant_2 2 2 2 2
+goal append append_loop_invariant_3 2 2 2 2
+goal append append_loop_invariant_4 2 2 2 2
+goal append append_loop_invariant_5 2 2 2 2
+goal append append_loop_invariant_6 2 2 2 2
+goal append append_loop_invariant_7 2 2 2 2
+goal append append_loop_invariant_8 2 2 2 2
+goal append append_loop_invariant_9 2 2 2 2
+goal append append_loop_variant 2 2 2 2
+goal append append_loop_variant_2 2 2 2 2
+goal append append_loop_variant_3 2 2 2 2
+goal append clear_bytes_requires 1 1 1 1
+goal append copy_bytes_requires 1 1 1 1
+goal append copy_bytes_requires_2 1 1 1 1
+goal append copy_bytes_requires_3 1 1 1 1
+goal append copy_bytes_requires_4 1 1 1 1
+goal append copy_bytes_requires_5 1 1 1 1
+goal append copy_bytes_requires_6 1 1 1 1
+goal append copy_bytes_requires_7 1 1 1 1
+goal append write_segment_requires 1 1 1 1
+goal append write_segment_requires_10 1 1 1 1
+goal append write_segment_requires_11 1 1 1 1
+goal append write_segment_requires_12 1 1 1 1
+goal append write_segment_requires_13 1 1 1 1
+goal append write_segment_requires_14 1 1 1 1
+goal append write_segment_requires_15 1 1 1 1
+goal append write_segment_requires_16 1 1 1 1
+goal append write_segment_requires_2 1 1 1 1
+goal append write_segment_requires_3 1 1 1 1
+goal append write_segment_requires_4 1 1 1 1
+goal append write_segment_requires_5 1 1 1 1
+goal append write_segment_requires_6 1 1 1 1
+goal append write_segment_requires_7 1 1 1 1
+goal append write_segment_requires_8 1 1 1 1
+goal append write_segment_requires_9 1 1 1 1
+goal append zero_bytes_requires 1 1 1 1
+goal append zero_bytes_requires_2 1 1 1 1
+goal apply_pad apply_pad_assert_rte_initialization 1 1 1 1
+goal apply_pad apply_pad_assert_rte_initialization_2 1 1 1 1
+goal apply_pad apply_pad_assert_success_bit 1 1 1 1
+goal apply_pad apply_pad_assigns 48 48 48 48
+goal apply_pad apply_pad_ensures 1 1 1 1
+goal apply_pad apply_pad_ensures_2 1 1 1 1
+goal apply_pad apply_pad_ensures_3 1 1 1 1
+goal apply_pad ch_act_requires_10 1 1 1 1
+goal apply_pad ch_act_requires_11 1 1 1 1
+goal apply_pad ch_act_requires_12 1 1 1 1
+goal apply_pad ch_act_requires_13 1 1 1 1
+goal apply_pad ch_act_requires_14 1 1 1 1
+goal apply_pad ch_act_requires_15 1 1 1 1
+goal apply_pad ch_act_requires_16 1 1 1 1
+goal apply_pad ch_act_requires_17 1 1 1 1
+goal apply_pad ch_act_requires_18 1 1 1 1
+goal apply_pad ch_act_requires_19 1 1 1 1
+goal apply_pad ch_act_requires_20 1 1 1 1
+goal apply_pad ch_act_requires_21 1 1 1 1
+goal apply_pad ch_act_requires_22 1 1 1 1
+goal apply_pad ch_act_requires_23 1 1 1 1
+goal apply_pad ch_act_requires_24 1 1 1 1
+goal apply_pad ch_act_requires_9 1 1 1 1
+goal apply_pad ch_act_requires_context_ready_2 1 1 1 1
+goal apply_pad ch_act_requires_context_ready_3 1 1 1 1
+goal apply_pad ch_act_requires_init_0_2 1 1 1 1
+goal apply_pad ch_act_requires_init_0_3 1 1 1 1
+goal apply_pad ch_act_requires_init_10_2 1 1 1 1
+goal apply_pad ch_act_requires_init_10_3 1 1 1 1
+goal apply_pad ch_act_requires_init_11_2 1 1 1 1
+goal apply_pad ch_act_requires_init_11_3 1 1 1 1
+goal apply_pad ch_act_requires_init_12_2 1 1 1 1
+goal apply_pad ch_act_requires_init_12_3 1 1 1 1
+goal apply_pad ch_act_requires_init_13_2 1 1 1 1
+goal apply_pad ch_act_requires_init_13_3 1 1 1 1
+goal apply_pad ch_act_requires_init_14_2 1 1 1 1
+goal apply_pad ch_act_requires_init_14_3 1 1 1 1
+goal apply_pad ch_act_requires_init_15_2 1 1 1 1
+goal apply_pad ch_act_requires_init_15_3 1 1 1 1
+goal apply_pad ch_act_requires_init_1_2 1 1 1 1
+goal apply_pad ch_act_requires_init_1_3 1 1 1 1
+goal apply_pad ch_act_requires_init_2_2 1 1 1 1
+goal apply_pad ch_act_requires_init_2_3 1 1 1 1
+goal apply_pad ch_act_requires_init_3_2 1 1 1 1
+goal apply_pad ch_act_requires_init_3_3 1 1 1 1
+goal apply_pad ch_act_requires_init_4_2 1 1 1 1
+goal apply_pad ch_act_requires_init_4_3 1 1 1 1
+goal apply_pad ch_act_requires_init_5_2 1 1 1 1
+goal apply_pad ch_act_requires_init_5_3 1 1 1 1
+goal apply_pad ch_act_requires_init_6_2 1 1 1 1
+goal apply_pad ch_act_requires_init_6_3 1 1 1 1
+goal apply_pad ch_act_requires_init_7_2 1 1 1 1
+goal apply_pad ch_act_requires_init_7_3 1 1 1 1
+goal apply_pad ch_act_requires_init_8_2 1 1 1 1
+goal apply_pad ch_act_requires_init_8_3 1 1 1 1
+goal apply_pad ch_act_requires_init_9_2 1 1 1 1
+goal apply_pad ch_act_requires_init_9_3 1 1 1 1
+goal apply_pad ch_act_wp_typed_requires_10 1 1 1 1
+goal apply_pad ch_act_wp_typed_requires_11 1 1 1 1
+goal apply_pad ch_act_wp_typed_requires_12 1 1 1 1
+goal apply_pad ch_act_wp_typed_requires_5 1 1 1 1
+goal apply_pad ch_act_wp_typed_requires_6 1 1 1 1
+goal apply_pad ch_act_wp_typed_requires_7 1 1 1 1
+goal apply_pad ch_act_wp_typed_requires_8 1 1 1 1
+goal apply_pad ch_act_wp_typed_requires_9 1 1 1 1
+goal apply_pad ch_add_requires 1 1 1 1
+goal apply_pad ch_add_requires_10 1 1 1 1
+goal apply_pad ch_add_requires_11 1 1 1 1
+goal apply_pad ch_add_requires_2 1 1 1 1
+goal apply_pad ch_add_requires_3 1 1 1 1
+goal apply_pad ch_add_requires_4 1 1 1 1
+goal apply_pad ch_add_requires_5 1 1 1 1
+goal apply_pad ch_add_requires_6 1 1 1 1
+goal apply_pad ch_add_requires_7 1 1 1 1
+goal apply_pad ch_add_requires_8 1 1 1 1
+goal apply_pad ch_add_requires_9 1 1 1 1
+goal apply_pad ch_add_wp_typed_requires 1 1 1 1
+goal apply_pad ch_add_wp_typed_requires_2 1 1 1 1
+goal apply_pad ch_add_wp_typed_requires_3 1 1 1 1
+goal apply_pad ch_half_requires 1 1 1 1
+goal apply_pad ch_half_requires_10 1 1 1 1
+goal apply_pad ch_half_requires_11 1 1 1 1
+goal apply_pad ch_half_requires_12 1 1 1 1
+goal apply_pad ch_half_requires_13 1 1 1 1
+goal apply_pad ch_half_requires_14 1 1 1 1
+goal apply_pad ch_half_requires_15 1 1 1 1
+goal apply_pad ch_half_requires_16 1 1 1 1
+goal apply_pad ch_half_requires_17 1 1 1 1
+goal apply_pad ch_half_requires_18 1 1 1 1
+goal apply_pad ch_half_requires_2 1 1 1 1
+goal apply_pad ch_half_requires_3 1 1 1 1
+goal apply_pad ch_half_requires_4 1 1 1 1
+goal apply_pad ch_half_requires_5 1 1 1 1
+goal apply_pad ch_half_requires_6 1 1 1 1
+goal apply_pad ch_half_requires_7 1 1 1 1
+goal apply_pad ch_half_requires_8 1 1 1 1
+goal apply_pad ch_half_requires_9 1 1 1 1
+goal apply_pad ch_half_wp_typed_requires 1 1 1 1
+goal apply_pad ch_half_wp_typed_requires_2 1 1 1 1
+goal apply_pad ch_half_wp_typed_requires_3 1 1 1 1
+goal apply_pad ch_half_wp_typed_requires_4 1 1 1 1
+goal apply_pad ch_half_wp_typed_requires_5 1 1 1 1
+goal apply_pad ch_half_wp_typed_requires_6 1 1 1 1
+goal apply_pad ch_mont_requires 1 1 1 1
+goal apply_pad ch_mont_requires_10 1 1 1 1
+goal apply_pad ch_mont_requires_11 1 1 1 1
+goal apply_pad ch_mont_requires_2 1 1 1 1
+goal apply_pad ch_mont_requires_3 1 1 1 1
+goal apply_pad ch_mont_requires_4 1 1 1 1
+goal apply_pad ch_mont_requires_5 1 1 1 1
+goal apply_pad ch_mont_requires_6 1 1 1 1
+goal apply_pad ch_mont_requires_7 1 1 1 1
+goal apply_pad ch_mont_requires_8 1 1 1 1
+goal apply_pad ch_mont_requires_9 1 1 1 1
+goal apply_pad ch_mont_wp_typed_requires 1 1 1 1
+goal apply_pad ch_mont_wp_typed_requires_2 1 1 1 1
+goal apply_pad ch_mont_wp_typed_requires_3 1 1 1 1
+goal apply_pad ch_set_requires_4 1 1 1 1
+goal apply_pad ch_sub_requires 1 1 1 1
+goal apply_pad ch_sub_requires_10 1 1 1 1
+goal apply_pad ch_sub_requires_11 1 1 1 1
+goal apply_pad ch_sub_requires_12 1 1 1 1
+goal apply_pad ch_sub_requires_13 1 1 1 1
+goal apply_pad ch_sub_requires_14 1 1 1 1
+goal apply_pad ch_sub_requires_15 1 1 1 1
+goal apply_pad ch_sub_requires_16 1 1 1 1
+goal apply_pad ch_sub_requires_17 1 1 1 1
+goal apply_pad ch_sub_requires_18 1 1 1 1
+goal apply_pad ch_sub_requires_19 1 1 1 1
+goal apply_pad ch_sub_requires_2 1 1 1 1
+goal apply_pad ch_sub_requires_20 1 1 1 1
+goal apply_pad ch_sub_requires_21 1 1 1 1
+goal apply_pad ch_sub_requires_22 1 1 1 1
+goal apply_pad ch_sub_requires_23 1 1 1 1
+goal apply_pad ch_sub_requires_24 1 1 1 1
+goal apply_pad ch_sub_requires_25 1 1 1 1
+goal apply_pad ch_sub_requires_26 1 1 1 1
+goal apply_pad ch_sub_requires_27 1 1 1 1
+goal apply_pad ch_sub_requires_28 1 1 1 1
+goal apply_pad ch_sub_requires_29 1 1 1 1
+goal apply_pad ch_sub_requires_3 1 1 1 1
+goal apply_pad ch_sub_requires_30 1 1 1 1
+goal apply_pad ch_sub_requires_31 1 1 1 1
+goal apply_pad ch_sub_requires_32 1 1 1 1
+goal apply_pad ch_sub_requires_33 1 1 1 1
+goal apply_pad ch_sub_requires_4 1 1 1 1
+goal apply_pad ch_sub_requires_5 1 1 1 1
+goal apply_pad ch_sub_requires_6 1 1 1 1
+goal apply_pad ch_sub_requires_7 1 1 1 1
+goal apply_pad ch_sub_requires_8 1 1 1 1
+goal apply_pad ch_sub_requires_9 1 1 1 1
+goal apply_pad ch_sub_wp_typed_requires 1 1 1 1
+goal apply_pad ch_sub_wp_typed_requires_2 1 1 1 1
+goal apply_pad ch_sub_wp_typed_requires_3 1 1 1 1
+goal apply_pad ch_sub_wp_typed_requires_4 1 1 1 1
+goal apply_pad ch_sub_wp_typed_requires_5 1 1 1 1
+goal apply_pad ch_sub_wp_typed_requires_6 1 1 1 1
+goal apply_pad ch_sub_wp_typed_requires_7 1 1 1 1
+goal apply_pad ch_sub_wp_typed_requires_8 1 1 1 1
+goal apply_pad ch_sub_wp_typed_requires_9 1 1 1 1
+goal apply_pad erase_num_requires_11 1 1 1 1
+goal apply_pad erase_num_requires_12 1 1 1 1
+goal apply_pad erase_num_requires_13 1 1 1 1
+goal apply_pad erase_num_requires_14 1 1 1 1
+goal apply_pad erase_num_requires_15 1 1 1 1
+goal apply_pad erase_num_requires_16 1 1 1 1
+goal apply_pad erase_num_requires_17 1 1 1 1
+goal apply_pad erase_num_requires_18 1 1 1 1
+goal apply_pad erase_num_requires_19 1 1 1 1
+goal apply_pad erase_num_requires_20 1 1 1 1
+goal apply_pad erase_num_requires_21 1 1 1 1
+goal apply_pad erase_num_requires_22 1 1 1 1
+goal apply_pad fold_requires_10 1 1 1 1
+goal apply_pad fold_requires_11 1 1 1 1
+goal apply_pad fold_requires_12 1 1 1 1
+goal apply_pad fold_requires_13 1 1 1 1
+goal apply_pad fold_requires_14 1 1 1 1
+goal apply_pad fold_requires_15 1 1 1 1
+goal apply_pad fold_requires_16 1 1 1 1
+goal apply_pad fold_requires_17 1 1 1 1
+goal apply_pad fold_requires_18 1 1 1 1
+goal apply_pad fold_requires_19 1 1 1 1
+goal apply_pad fold_requires_20 1 1 1 1
+goal apply_pad fold_requires_21 1 1 1 1
+goal apply_pad fold_requires_22 1 1 1 1
+goal apply_pad fold_requires_23 1 1 1 1
+goal apply_pad fold_requires_24 1 1 1 1
+goal apply_pad fold_requires_9 1 1 1 1
+goal apply_pad fold_wp_typed_requires_3 1 1 1 1
+goal apply_pad fold_wp_typed_requires_4 1 1 1 1
+goal apply_pad fold_wp_typed_requires_5 1 1 1 1
+goal apply_pad fold_wp_typed_requires_6 1 1 1 1
+goal apply_pad translate_requires 1 1 1 1
+goal apply_pad translate_requires_10 1 1 1 1
+goal apply_pad translate_requires_11 1 1 1 1
+goal apply_pad translate_requires_12 1 1 1 1
+goal apply_pad translate_requires_13 1 1 1 1
+goal apply_pad translate_requires_14 1 1 1 1
+goal apply_pad translate_requires_2 1 1 1 1
+goal apply_pad translate_requires_3 1 1 1 1
+goal apply_pad translate_requires_4 1 1 1 1
+goal apply_pad translate_requires_5 1 1 1 1
+goal apply_pad translate_requires_6 1 1 1 1
+goal apply_pad translate_requires_7 1 1 1 1
+goal apply_pad translate_requires_8 1 1 1 1
+goal apply_pad translate_requires_9 1 1 1 1
+goal apply_pad translate_wp_typed_requires 1 1 1 1
+goal apply_pad translate_wp_typed_requires_2 1 1 1 1
+goal apply_pad translate_wp_typed_requires_3 1 1 1 1
+goal apply_pad translate_wp_typed_requires_4 1 1 1 1
+goal apply_pad translate_wp_typed_requires_5 1 1 1 1
+goal apply_pad translate_wp_typed_requires_6 1 1 1 1
+goal base_action base_action_assert_rte_initialization 1 1 1 1
+goal base_action base_action_assigns 10 10 10 10
+goal base_action base_action_ensures 1 1 1 1
+goal base_action base_action_ensures_2 1 1 1 1
+goal base_action ch_act_requires 1 1 1 1
+goal base_action ch_act_requires_2 1 1 1 1
+goal base_action ch_act_requires_3 1 1 1 1
+goal base_action ch_act_requires_4 1 1 1 1
+goal base_action ch_act_requires_5 1 1 1 1
+goal base_action ch_act_requires_6 1 1 1 1
+goal base_action ch_act_requires_7 1 1 1 1
+goal base_action ch_act_requires_8 1 1 1 1
+goal base_action ch_act_requires_context_ready 1 1 1 1
+goal base_action ch_act_requires_init_0 1 1 1 1
+goal base_action ch_act_requires_init_1 1 1 1 1
+goal base_action ch_act_requires_init_10 1 1 1 1
+goal base_action ch_act_requires_init_11 1 1 1 1
+goal base_action ch_act_requires_init_12 1 1 1 1
+goal base_action ch_act_requires_init_13 1 1 1 1
+goal base_action ch_act_requires_init_14 1 1 1 1
+goal base_action ch_act_requires_init_15 1 1 1 1
+goal base_action ch_act_requires_init_2 1 1 1 1
+goal base_action ch_act_requires_init_3 1 1 1 1
+goal base_action ch_act_requires_init_4 1 1 1 1
+goal base_action ch_act_requires_init_5 1 1 1 1
+goal base_action ch_act_requires_init_6 1 1 1 1
+goal base_action ch_act_requires_init_7 1 1 1 1
+goal base_action ch_act_requires_init_8 1 1 1 1
+goal base_action ch_act_requires_init_9 1 1 1 1
+goal base_action ch_act_wp_typed_requires 1 1 1 1
+goal base_action ch_act_wp_typed_requires_2 1 1 1 1
+goal base_action ch_act_wp_typed_requires_3 1 1 1 1
+goal base_action ch_act_wp_typed_requires_4 1 1 1 1
+goal base_action ch_set_requires_3 1 1 1 1
+goal base_action fold_requires 1 1 1 1
+goal base_action fold_requires_2 1 1 1 1
+goal base_action fold_requires_3 1 1 1 1
+goal base_action fold_requires_4 1 1 1 1
+goal base_action fold_requires_5 1 1 1 1
+goal base_action fold_requires_6 1 1 1 1
+goal base_action fold_requires_7 1 1 1 1
+goal base_action fold_requires_8 1 1 1 1
+goal base_action fold_wp_typed_requires 1 1 1 1
+goal base_action fold_wp_typed_requires_2 1 1 1 1
+goal ch_iadd add_words_requires 1 1 1 1
+goal ch_iadd add_words_requires_2 1 1 1 1
+goal ch_iadd add_words_requires_3 1 1 1 1
+goal ch_iadd add_words_requires_4 1 1 1 1
+goal ch_iadd add_words_requires_5 1 1 1 1
+goal ch_iadd add_words_requires_6 1 1 1 1
+goal ch_iadd ch_iadd_assigns 2 2 2 2
+goal ch_iadd ch_iadd_ensures 1 1 1 1
+goal ch_isub ch_isub_assigns 2 2 2 2
+goal ch_isub ch_isub_ensures 1 1 1 1
+goal ch_isub sub_words_requires 1 1 1 1
+goal ch_isub sub_words_requires_2 1 1 1 1
+goal ch_isub sub_words_requires_3 1 1 1 1
+goal ch_isub sub_words_requires_4 1 1 1 1
+goal ch_isub sub_words_requires_5 1 1 1 1
+goal ch_isub sub_words_requires_6 1 1 1 1
+goal ch_lt ch_lt_assert_rte_index_bound 1 1 1 1
+goal ch_lt ch_lt_assert_rte_index_bound_2 1 1 1 1
+goal ch_lt ch_lt_assert_rte_initialization 1 1 1 1
+goal ch_lt ch_lt_assert_rte_initialization_2 1 1 1 1
+goal ch_lt ch_lt_assert_rte_initialization_3 1 1 1 1
+goal ch_lt ch_lt_assert_rte_initialization_4 1 1 1 1
+goal ch_lt ch_lt_assert_rte_initialization_5 1 1 1 1
+goal ch_lt ch_lt_assert_rte_initialization_6 1 1 1 1
+goal ch_lt ch_lt_assert_rte_initialization_7 1 1 1 1
+goal ch_lt ch_lt_assert_rte_initialization_8 1 1 1 1
+goal ch_lt ch_lt_assert_rte_initialization_9 1 1 1 1
+goal ch_lt ch_lt_assert_rte_mem_access 1 1 1 1
+goal ch_lt ch_lt_assert_rte_mem_access_2 1 1 1 1
+goal ch_lt ch_lt_assigns 4 4 4 4
+goal ch_lt ch_lt_ensures 1 1 1 1
+goal ch_lt ch_lt_loop_assigns 1 1 1 1
+goal ch_lt ch_lt_loop_invariant 2 2 2 2
+goal ch_lt ch_lt_loop_invariant_2 2 2 2 2
+goal ch_lt ch_lt_loop_invariant_3 2 2 2 2
+goal ch_lt ch_lt_loop_invariant_4 2 2 2 2
+goal ch_lt ch_lt_loop_variant 2 2 2 2
+goal ch_read ch_read_assert_rte_index_bound 1 1 1 1
+goal ch_read ch_read_assert_rte_initialization 1 1 1 1
+goal ch_read ch_read_assert_rte_initialization_2 1 1 1 1
+goal ch_read ch_read_assert_rte_initialization_3 1 1 1 1
+goal ch_read ch_read_assert_rte_initialization_4 1 1 1 1
+goal ch_read ch_read_assert_rte_initialization_5 1 1 1 1
+goal ch_read ch_read_assert_rte_initialization_6 1 1 1 1
+goal ch_read ch_read_assert_rte_initialization_7 1 1 1 1
+goal ch_read ch_read_assert_rte_initialization_8 1 1 1 1
+goal ch_read ch_read_assert_rte_mem_access 1 1 1 1
+goal ch_read ch_read_assert_rte_mem_access_2 1 1 1 1
+goal ch_read ch_read_assert_rte_mem_access_3 1 1 1 1
+goal ch_read ch_read_assert_rte_shift 1 1 1 1
+goal ch_read ch_read_assigns 4 4 4 4
+goal ch_read ch_read_ensures 1 1 1 1
+goal ch_read ch_read_loop_assigns 2 2 2 2
+goal ch_read ch_read_loop_invariant 2 2 2 2
+goal ch_read ch_read_loop_invariant_2 2 2 2 2
+goal ch_read ch_read_loop_invariant_3 2 2 2 2
+goal ch_read ch_read_loop_invariant_4 2 2 2 2
+goal ch_read ch_read_loop_invariant_5 2 2 2 2
+goal ch_read ch_read_loop_variant 2 2 2 2
+goal ch_read ch_set_requires 1 1 1 1
+goal ch_set ch_set_assert_rte_index_bound 1 1 1 1
+goal ch_set ch_set_assert_rte_initialization 1 1 1 1
+goal ch_set ch_set_assert_rte_initialization_2 1 1 1 1
+goal ch_set ch_set_assert_rte_initialization_3 1 1 1 1
+goal ch_set ch_set_assert_rte_initialization_4 1 1 1 1
+goal ch_set ch_set_assert_rte_initialization_5 1 1 1 1
+goal ch_set ch_set_assert_rte_mem_access 1 1 1 1
+goal ch_set ch_set_assigns 3 3 3 3
+goal ch_set ch_set_ensures 1 1 1 1
+goal ch_set ch_set_loop_assigns 2 2 2 2
+goal ch_set ch_set_loop_invariant 2 2 2 2
+goal ch_set ch_set_loop_invariant_2 2 2 2 2
+goal ch_set ch_set_loop_invariant_3 2 2 2 2
+goal ch_set ch_set_loop_invariant_4 2 2 2 2
+goal ch_set ch_set_loop_variant 2 2 2 2
+goal ch_write ch_write_assert_rte_index_bound 1 1 1 1
+goal ch_write ch_write_assert_rte_initialization 1 1 1 1
+goal ch_write ch_write_assert_rte_initialization_2 1 1 1 1
+goal ch_write ch_write_assert_rte_initialization_3 1 1 1 1
+goal ch_write ch_write_assert_rte_initialization_4 1 1 1 1
+goal ch_write ch_write_assert_rte_initialization_5 1 1 1 1
+goal ch_write ch_write_assert_rte_initialization_6 1 1 1 1
+goal ch_write ch_write_assert_rte_initialization_7 1 1 1 1
+goal ch_write ch_write_assert_rte_initialization_8 1 1 1 1
+goal ch_write ch_write_assert_rte_mem_access 1 1 1 1
+goal ch_write ch_write_assert_rte_mem_access_2 1 1 1 1
+goal ch_write ch_write_assert_rte_mem_access_3 1 1 1 1
+goal ch_write ch_write_assert_rte_shift 1 1 1 1
+goal ch_write ch_write_assigns 2 2 2 2
+goal ch_write ch_write_ensures 1 1 1 1
+goal ch_write ch_write_loop_assigns 4 4 4 4
+goal ch_write ch_write_loop_invariant 2 2 2 2
+goal ch_write ch_write_loop_invariant_2 2 2 2 2
+goal ch_write ch_write_loop_invariant_3 2 2 2 2
+goal ch_write ch_write_loop_invariant_4 2 2 2 2
+goal ch_write ch_write_loop_variant 2 2 2 2
+goal copy_bytes copy_bytes_assert_rte_initialization 1 1 1 1
+goal copy_bytes copy_bytes_assert_rte_initialization_2 1 1 1 1
+goal copy_bytes copy_bytes_assert_rte_initialization_3 1 1 1 1
+goal copy_bytes copy_bytes_assert_rte_initialization_4 1 1 1 1
+goal copy_bytes copy_bytes_assert_rte_mem_access 1 1 1 1
+goal copy_bytes copy_bytes_assert_rte_mem_access_2 1 1 1 1
+goal copy_bytes copy_bytes_assigns 2 2 2 2
+goal copy_bytes copy_bytes_ensures 1 1 1 1
+goal copy_bytes copy_bytes_ensures_2 1 1 1 1
+goal copy_bytes copy_bytes_ensures_preserved 1 1 1 1
+goal copy_bytes copy_bytes_loop_assigns 3 3 3 3
+goal copy_bytes copy_bytes_loop_invariant 2 2 2 2
+goal copy_bytes copy_bytes_loop_invariant_2 2 2 2 2
+goal copy_bytes copy_bytes_loop_invariant_3 2 2 2 2
+goal copy_bytes copy_bytes_loop_invariant_4 2 2 2 2
+goal copy_bytes copy_bytes_loop_invariant_preserved 2 2 2 2
+goal copy_bytes copy_bytes_loop_variant 2 2 2 2
+goal copy_packet copy_packet_assert_rte_initialization 1 1 1 1
+goal copy_packet copy_packet_assert_rte_initialization_2 1 1 1 1
+goal copy_packet copy_packet_assert_rte_initialization_3 1 1 1 1
+goal copy_packet copy_packet_assert_rte_initialization_4 1 1 1 1
+goal copy_packet copy_packet_assert_rte_mem_access 1 1 1 1
+goal copy_packet copy_packet_assert_rte_mem_access_2 1 1 1 1
+goal copy_packet copy_packet_assigns 2 2 2 2
+goal copy_packet copy_packet_ensures 1 1 1 1
+goal copy_packet copy_packet_ensures_2 1 1 1 1
+goal copy_packet copy_packet_ensures_preserved 1 1 1 1
+goal copy_packet copy_packet_loop_assigns 3 3 3 3
+goal copy_packet copy_packet_loop_invariant 2 2 2 2
+goal copy_packet copy_packet_loop_invariant_2 2 2 2 2
+goal copy_packet copy_packet_loop_invariant_3 2 2 2 2
+goal copy_packet copy_packet_loop_invariant_4 2 2 2 2
+goal copy_packet copy_packet_loop_invariant_preserved 2 2 2 2
+goal copy_packet copy_packet_loop_variant 2 2 2 2
+goal encrypt append_requires_11 1 1 1 1
+goal encrypt append_requires_12 1 1 1 1
+goal encrypt append_requires_13 1 1 1 1
+goal encrypt append_requires_14 1 1 1 1
+goal encrypt append_requires_15 1 1 1 1
+goal encrypt append_requires_16 1 1 1 1
+goal encrypt append_requires_17 1 1 1 1
+goal encrypt append_requires_18 1 1 1 1
+goal encrypt append_requires_19 1 1 1 1
+goal encrypt append_requires_20 1 1 1 1
+goal encrypt append_requires_21 1 1 1 1
+goal encrypt append_requires_22 1 1 1 1
+goal encrypt append_requires_23 1 1 1 1
+goal encrypt append_requires_24 1 1 1 1
+goal encrypt append_requires_25 1 1 1 1
+goal encrypt append_requires_26 1 1 1 1
+goal encrypt append_requires_27 1 1 1 1
+goal encrypt append_requires_28 1 1 1 1
+goal encrypt append_requires_29 1 1 1 1
+goal encrypt append_requires_30 1 1 1 1
+goal encrypt append_requires_31 1 1 1 1
+goal encrypt append_requires_32 1 1 1 1
+goal encrypt append_requires_33 1 1 1 1
+goal encrypt append_requires_34 1 1 1 1
+goal encrypt append_requires_35 1 1 1 1
+goal encrypt append_requires_36 1 1 1 1
+goal encrypt append_requires_37 1 1 1 1
+goal encrypt append_requires_38 1 1 1 1
+goal encrypt append_requires_39 1 1 1 1
+goal encrypt append_requires_40 1 1 1 1
+goal encrypt append_wp_typed_requires_10 1 1 1 1
+goal encrypt append_wp_typed_requires_11 1 1 1 1
+goal encrypt append_wp_typed_requires_12 1 1 1 1
+goal encrypt append_wp_typed_requires_4 1 1 1 1
+goal encrypt append_wp_typed_requires_5 1 1 1 1
+goal encrypt append_wp_typed_requires_6 1 1 1 1
+goal encrypt append_wp_typed_requires_7 1 1 1 1
+goal encrypt append_wp_typed_requires_8 1 1 1 1
+goal encrypt append_wp_typed_requires_9 1 1 1 1
+goal encrypt apply_pad_requires 1 1 1 1
+goal encrypt apply_pad_requires_10 1 1 1 1
+goal encrypt apply_pad_requires_2 1 1 1 1
+goal encrypt apply_pad_requires_3 1 1 1 1
+goal encrypt apply_pad_requires_4 1 1 1 1
+goal encrypt apply_pad_requires_5 1 1 1 1
+goal encrypt apply_pad_requires_6 1 1 1 1
+goal encrypt apply_pad_requires_7 1 1 1 1
+goal encrypt apply_pad_requires_8 1 1 1 1
+goal encrypt apply_pad_requires_9 1 1 1 1
+goal encrypt apply_pad_requires_context_ready 1 1 1 1
+goal encrypt apply_pad_requires_init_0 1 1 1 1
+goal encrypt apply_pad_requires_init_1 1 1 1 1
+goal encrypt apply_pad_requires_init_10 1 1 1 1
+goal encrypt apply_pad_requires_init_11 1 1 1 1
+goal encrypt apply_pad_requires_init_12 1 1 1 1
+goal encrypt apply_pad_requires_init_13 1 1 1 1
+goal encrypt apply_pad_requires_init_14 1 1 1 1
+goal encrypt apply_pad_requires_init_15 1 1 1 1
+goal encrypt apply_pad_requires_init_2 1 1 1 1
+goal encrypt apply_pad_requires_init_3 1 1 1 1
+goal encrypt apply_pad_requires_init_4 1 1 1 1
+goal encrypt apply_pad_requires_init_5 1 1 1 1
+goal encrypt apply_pad_requires_init_6 1 1 1 1
+goal encrypt apply_pad_requires_init_7 1 1 1 1
+goal encrypt apply_pad_requires_init_8 1 1 1 1
+goal encrypt apply_pad_requires_init_9 1 1 1 1
+goal encrypt apply_pad_wp_typed_requires 1 1 1 1
+goal encrypt apply_pad_wp_typed_requires_2 1 1 1 1
+goal encrypt apply_pad_wp_typed_requires_3 1 1 1 1
+goal encrypt apply_pad_wp_typed_requires_4 1 1 1 1
+goal encrypt base_action_requires 1 1 1 1
+goal encrypt base_action_requires_2 1 1 1 1
+goal encrypt base_action_requires_3 1 1 1 1
+goal encrypt base_action_requires_4 1 1 1 1
+goal encrypt base_action_requires_5 1 1 1 1
+goal encrypt base_action_requires_6 1 1 1 1
+goal encrypt base_action_requires_context_ready 1 1 1 1
+goal encrypt base_action_requires_init_0 1 1 1 1
+goal encrypt base_action_requires_init_1 1 1 1 1
+goal encrypt base_action_requires_init_10 1 1 1 1
+goal encrypt base_action_requires_init_11 1 1 1 1
+goal encrypt base_action_requires_init_12 1 1 1 1
+goal encrypt base_action_requires_init_13 1 1 1 1
+goal encrypt base_action_requires_init_14 1 1 1 1
+goal encrypt base_action_requires_init_15 1 1 1 1
+goal encrypt base_action_requires_init_2 1 1 1 1
+goal encrypt base_action_requires_init_3 1 1 1 1
+goal encrypt base_action_requires_init_4 1 1 1 1
+goal encrypt base_action_requires_init_5 1 1 1 1
+goal encrypt base_action_requires_init_6 1 1 1 1
+goal encrypt base_action_requires_init_7 1 1 1 1
+goal encrypt base_action_requires_init_8 1 1 1 1
+goal encrypt base_action_requires_init_9 1 1 1 1
+goal encrypt base_action_wp_typed_requires 1 1 1 1
+goal encrypt base_action_wp_typed_requires_2 1 1 1 1
+goal encrypt base_action_wp_typed_requires_3 1 1 1 1
+goal encrypt clear_bytes_requires_3 1 1 1 1
+goal encrypt clear_bytes_requires_4 1 1 1 1
+goal encrypt copy_packet_requires 1 1 1 1
+goal encrypt copy_packet_requires_2 1 1 1 1
+goal encrypt copy_packet_requires_3 1 1 1 1
+goal encrypt copy_packet_requires_4 1 1 1 1
+goal encrypt copy_packet_requires_5 1 1 1 1
+goal encrypt copy_packet_requires_6 1 1 1 1
+goal encrypt copy_packet_requires_7 1 1 1 1
+goal encrypt copy_packet_requires_8 1 1 1 1
+goal encrypt encrypt_assert 1 1 1 1
+goal encrypt encrypt_assert_2 1 1 1 1
+goal encrypt encrypt_assert_kept_pk 1 1 1 1
+goal encrypt encrypt_assert_kept_pk_2 1 1 1 1
+goal encrypt encrypt_assert_kept_pk_3 1 1 1 1
+goal encrypt encrypt_assert_packet 1 1 1 1
+goal encrypt encrypt_assert_rte_initialization 1 1 1 1
+goal encrypt encrypt_assert_rte_initialization_10 1 1 1 1
+goal encrypt encrypt_assert_rte_initialization_11 1 1 1 1
+goal encrypt encrypt_assert_rte_initialization_12 1 1 1 1
+goal encrypt encrypt_assert_rte_initialization_13 1 1 1 1
+goal encrypt encrypt_assert_rte_initialization_14 1 1 1 1
+goal encrypt encrypt_assert_rte_initialization_15 1 1 1 1
+goal encrypt encrypt_assert_rte_initialization_16 1 1 1 1
+goal encrypt encrypt_assert_rte_initialization_17 1 1 1 1
+goal encrypt encrypt_assert_rte_initialization_18 1 1 1 1
+goal encrypt encrypt_assert_rte_initialization_19 1 1 1 1
+goal encrypt encrypt_assert_rte_initialization_2 1 1 1 1
+goal encrypt encrypt_assert_rte_initialization_20 1 1 1 1
+goal encrypt encrypt_assert_rte_initialization_21 1 1 1 1
+goal encrypt encrypt_assert_rte_initialization_3 1 1 1 1
+goal encrypt encrypt_assert_rte_initialization_4 1 1 1 1
+goal encrypt encrypt_assert_rte_initialization_5 1 1 1 1
+goal encrypt encrypt_assert_rte_initialization_6 1 1 1 1
+goal encrypt encrypt_assert_rte_initialization_7 1 1 1 1
+goal encrypt encrypt_assert_rte_initialization_8 1 1 1 1
+goal encrypt encrypt_assert_rte_initialization_9 1 1 1 1
+goal encrypt encrypt_assert_rte_mem_access 1 1 1 1
+goal encrypt encrypt_assert_rte_mem_access_2 1 1 1 1
+goal encrypt encrypt_assert_rte_mem_access_3 1 1 1 1
+goal encrypt encrypt_assert_rte_mem_access_4 1 1 1 1
+goal encrypt encrypt_assert_rte_mem_access_5 1 1 1 1
+goal encrypt encrypt_assert_rte_mem_access_6 1 1 1 1
+goal encrypt encrypt_assert_rte_mem_access_7 1 1 1 1
+goal encrypt encrypt_assert_rte_mem_access_8 1 1 1 1
+goal encrypt encrypt_assert_rte_shift 1 1 1 1
+goal encrypt encrypt_assert_success_bit 1 1 1 1
+goal encrypt encrypt_assigns 52 52 52 52
+goal encrypt encrypt_ensures 1 1 1 1
+goal encrypt encrypt_ensures_2 1 1 1 1
+goal encrypt encrypt_ensures_3 1 1 1 1
+goal encrypt erase_digits_requires 1 1 1 1
+goal encrypt erase_num_requires_23 1 1 1 1
+goal encrypt erase_num_requires_24 1 1 1 1
+goal encrypt erase_num_requires_25 1 1 1 1
+goal encrypt erase_num_requires_26 1 1 1 1
+goal encrypt erase_num_requires_27 1 1 1 1
+goal encrypt erase_num_requires_28 1 1 1 1
+goal encrypt exponents_requires 1 1 1 1
+goal encrypt exponents_requires_10 1 1 1 1
+goal encrypt exponents_requires_2 1 1 1 1
+goal encrypt exponents_requires_3 1 1 1 1
+goal encrypt exponents_requires_4 1 1 1 1
+goal encrypt exponents_requires_5 1 1 1 1
+goal encrypt exponents_requires_6 1 1 1 1
+goal encrypt exponents_requires_7 1 1 1 1
+goal encrypt exponents_requires_8 1 1 1 1
+goal encrypt exponents_requires_9 1 1 1 1
+goal encrypt exponents_wp_typed_requires 1 1 1 1
+goal encrypt exponents_wp_typed_requires_2 1 1 1 1
+goal encrypt exponents_wp_typed_requires_3 1 1 1 1
+goal encrypt hash_requires 1 1 1 1
+goal encrypt hash_requires_10 1 1 1 1
+goal encrypt hash_requires_11 1 1 1 1
+goal encrypt hash_requires_12 1 1 1 1
+goal encrypt hash_requires_13 1 1 1 1
+goal encrypt hash_requires_14 1 1 1 1
+goal encrypt hash_requires_15 1 1 1 1
+goal encrypt hash_requires_16 1 1 1 1
+goal encrypt hash_requires_17 1 1 1 1
+goal encrypt hash_requires_18 1 1 1 1
+goal encrypt hash_requires_19 1 1 1 1
+goal encrypt hash_requires_2 1 1 1 1
+goal encrypt hash_requires_20 1 1 1 1
+goal encrypt hash_requires_21 1 1 1 1
+goal encrypt hash_requires_22 1 1 1 1
+goal encrypt hash_requires_23 1 1 1 1
+goal encrypt hash_requires_24 1 1 1 1
+goal encrypt hash_requires_25 1 1 1 1
+goal encrypt hash_requires_26 1 1 1 1
+goal encrypt hash_requires_27 1 1 1 1
+goal encrypt hash_requires_28 1 1 1 1
+goal encrypt hash_requires_29 1 1 1 1
+goal encrypt hash_requires_3 1 1 1 1
+goal encrypt hash_requires_30 1 1 1 1
+goal encrypt hash_requires_31 1 1 1 1
+goal encrypt hash_requires_32 1 1 1 1
+goal encrypt hash_requires_4 1 1 1 1
+goal encrypt hash_requires_5 1 1 1 1
+goal encrypt hash_requires_6 1 1 1 1
+goal encrypt hash_requires_7 1 1 1 1
+goal encrypt hash_requires_8 1 1 1 1
+goal encrypt hash_requires_9 1 1 1 1
+goal encrypt hash_wp_typed_requires 1 1 1 1
+goal encrypt hash_wp_typed_requires_2 1 1 1 1
+goal encrypt hash_wp_typed_requires_3 1 1 1 1
+goal encrypt hash_wp_typed_requires_4 1 1 1 1
+goal encrypt hash_wp_typed_requires_5 1 1 1 1
+goal encrypt hash_wp_typed_requires_6 1 1 1 1
+goal encrypt hash_wp_typed_requires_7 1 1 1 1
+goal encrypt hash_wp_typed_requires_8 1 1 1 1
+goal encrypt initialized_pair_requires 1 1 1 1
+goal encrypt initialized_pair_requires_2 1 1 1 1
+goal encrypt initialized_pair_requires_3 1 1 1 1
+goal encrypt initialized_pair_requires_4 1 1 1 1
+goal encrypt initialized_pair_requires_5 1 1 1 1
+goal encrypt message_requires 1 1 1 1
+goal encrypt message_requires_10 1 1 1 1
+goal encrypt message_requires_11 1 1 1 1
+goal encrypt message_requires_2 1 1 1 1
+goal encrypt message_requires_3 1 1 1 1
+goal encrypt message_requires_4 1 1 1 1
+goal encrypt message_requires_5 1 1 1 1
+goal encrypt message_requires_6 1 1 1 1
+goal encrypt message_requires_7 1 1 1 1
+goal encrypt message_requires_8 1 1 1 1
+goal encrypt message_requires_9 1 1 1 1
+goal encrypt message_wp_typed_requires 1 1 1 1
+goal encrypt message_wp_typed_requires_2 1 1 1 1
+goal encrypt message_wp_typed_requires_3 1 1 1 1
+goal encrypt zero_bytes_requires_5 1 1 1 1
+goal encrypt zero_bytes_requires_6 1 1 1 1
+goal exponents exponents_assert_rte_initialization 1 1 1 1
+goal exponents exponents_assert_rte_initialization_10 1 1 1 1
+goal exponents exponents_assert_rte_initialization_11 1 1 1 1
+goal exponents exponents_assert_rte_initialization_12 1 1 1 1
+goal exponents exponents_assert_rte_initialization_13 1 1 1 1
+goal exponents exponents_assert_rte_initialization_14 1 1 1 1
+goal exponents exponents_assert_rte_initialization_2 1 1 1 1
+goal exponents exponents_assert_rte_initialization_3 1 1 1 1
+goal exponents exponents_assert_rte_initialization_4 1 1 1 1
+goal exponents exponents_assert_rte_initialization_5 1 1 1 1
+goal exponents exponents_assert_rte_initialization_6 1 1 1 1
+goal exponents exponents_assert_rte_initialization_7 1 1 1 1
+goal exponents exponents_assert_rte_initialization_8 1 1 1 1
+goal exponents exponents_assert_rte_initialization_9 1 1 1 1
+goal exponents exponents_assert_rte_mem_access 1 1 1 1
+goal exponents exponents_assert_rte_mem_access_2 1 1 1 1
+goal exponents exponents_assert_rte_mem_access_3 1 1 1 1
+goal exponents exponents_assert_rte_mem_access_4 1 1 1 1
+goal exponents exponents_assert_rte_shift 1 1 1 1
+goal exponents exponents_assert_rte_signed_overflow 1 1 1 1
+goal exponents exponents_assigns 9 9 9 9
+goal exponents exponents_ensures 1 1 1 1
+goal exponents exponents_ensures_2 1 1 1 1
+goal exponents exponents_loop_assigns 3 3 3 3
+goal exponents exponents_loop_assigns_2 1 1 1 1
+goal exponents exponents_loop_invariant 2 2 2 2
+goal exponents exponents_loop_invariant_2 2 2 2 2
+goal exponents exponents_loop_invariant_3 2 2 2 2
+goal exponents exponents_loop_invariant_4 2 2 2 2
+goal exponents exponents_loop_invariant_5 2 2 2 2
+goal exponents exponents_loop_invariant_6 2 2 2 2
+goal exponents exponents_loop_invariant_7 2 2 2 2
+goal exponents exponents_loop_invariant_8 2 2 2 2
+goal exponents exponents_loop_variant 2 2 2 2
+goal exponents exponents_loop_variant_2 2 2 2 2
+goal exponents nibble_requires 1 1 1 1
+goal fold ch_isub_requires_10 1 1 1 1
+goal fold ch_isub_requires_6 1 1 1 1
+goal fold ch_isub_requires_7 1 1 1 1
+goal fold ch_isub_requires_8 1 1 1 1
+goal fold ch_isub_requires_9 1 1 1 1
+goal fold ch_lt_requires_5 1 1 1 1
+goal fold ch_lt_requires_6 1 1 1 1
+goal fold ch_lt_requires_7 1 1 1 1
+goal fold ch_lt_requires_8 1 1 1 1
+goal fold ch_norm_requires 1 1 1 1
+goal fold ch_norm_requires_10 1 1 1 1
+goal fold ch_norm_requires_2 1 1 1 1
+goal fold ch_norm_requires_3 1 1 1 1
+goal fold ch_norm_requires_4 1 1 1 1
+goal fold ch_norm_requires_5 1 1 1 1
+goal fold ch_norm_requires_6 1 1 1 1
+goal fold ch_norm_requires_7 1 1 1 1
+goal fold ch_norm_requires_8 1 1 1 1
+goal fold ch_norm_requires_9 1 1 1 1
+goal fold ch_norm_wp_typed_requires 1 1 1 1
+goal fold ch_norm_wp_typed_requires_2 1 1 1 1
+goal fold ch_norm_wp_typed_requires_3 1 1 1 1
+goal fold ch_select_requires_5 1 1 1 1
+goal fold ch_select_requires_6 1 1 1 1
+goal fold ch_select_requires_7 1 1 1 1
+goal fold ch_select_requires_8 1 1 1 1
+goal fold erase_num_requires_5 1 1 1 1
+goal fold erase_num_requires_6 1 1 1 1
+goal fold fold_assigns 12 12 12 12
+goal fold fold_ensures 1 1 1 1
+goal hash ch_shake_requires 1 1 1 1
+goal hash ch_shake_requires_2 1 1 1 1
+goal hash ch_shake_requires_3 1 1 1 1
+goal hash ch_shake_requires_4 1 1 1 1
+goal hash clear_bytes_requires_2 1 1 1 1
+goal hash copy_bytes_requires_10 1 1 1 1
+goal hash copy_bytes_requires_11 1 1 1 1
+goal hash copy_bytes_requires_12 1 1 1 1
+goal hash copy_bytes_requires_13 1 1 1 1
+goal hash copy_bytes_requires_14 1 1 1 1
+goal hash copy_bytes_requires_15 1 1 1 1
+goal hash copy_bytes_requires_16 1 1 1 1
+goal hash copy_bytes_requires_17 1 1 1 1
+goal hash copy_bytes_requires_18 1 1 1 1
+goal hash copy_bytes_requires_19 1 1 1 1
+goal hash copy_bytes_requires_20 1 1 1 1
+goal hash copy_bytes_requires_21 1 1 1 1
+goal hash copy_bytes_requires_22 1 1 1 1
+goal hash copy_bytes_requires_23 1 1 1 1
+goal hash copy_bytes_requires_24 1 1 1 1
+goal hash copy_bytes_requires_25 1 1 1 1
+goal hash copy_bytes_requires_26 1 1 1 1
+goal hash copy_bytes_requires_27 1 1 1 1
+goal hash copy_bytes_requires_28 1 1 1 1
+goal hash copy_bytes_requires_8 1 1 1 1
+goal hash copy_bytes_requires_9 1 1 1 1
+goal hash hash_assert_rte_index_bound 1 1 1 1
+goal hash hash_assert_rte_index_bound_2 1 1 1 1
+goal hash hash_assert_rte_index_bound_3 1 1 1 1
+goal hash hash_assert_rte_initialization 1 1 1 1
+goal hash hash_assert_rte_initialization_10 1 1 1 1
+goal hash hash_assert_rte_initialization_11 1 1 1 1
+goal hash hash_assert_rte_initialization_12 1 1 1 1
+goal hash hash_assert_rte_initialization_13 1 1 1 1
+goal hash hash_assert_rte_initialization_14 1 1 1 1
+goal hash hash_assert_rte_initialization_15 1 1 1 1
+goal hash hash_assert_rte_initialization_16 1 1 1 1
+goal hash hash_assert_rte_initialization_2 1 1 1 1
+goal hash hash_assert_rte_initialization_3 1 1 1 1
+goal hash hash_assert_rte_initialization_4 1 1 1 1
+goal hash hash_assert_rte_initialization_5 1 1 1 1
+goal hash hash_assert_rte_initialization_6 1 1 1 1
+goal hash hash_assert_rte_initialization_7 1 1 1 1
+goal hash hash_assert_rte_initialization_8 1 1 1 1
+goal hash hash_assert_rte_initialization_9 1 1 1 1
+goal hash hash_assert_rte_mem_access 1 1 1 1
+goal hash hash_assert_rte_mem_access_2 1 1 1 1
+goal hash hash_assert_rte_mem_access_3 1 1 1 1
+goal hash hash_assert_rte_mem_access_4 1 1 1 1
+goal hash hash_assert_rte_mem_access_5 1 1 1 1
+goal hash hash_assert_rte_mem_access_6 1 1 1 1
+goal hash hash_assigns 32 32 32 32
+goal hash hash_ensures 1 1 1 1
+goal hash hash_ensures_2 1 1 1 1
+goal initialized_copy initialized_copy_assert_rte_index_bound 1 1 1 1
+goal initialized_copy initialized_copy_assert_rte_index_bound_2 1 1 1 1
+goal initialized_copy initialized_copy_assert_rte_initialization 1 1 1 1
+goal initialized_copy initialized_copy_assert_rte_initialization_2 1 1 1 1
+goal initialized_copy initialized_copy_assert_rte_initialization_3 1 1 1 1
+goal initialized_copy initialized_copy_assert_rte_initialization_4 1 1 1 1
+goal initialized_copy initialized_copy_assert_rte_mem_access 1 1 1 1
+goal initialized_copy initialized_copy_assert_rte_mem_access_2 1 1 1 1
+goal initialized_copy initialized_copy_assigns 2 2 2 2
+goal initialized_copy initialized_copy_ensures 1 1 1 1
+goal initialized_copy initialized_copy_ensures_2 1 1 1 1
+goal initialized_copy initialized_copy_loop_assigns 2 2 2 2
+goal initialized_copy initialized_copy_loop_invariant 2 2 2 2
+goal initialized_copy initialized_copy_loop_invariant_2 2 2 2 2
+goal initialized_copy initialized_copy_loop_invariant_3 2 2 2 2
+goal initialized_copy initialized_copy_loop_invariant_4 2 2 2 2
+goal initialized_copy initialized_copy_loop_variant 2 2 2 2
+goal initialized_pair initialized_copy_requires 1 1 1 1
+goal initialized_pair initialized_copy_requires_2 1 1 1 1
+goal initialized_pair initialized_copy_requires_3 1 1 1 1
+goal initialized_pair initialized_copy_requires_4 1 1 1 1
+goal initialized_pair initialized_copy_requires_5 1 1 1 1
+goal initialized_pair initialized_copy_requires_6 1 1 1 1
+goal initialized_pair initialized_copy_requires_7 1 1 1 1
+goal initialized_pair initialized_copy_requires_8 1 1 1 1
+goal initialized_pair initialized_pair_assigns 4 4 4 4
+goal initialized_pair initialized_pair_ensures 1 1 1 1
+goal initialized_pair initialized_pair_ensures_2 1 1 1 1
+goal initialized_pair initialized_pair_ensures_3 1 1 1 1
+goal initialized_pair initialized_pair_ensures_4 1 1 1 1
+goal lemmas lemma_bitand 1 1 1 1
+goal lemmas lemma_masked 1 1 1 1
+goal message append_requires 1 1 1 1
+goal message append_requires_10 1 1 1 1
+goal message append_requires_2 1 1 1 1
+goal message append_requires_3 1 1 1 1
+goal message append_requires_4 1 1 1 1
+goal message append_requires_5 1 1 1 1
+goal message append_requires_6 1 1 1 1
+goal message append_requires_7 1 1 1 1
+goal message append_requires_8 1 1 1 1
+goal message append_requires_9 1 1 1 1
+goal message append_wp_typed_requires 1 1 1 1
+goal message append_wp_typed_requires_2 1 1 1 1
+goal message append_wp_typed_requires_3 1 1 1 1
+goal message message_assert_rte_initialization 1 1 1 1
+goal message message_assert_rte_initialization_2 1 1 1 1
+goal message message_assert_rte_initialization_3 1 1 1 1
+goal message message_assert_rte_initialization_4 1 1 1 1
+goal message message_assert_rte_initialization_5 1 1 1 1
+goal message message_assert_rte_initialization_6 1 1 1 1
+goal message message_assert_rte_initialization_7 1 1 1 1
+goal message message_assert_rte_mem_access 1 1 1 1
+goal message message_assert_rte_mem_access_2 1 1 1 1
+goal message message_assert_rte_mem_access_3 1 1 1 1
+goal message message_assert_rte_mem_access_4 1 1 1 1
+goal message message_assigns 8 8 8 8
+goal message message_ensures 1 1 1 1
+goal message write_segment_requires_17 1 1 1 1
+goal message write_segment_requires_18 1 1 1 1
+goal message write_segment_requires_19 1 1 1 1
+goal message write_segment_requires_20 1 1 1 1
+goal message write_segment_requires_21 1 1 1 1
+goal message write_segment_requires_22 1 1 1 1
+goal message write_segment_requires_23 1 1 1 1
+goal message write_segment_requires_24 1 1 1 1
+goal message zero_bytes_requires_3 1 1 1 1
+goal message zero_bytes_requires_4 1 1 1 1
+goal pop ch_iadd_requires 1 1 1 1
+goal pop ch_iadd_requires_2 1 1 1 1
+goal pop ch_iadd_requires_3 1 1 1 1
+goal pop ch_iadd_requires_4 1 1 1 1
+goal pop ch_iadd_requires_5 1 1 1 1
+goal pop ch_isub_requires 1 1 1 1
+goal pop ch_isub_requires_2 1 1 1 1
+goal pop ch_isub_requires_3 1 1 1 1
+goal pop ch_isub_requires_4 1 1 1 1
+goal pop ch_isub_requires_5 1 1 1 1
+goal pop ch_lt_requires 1 1 1 1
+goal pop ch_lt_requires_2 1 1 1 1
+goal pop ch_lt_requires_3 1 1 1 1
+goal pop ch_lt_requires_4 1 1 1 1
+goal pop ch_select_requires 1 1 1 1
+goal pop ch_select_requires_2 1 1 1 1
+goal pop ch_select_requires_3 1 1 1 1
+goal pop ch_select_requires_4 1 1 1 1
+goal pop ch_set_requires_2 1 1 1 1
+goal pop erase_num_requires 1 1 1 1
+goal pop erase_num_requires_2 1 1 1 1
+goal pop erase_num_requires_3 1 1 1 1
+goal pop erase_num_requires_4 1 1 1 1
+goal pop initialized_copy_requires_10 1 1 1 1
+goal pop initialized_copy_requires_11 1 1 1 1
+goal pop initialized_copy_requires_12 1 1 1 1
+goal pop initialized_copy_requires_9 1 1 1 1
+goal pop pop_assert_rte_initialization 1 1 1 1
+goal pop pop_assert_rte_initialization_10 1 1 1 1
+goal pop pop_assert_rte_initialization_11 1 1 1 1
+goal pop pop_assert_rte_initialization_12 1 1 1 1
+goal pop pop_assert_rte_initialization_13 1 1 1 1
+goal pop pop_assert_rte_initialization_14 1 1 1 1
+goal pop pop_assert_rte_initialization_2 1 1 1 1
+goal pop pop_assert_rte_initialization_3 1 1 1 1
+goal pop pop_assert_rte_initialization_4 1 1 1 1
+goal pop pop_assert_rte_initialization_5 1 1 1 1
+goal pop pop_assert_rte_initialization_6 1 1 1 1
+goal pop pop_assert_rte_initialization_7 1 1 1 1
+goal pop pop_assert_rte_initialization_8 1 1 1 1
+goal pop pop_assert_rte_initialization_9 1 1 1 1
+goal pop pop_assert_rte_mem_access 1 1 1 1
+goal pop pop_assert_rte_mem_access_2 1 1 1 1
+goal pop pop_assert_rte_shift 1 1 1 1
+goal pop pop_assigns 22 22 22 22
+goal pop pop_ensures 1 1 1 1
+goal pop pop_ensures_2 1 1 1 1
+goal pop pop_loop_assigns 4 4 4 4
+goal pop pop_loop_assigns_2 3 3 3 3
+goal pop pop_loop_invariant 2 2 2 2
+goal pop pop_loop_invariant_2 2 2 2 2
+goal pop pop_loop_invariant_3 2 2 2 2
+goal pop pop_loop_invariant_4 2 2 2 2
+goal pop pop_loop_invariant_5 2 2 2 2
+goal pop pop_loop_invariant_6 2 2 2 2
+goal pop pop_loop_invariant_7 2 2 2 2
+goal pop pop_loop_invariant_8 2 2 2 2
+goal pop pop_loop_invariant_9 2 2 2 2
+goal pop pop_loop_variant 2 2 2 2
+goal pop pop_loop_variant_2 2 2 2 2
+goal sub_words sub_words_assert_rte_index_bound 1 1 1 1
+goal sub_words sub_words_assert_rte_index_bound_2 1 1 1 1
+goal sub_words sub_words_assert_rte_index_bound_3 1 1 1 1
+goal sub_words sub_words_assert_rte_initialization 1 1 1 1
+goal sub_words sub_words_assert_rte_initialization_10 1 1 1 1
+goal sub_words sub_words_assert_rte_initialization_2 1 1 1 1
+goal sub_words sub_words_assert_rte_initialization_3 1 1 1 1
+goal sub_words sub_words_assert_rte_initialization_4 1 1 1 1
+goal sub_words sub_words_assert_rte_initialization_5 1 1 1 1
+goal sub_words sub_words_assert_rte_initialization_6 1 1 1 1
+goal sub_words sub_words_assert_rte_initialization_7 1 1 1 1
+goal sub_words sub_words_assert_rte_initialization_8 1 1 1 1
+goal sub_words sub_words_assert_rte_initialization_9 1 1 1 1
+goal sub_words sub_words_assert_rte_mem_access 1 1 1 1
+goal sub_words sub_words_assert_rte_mem_access_2 1 1 1 1
+goal sub_words sub_words_assert_rte_mem_access_3 1 1 1 1
+goal sub_words sub_words_assigns 3 3 3 3
+goal sub_words sub_words_ensures 1 1 1 1
+goal sub_words sub_words_loop_assigns 2 2 2 2
+goal sub_words sub_words_loop_invariant 2 2 2 2
+goal sub_words sub_words_loop_invariant_2 2 2 2 2
+goal sub_words sub_words_loop_invariant_3 2 2 2 2
+goal sub_words sub_words_loop_invariant_4 2 2 2 2
+goal sub_words sub_words_loop_invariant_5 2 2 2 2
+goal sub_words sub_words_loop_invariant_6 2 2 2 2
+goal sub_words sub_words_loop_variant 2 2 2 2
+goal translate ch_iadd_requires_10 1 1 1 1
+goal translate ch_iadd_requires_11 1 1 1 1
+goal translate ch_iadd_requires_12 1 1 1 1
+goal translate ch_iadd_requires_13 1 1 1 1
+goal translate ch_iadd_requires_14 1 1 1 1
+goal translate ch_iadd_requires_15 1 1 1 1
+goal translate ch_iadd_requires_6 1 1 1 1
+goal translate ch_iadd_requires_7 1 1 1 1
+goal translate ch_iadd_requires_8 1 1 1 1
+goal translate ch_iadd_requires_9 1 1 1 1
+goal translate ch_isub_requires_11 1 1 1 1
+goal translate ch_isub_requires_12 1 1 1 1
+goal translate ch_isub_requires_13 1 1 1 1
+goal translate ch_isub_requires_14 1 1 1 1
+goal translate ch_isub_requires_15 1 1 1 1
+goal translate ch_isub_requires_16 1 1 1 1
+goal translate ch_isub_requires_17 1 1 1 1
+goal translate ch_isub_requires_18 1 1 1 1
+goal translate ch_isub_requires_19 1 1 1 1
+goal translate ch_isub_requires_20 1 1 1 1
+goal translate ch_lt_requires_10 1 1 1 1
+goal translate ch_lt_requires_11 1 1 1 1
+goal translate ch_lt_requires_12 1 1 1 1
+goal translate ch_lt_requires_13 1 1 1 1
+goal translate ch_lt_requires_14 1 1 1 1
+goal translate ch_lt_requires_15 1 1 1 1
+goal translate ch_lt_requires_16 1 1 1 1
+goal translate ch_lt_requires_9 1 1 1 1
+goal translate ch_select_requires_10 1 1 1 1
+goal translate ch_select_requires_11 1 1 1 1
+goal translate ch_select_requires_12 1 1 1 1
+goal translate ch_select_requires_13 1 1 1 1
+goal translate ch_select_requires_14 1 1 1 1
+goal translate ch_select_requires_15 1 1 1 1
+goal translate ch_select_requires_16 1 1 1 1
+goal translate ch_select_requires_9 1 1 1 1
+goal translate erase_num_requires_10 1 1 1 1
+goal translate erase_num_requires_7 1 1 1 1
+goal translate erase_num_requires_8 1 1 1 1
+goal translate erase_num_requires_9 1 1 1 1
+goal translate initialized_copy_requires_13 1 1 1 1
+goal translate initialized_copy_requires_14 1 1 1 1
+goal translate initialized_copy_requires_15 1 1 1 1
+goal translate initialized_copy_requires_16 1 1 1 1
+goal translate translate_assert_rte_initialization 1 1 1 1
+goal translate translate_assigns 26 26 26 26
+goal translate translate_ensures 1 1 1 1
+goal unpack ch_mont_requires_12 1 1 1 1
+goal unpack ch_mont_requires_13 1 1 1 1
+goal unpack ch_mont_requires_14 1 1 1 1
+goal unpack ch_mont_requires_15 1 1 1 1
+goal unpack ch_mont_requires_16 1 1 1 1
+goal unpack ch_mont_requires_17 1 1 1 1
+goal unpack ch_mont_requires_18 1 1 1 1
+goal unpack ch_mont_requires_19 1 1 1 1
+goal unpack ch_mont_requires_20 1 1 1 1
+goal unpack ch_mont_requires_21 1 1 1 1
+goal unpack ch_mont_requires_22 1 1 1 1
+goal unpack ch_mont_wp_typed_requires_4 1 1 1 1
+goal unpack ch_mont_wp_typed_requires_5 1 1 1 1
+goal unpack ch_mont_wp_typed_requires_6 1 1 1 1
+goal unpack ch_valid_requires 1 1 1 1
+goal unpack ch_valid_requires_2 1 1 1 1
+goal unpack ch_valid_requires_3 1 1 1 1
+goal unpack ch_valid_requires_context_ready 1 1 1 1
+goal unpack ch_valid_requires_init_0 1 1 1 1
+goal unpack ch_valid_requires_init_1 1 1 1 1
+goal unpack ch_valid_requires_init_10 1 1 1 1
+goal unpack ch_valid_requires_init_11 1 1 1 1
+goal unpack ch_valid_requires_init_12 1 1 1 1
+goal unpack ch_valid_requires_init_13 1 1 1 1
+goal unpack ch_valid_requires_init_14 1 1 1 1
+goal unpack ch_valid_requires_init_15 1 1 1 1
+goal unpack ch_valid_requires_init_2 1 1 1 1
+goal unpack ch_valid_requires_init_3 1 1 1 1
+goal unpack ch_valid_requires_init_4 1 1 1 1
+goal unpack ch_valid_requires_init_5 1 1 1 1
+goal unpack ch_valid_requires_init_6 1 1 1 1
+goal unpack ch_valid_requires_init_7 1 1 1 1
+goal unpack ch_valid_requires_init_8 1 1 1 1
+goal unpack ch_valid_requires_init_9 1 1 1 1
+goal unpack ch_valid_wp_typed_requires 1 1 1 1
+goal unpack ch_valid_wp_typed_requires_2 1 1 1 1
+goal unpack copy_bytes_requires_29 1 1 1 1
+goal unpack copy_bytes_requires_30 1 1 1 1
+goal unpack copy_bytes_requires_31 1 1 1 1
+goal unpack copy_bytes_requires_32 1 1 1 1
+goal unpack copy_bytes_requires_33 1 1 1 1
+goal unpack copy_bytes_requires_34 1 1 1 1
+goal unpack copy_bytes_requires_35 1 1 1 1
+goal unpack pop_requires 1 1 1 1
+goal unpack pop_requires_10 1 1 1 1
+goal unpack pop_requires_11 1 1 1 1
+goal unpack pop_requires_12 1 1 1 1
+goal unpack pop_requires_13 1 1 1 1
+goal unpack pop_requires_14 1 1 1 1
+goal unpack pop_requires_15 1 1 1 1
+goal unpack pop_requires_16 1 1 1 1
+goal unpack pop_requires_17 1 1 1 1
+goal unpack pop_requires_18 1 1 1 1
+goal unpack pop_requires_19 1 1 1 1
+goal unpack pop_requires_2 1 1 1 1
+goal unpack pop_requires_20 1 1 1 1
+goal unpack pop_requires_21 1 1 1 1
+goal unpack pop_requires_3 1 1 1 1
+goal unpack pop_requires_4 1 1 1 1
+goal unpack pop_requires_5 1 1 1 1
+goal unpack pop_requires_6 1 1 1 1
+goal unpack pop_requires_7 1 1 1 1
+goal unpack pop_requires_8 1 1 1 1
+goal unpack pop_requires_9 1 1 1 1
+goal unpack pop_wp_typed_requires 1 1 1 1
+goal unpack pop_wp_typed_requires_2 1 1 1 1
+goal unpack pop_wp_typed_requires_3 1 1 1 1
+goal unpack pop_wp_typed_requires_4 1 1 1 1
+goal unpack pop_wp_typed_requires_5 1 1 1 1
+goal unpack pop_wp_typed_requires_6 1 1 1 1
+goal unpack pop_wp_typed_requires_7 1 1 1 1
+goal unpack pop_wp_typed_requires_8 1 1 1 1
+goal unpack pop_wp_typed_requires_9 1 1 1 1
+goal unpack unpack_assert 1 1 1 1
+goal unpack unpack_assert_rte_index_bound 1 1 1 1
+goal unpack unpack_assert_rte_index_bound_2 1 1 1 1
+goal unpack unpack_assert_rte_initialization 1 1 1 1
+goal unpack unpack_assert_rte_initialization_10 1 1 1 1
+goal unpack unpack_assert_rte_initialization_11 1 1 1 1
+goal unpack unpack_assert_rte_initialization_12 1 1 1 1
+goal unpack unpack_assert_rte_initialization_13 1 1 1 1
+goal unpack unpack_assert_rte_initialization_14 1 1 1 1
+goal unpack unpack_assert_rte_initialization_15 1 1 1 1
+goal unpack unpack_assert_rte_initialization_16 1 1 1 1
+goal unpack unpack_assert_rte_initialization_17 1 1 1 1
+goal unpack unpack_assert_rte_initialization_18 1 1 1 1
+goal unpack unpack_assert_rte_initialization_19 1 1 1 1
+goal unpack unpack_assert_rte_initialization_2 1 1 1 1
+goal unpack unpack_assert_rte_initialization_20 1 1 1 1
+goal unpack unpack_assert_rte_initialization_3 1 1 1 1
+goal unpack unpack_assert_rte_initialization_4 1 1 1 1
+goal unpack unpack_assert_rte_initialization_5 1 1 1 1
+goal unpack unpack_assert_rte_initialization_6 1 1 1 1
+goal unpack unpack_assert_rte_initialization_7 1 1 1 1
+goal unpack unpack_assert_rte_initialization_8 1 1 1 1
+goal unpack unpack_assert_rte_initialization_9 1 1 1 1
+goal unpack unpack_assert_rte_mem_access 1 1 1 1
+goal unpack unpack_assert_rte_mem_access_2 1 1 1 1
+goal unpack unpack_assert_rte_mem_access_3 1 1 1 1
+goal unpack unpack_assert_rte_mem_access_4 1 1 1 1
+goal unpack unpack_assert_rte_shift 1 1 1 1
+goal unpack unpack_assigns 27 27 27 27
+goal unpack unpack_ensures 1 1 1 1
+goal unpack unpack_ensures_2 1 1 1 1
+goal unpack unpack_ensures_3 1 1 1 1
+goal unpack unpack_ensures_4 1 1 1 1
+goal unpack unpack_loop_assigns 1 1 1 1
+goal unpack unpack_loop_invariant 2 2 2 2
+goal unpack unpack_loop_invariant_2 2 2 2 2
+goal unpack unpack_loop_invariant_3 2 2 2 2
+goal unpack unpack_loop_variant 2 2 2 2
+goal write_segment write_segment_assert_rte_index_bound 1 1 1 1
+goal write_segment write_segment_assert_rte_initialization 1 1 1 1
+goal write_segment write_segment_assert_rte_initialization_2 1 1 1 1
+goal write_segment write_segment_assert_rte_initialization_3 1 1 1 1
+goal write_segment write_segment_assert_rte_initialization_4 1 1 1 1
+goal write_segment write_segment_assert_rte_initialization_5 1 1 1 1
+goal write_segment write_segment_assert_rte_initialization_6 1 1 1 1
+goal write_segment write_segment_assert_rte_initialization_7 1 1 1 1
+goal write_segment write_segment_assert_rte_initialization_8 1 1 1 1
+goal write_segment write_segment_assert_rte_mem_access 1 1 1 1
+goal write_segment write_segment_assert_rte_mem_access_2 1 1 1 1
+goal write_segment write_segment_assert_rte_mem_access_3 1 1 1 1
+goal write_segment write_segment_assert_rte_shift 1 1 1 1
+goal write_segment write_segment_assigns 2 2 2 2
+goal write_segment write_segment_ensures 1 1 1 1
+goal write_segment write_segment_ensures_combined 1 1 1 1
+goal write_segment write_segment_loop_assigns 4 4 4 4
+goal write_segment write_segment_loop_invariant 2 2 2 2
+goal write_segment write_segment_loop_invariant_2 2 2 2 2
+goal write_segment write_segment_loop_invariant_3 2 2 2 2
+goal write_segment write_segment_loop_invariant_4 2 2 2 2
+goal write_segment write_segment_loop_invariant_5 2 2 2 2
+goal write_segment write_segment_loop_invariant_written 2 2 2 2
+goal write_segment write_segment_loop_variant 2 2 2 2
+goal zero_bytes zero_bytes_assert_rte_initialization 1 1 1 1
+goal zero_bytes zero_bytes_assert_rte_initialization_2 1 1 1 1
+goal zero_bytes zero_bytes_assert_rte_initialization_3 1 1 1 1
+goal zero_bytes zero_bytes_assert_rte_mem_access 1 1 1 1
+goal zero_bytes zero_bytes_assigns 2 2 2 2
+goal zero_bytes zero_bytes_ensures 1 1 1 1
+goal zero_bytes zero_bytes_ensures_2 1 1 1 1
+goal zero_bytes zero_bytes_loop_assigns 3 3 3 3
+goal zero_bytes zero_bytes_loop_invariant 2 2 2 2
+goal zero_bytes zero_bytes_loop_invariant_2 2 2 2 2
+goal zero_bytes zero_bytes_loop_invariant_3 2 2 2 2
+goal zero_bytes zero_bytes_loop_invariant_4 2 2 2 2
+goal zero_bytes zero_bytes_loop_variant 2 2 2 2
+CBMC LP64 compare 60 187fb6c830fac5f5f44775c61b8d9963db5d53cdd03f3f9baa4a83b8b44ac1e1
+CBMC LP64 digits 13 efd4bb1917556198d1b7ded9cbe75e812a246fad67316bb719ef5368c16939cc
+CBMC LP64-small compare 60 187fb6c830fac5f5f44775c61b8d9963db5d53cdd03f3f9baa4a83b8b44ac1e1
+CBMC LP64-small digits 13 efd4bb1917556198d1b7ded9cbe75e812a246fad67316bb719ef5368c16939cc
+CBMC ILP32 compare 60 c654fe9224bde78f3ee88a4152d5f278c177be2b37f3938c7fada26991b200a8
+CBMC ILP32 digits 13 ed08dbb520705e5df099f350694b84cafaa57d484af3b5e4e451d8cbff1a94b8
+CBMC int16 compare 60 187fb6c830fac5f5f44775c61b8d9963db5d53cdd03f3f9baa4a83b8b44ac1e1
+CBMC int16 digits 13 47bf2f844e515703ba7346c69cb595010d519ef5b2d1e0857530a78450153162
+CBMC rejected altered compare
+CBMC rejected altered digits

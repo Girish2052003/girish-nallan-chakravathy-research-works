@@ -1,0 +1,146 @@
+#define ch_clear unused_clear_declaration
+#include "internal.h"
+#undef ch_clear
+@@TYPE@@
+
+/*@ axiomatic Trial {
+      logic integer ready;
+      logic integer dimension;
+      logic integer public_width;
+      logic integer secret_width;
+      logic integer response(integer row);
+      logic integer raw(integer row,integer j);
+      logic integer digit(integer row,integer j);
+      logic integer limb(integer row,integer j);
+      logic integer encoded(integer row,integer j);
+      logic integer action(integer row);
+      logic integer trivial(integer row);
+    } */
+
+/*@ predicate invoked(integer n,integer k) =
+        ready!=0 && n==public_width && k==secret_width;
+    predicate candidate(integer r) = action(r)!=0 && trivial(r)==0;
+    logic integer choice(integer i) =
+        i>0 && action(0)!=0 && trivial(0)==0 ? 0 :
+        i>1 && action(1)!=0 && trivial(1)==0 ? 1 : 2;
+    predicate intact(integer i) =
+        i==0 || (action(0)!=0 && (i==1 || candidate(0) || action(1)!=0));
+    predicate status(integer n,integer k,integer result) =
+        !invoked(n,k) ? result==CH_INVALID :
+        response(0)==0 || response(1)==0 ? result==CH_RANDOM :
+        !intact(2) ? result==CH_INTERNAL :
+        choice(2)==2 ? result==CH_RETRY : result==CH_OK;
+    logic integer secret(integer row,integer j) =
+        (dimension & 1)!=0 && j==0 ? 15 & (unsigned char)raw(row,j) : (unsigned char)raw(row,j);
+    predicate selected{L}(unsigned char *p,unsigned char *s,integer row) =
+        (\forall integer j; 0<=j<public_width ==> p[j]==(row==2 ? 0 : (unsigned char)encoded(row,j))) &&
+        (\forall integer j; 0<=j<secret_width ==> s[j]==(row==2 ? 0 : secret(row,j)));
+    logic integer verdict(integer c,integer f) = c==0 ? CH_INTERNAL : f==0 ? CH_RETRY : CH_OK;
+    lemma gate_and: \forall integer x,y; (x==0 || x==1) && (y==0 || y==1) ==>
+         (x&y) == (x==1 ? y:0);
+    lemma gate_or: \forall integer x,y; (x==0 || x==1) && (y==0 || y==1) ==>
+         (x|y) == (x==1 ? 1:y);
+    lemma gate_result: \forall integer c,f; (c==0 || c==1) && (f==0 || f==1) ==>
+        CH_INTERNAL*(1-c) + CH_RETRY*(c & (1-f)) == verdict(c,f);
+*/
+
+unsigned cursor;
+/*@ requires 0 < n <= CH_SK_MAX;
+    requires \valid(out+(0..n-1));
+    requires cursor < 2;
+    requires \separated(out+(0..n-1), &cursor);
+    assigns cursor, out[0..n-1];
+    ensures cursor == \old(cursor) + 1;
+    ensures \result != 0 <==> response(\old(cursor))!=0;
+    ensures \result != 0 ==> (\forall integer j; 0 <= j < n ==>
+            out[j] == (unsigned char)raw(\old(cursor),j));
+*/
+int provider(void *s, unsigned char *out, size_t n);
+
+/*@ requires \valid(c);
+    requires 0<public_width<=CH_PK_MAX;
+    requires 0<secret_width<=CH_SK_MAX;
+    requires 0<dimension<=CH_MAX_N && 4*dimension<=8*secret_width;
+    assigns *c;
+    ensures \result != 0 <==> ready!=0;
+    ensures ready!=0 ==> c->sizes.pk_bytes==public_width &&
+                      c->sizes.sk_bytes==secret_width && c->n==dimension;
+*/
+int ch_init(ch_ctx *c,unsigned profile);
+/*@ requires \valid(p+(0..n-1));
+    assigns p[0..n-1];
+    ensures \forall integer j; 0<=j<n ==> p[j]==0;
+*/
+void ch_clear(unsigned char *p,size_t n);
+/*@ requires \valid(p);
+    requires n==sizeof(*p);
+    assigns *p;
+*/
+void wipe_work(key_work *p,size_t n);
+/*@ requires \valid(dst+(0..n-1));
+    requires dst != \null;
+    assigns dst[0..n-1];
+    ensures n==expected ==> (\forall integer j; 0<=j<n ==> dst[j]==0);
+    ensures n!=expected ==> (\forall integer j; 0<=j<n ==> dst[j]==\old(dst[j]));
+*/
+@@OUTPUT@@
+
+/*@ requires \valid_read(c) && \valid(e+(0..c->n-1)) && \valid_read(a+(0..n-1));
+    requires offset==0 && 4*c->n<=8*n;
+    requires 1<=cursor<=2 && n==secret_width;
+    requires \forall integer j; 0<=j<n ==> a[j]==secret(cursor-1,j);
+    assigns e[0..c->n-1];
+    ensures \forall integer j; 0<=j<c->n ==> e[j]==(signed char)digit(cursor-1,j);
+*/
+static void exponents(const ch_ctx *c,signed char *e,const unsigned char *a,size_t n,unsigned offset);
+/*@ requires \valid_read(c) && \valid(u) && \valid_read(e+(0..c->n-1));
+    requires 1<=cursor<=2;
+    requires \forall integer j; 0<=j<c->n ==> e[j]==(signed char)digit(cursor-1,j);
+    assigns *u;
+    ensures \result == (action(cursor-1)!=0 ? 1:0);
+    ensures \forall integer j; 0<=j< CH_LIMBS ==> u->v[j]==(ch_word)limb(cursor-1,j);
+*/
+static int base_action(const ch_ctx *c,ch_num *u,const signed char *e);
+/*@ requires \valid_read(a);
+    requires 1<=cursor<=2;
+    requires \forall integer j; 0<=j< CH_LIMBS ==> a->v[j]==(ch_word)limb(cursor-1,j);
+    assigns \nothing;
+    ensures \result == (trivial(cursor-1)!=0 ? 1:0);
+*/
+int ch_zero(const ch_num *a);
+/*@ requires \valid(out+(0..len-1)) && \valid_read(a);
+    requires 1<=cursor<=2;
+    requires \forall integer j; 0<=j< CH_LIMBS ==> a->v[j]==(ch_word)limb(cursor-1,j);
+    assigns out[0..len-1];
+    ensures \forall integer j; 0<=j<len ==> out[j]==(unsigned char)encoded(cursor-1,j);
+*/
+void ch_write(unsigned char *out,size_t len,const ch_num *a);
+@@PICK@@
+@@KEEP@@
+
+/*@ requires 0 < sk_len <= CH_SK_MAX;
+    requires 0 < pk_len <= CH_PK_MAX;
+    requires sk!=\null && pk!=\null;
+    requires \valid(sk+(0..sk_len-1)) && \valid(pk+(0..pk_len-1));
+    requires \separated(sk+(0..sk_len-1),pk+(0..pk_len-1),&cursor);
+    requires rng==provider && rng!=\null && cursor==0;
+    requires 0<public_width<=CH_PK_MAX;
+    requires 0<secret_width<=CH_SK_MAX;
+    requires 0<dimension<=CH_MAX_N && 4*dimension<=8*secret_width;
+    assigns pk[0..pk_len-1],sk[0..sk_len-1],cursor;
+    ensures exact: status(pk_len,sk_len,\result);
+    ensures reached: cursor>0 <==> invoked(pk_len,sk_len);
+    ensures random_iff: \result==CH_RANDOM <==> cursor>0 && response(cursor-1)==0;
+    ensures first_failure: \result==CH_RANDOM ==> 1<=cursor<=2 &&
+                         (cursor==1 || response(0)!=0);
+    ensures both_calls: \result!=CH_RANDOM && cursor>0 ==> cursor==2 &&
+                         response(0)!=0 && response(1)!=0;
+    ensures wrong_pk: (ready==0 || pk_len!=public_width) ==>
+           (\forall integer j; 0<=j<pk_len ==> pk[j]==\old(pk[j]));
+    ensures wrong_sk: (ready==0 || sk_len!=secret_width) ==>
+           (\forall integer j; 0<=j<sk_len ==> sk[j]==\old(sk[j]));
+    ensures pk_bytes: ready!=0 && pk_len==public_width ==>
+          (\forall integer j; 0<=j<pk_len ==> pk[j]==(\result==CH_OK ? (unsigned char)encoded(choice(2),j) : 0));
+    ensures sk_bytes: ready!=0 && sk_len==secret_width ==>
+          (\forall integer j; 0<=j<sk_len ==> sk[j]==(\result==CH_OK ? secret(choice(2),j) : 0));
+*/

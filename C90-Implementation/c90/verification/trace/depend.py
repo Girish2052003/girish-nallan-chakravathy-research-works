@@ -193,6 +193,11 @@ class Step:
             elif op in ('shl','shr','shrd','rol','sar'):
                 if a[-1] in ('0x1','1') and op!='rol':
                     assign(FLAGS,deps,source())
+                elif op=='shr' and args=='rdx,0x38' and f.unit=='tape':
+                    # The count is exactly 56 in 64 bits. ZF is defined by
+                    # the result. In particular OF is not defined here.
+                    assign(ZF,deps,source())
+                    assign(FLAGS&~ZF,0,tag(f,i,'shift-flags'))
                 else:
                     assign(FLAGS,0,tag(f,i,'shift-flags'))
             else:

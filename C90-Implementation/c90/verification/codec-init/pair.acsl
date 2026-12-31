@@ -1,0 +1,15 @@
+/*@ requires \valid(dst);
+    requires \valid_read(m);
+    requires \separated(dst,m);
+    requires \initialized(m->x.v+(0 .. CH_LIMBS-1));
+    requires \initialized(m->y.v+(0 .. CH_LIMBS-1));
+    assigns *dst;
+    ensures \initialized(dst->x.v+(0 .. CH_LIMBS-1));
+    ensures \initialized(dst->y.v+(0 .. CH_LIMBS-1));
+    ensures \forall integer k; 0 <= k < CH_LIMBS ==> dst->x.v[k] == m->x.v[k];
+    ensures \forall integer k; 0 <= k < CH_LIMBS ==> dst->y.v[k] == m->y.v[k]; */
+static void initialized_pair(pair *dst, const pair *m)
+{
+    initialized_copy(&dst->x,&m->x);
+    initialized_copy(&dst->y,&m->y);
+}

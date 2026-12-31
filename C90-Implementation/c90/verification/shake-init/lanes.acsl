@@ -1,0 +1,11 @@
+/*@ requires n % sizeof(lane) == 0;
+    requires \valid(p+(0 .. n/sizeof(lane)-1));
+    assigns p[0 .. n/sizeof(lane)-1]; */
+void wipe_lanes(lane *p, size_t n);
+
+/*@ requires n == sizeof(lane)*25;
+    requires v == 0;
+    requires \valid(a+(0 .. 24));
+    assigns a[0 .. 24];
+    ensures \initialized(a+(0 .. 24)); */
+void init_lanes(lane *a, int v, size_t n);

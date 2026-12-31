@@ -1,0 +1,30 @@
+6.11.0 (cbmc-6.11.0)
+gcc (goto-cc 6.11.0 (cbmc-6.11.0)) 14.2.0
+6.11.0 (cbmc-6.11.0)
+64 ch_clear ** 0 of 71 failed (1 iterations)
+  properties d6b9230f6e4b5954627a8dbd34fab743c9cd031608826e11f980e04c65c7d53a
+64 wipe ** 0 of 71 failed (1 iterations)
+  properties 80a10b17a3e6b126d0feb9fc208cbf5d783f8410bb5d42deffdae50f3aedd403
+[finish.overflow.1] line 20 arithmetic overflow on unsigned - in 0u - ok: FAILURE
+64 finish ** 0 of 56 failed (1 iterations)
+  properties c206df8cb947d7fb576f281318b0ee99bba9647221f947ca1ff50fd4eefca3d2
+[pick.overflow.1] line 18 arithmetic overflow on unsigned - in 0ul - (unsigned long int)(bit & 1u): FAILURE
+64 pick ** 0 of 75 failed (1 iterations)
+  properties 6285a25df2126acae564bc1b45d61a7b4da8ad27a32c5eba36cff04745d84772
+[keep.overflow.1] line 17 arithmetic overflow on unsigned - in 0ul - (unsigned long int)(bit & 1u): FAILURE
+64 keep ** 0 of 48 failed (1 iterations)
+  properties a5d84eca5d9dc9625baed765cd849776f46917bbe52e6843f9b512c7f4d6be77
+32 ch_clear ** 0 of 71 failed (1 iterations)
+  properties d6b9230f6e4b5954627a8dbd34fab743c9cd031608826e11f980e04c65c7d53a
+32 wipe ** 0 of 71 failed (1 iterations)
+  properties 80a10b17a3e6b126d0feb9fc208cbf5d783f8410bb5d42deffdae50f3aedd403
+[finish.overflow.1] line 20 arithmetic overflow on unsigned - in 0u - ok: FAILURE
+32 finish ** 0 of 56 failed (1 iterations)
+  properties c206df8cb947d7fb576f281318b0ee99bba9647221f947ca1ff50fd4eefca3d2
+[pick.overflow.1] line 18 arithmetic overflow on unsigned - in 0ul - (unsigned long int)(bit & 1u): FAILURE
+32 pick ** 0 of 75 failed (1 iterations)
+  properties 6285a25df2126acae564bc1b45d61a7b4da8ad27a32c5eba36cff04745d84772
+[keep.overflow.1] line 17 arithmetic overflow on unsigned - in 0ul - (unsigned long int)(bit & 1u): FAILURE
+32 keep ** 0 of 48 failed (1 iterations)
+  properties a5d84eca5d9dc9625baed765cd849776f46917bbe52e6843f9b512c7f4d6be77
+The nonzero store fails preservation as required.

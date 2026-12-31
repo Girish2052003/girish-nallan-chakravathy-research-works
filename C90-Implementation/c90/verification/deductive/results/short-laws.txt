@@ -1,0 +1,46 @@
+short laws x86_64 -DCH_SMALL
+annotated 304880cc0018370ff95f70b370521be8c3da00e8adc541cc2f654e04a16ff5b0
+selection e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+lemma_bitand 1 0 0 0 0 c007851820ede0171f211a7c08d2d91df0be80fedbeb3e028946959e67b72385
+lemma_bitor 1 0 0 0 0 937e1a42dae121c356ec97c73010921ab2e7e7a097095e395f929eff0dd036c6
+lemma_flip 1 0 0 0 0 58590c95267449405b95ec790dae93d36fd299455667c3385f9699e27a1e93f0
+lemma_masked 1 0 0 0 0 b96338b92b541ee962e49691fd34d9ca675b86d95b6bdcf3d9a28fb72803905d
+lemma_signed_0 1 0 0 0 0 551a741273a747c8bb64e35584cba4c68744b24ed2b68c477dca22f83218d5fa
+lemma_signed_1 1 0 0 0 0 cf150e719d40cf8fa457173f8405b5fed1f9d3a151419a8ba93ef506ca5dde6c
+lemma_signed_10 1 0 0 0 0 92cfb6930986c96152978c67857721bdf5c5fc0f84cc5bf93209f01f4bc37c77
+lemma_signed_11 1 0 0 0 0 acf72543eaf91751406943a9f2e39b8af961bf74af77fb5350c55676317e653d
+lemma_signed_12 1 0 0 0 0 23d38a3c69e09e882ad6d4a92a1cfe011b485c11298f170993d1d0715bdc653a
+lemma_signed_13 1 0 0 0 0 3cafb984ee7592fcb7ec15bac2e428a129c0bbb2edea5261f7fb8a15329c19e5
+lemma_signed_14 1 0 0 0 0 ec944b0deb876f7477cca6c76695e85ffe7e3d8f7b828119b78c3d6e3db25031
+lemma_signed_15 1 0 0 0 0 bc9bc4149cb758381954b179ec950f4bd076557ea3661f753827cf1db6d47dab
+lemma_signed_2 1 0 0 0 0 8184b285638f1cb7cbd623b1a0f0de2dd25446f57d95cd6716476d8bb4f393e4
+lemma_signed_3 1 0 0 0 0 9ce9cc8061351e225b036dccee9e3cba1dc9a10ea20a045e6fb21f106c6961f2
+lemma_signed_4 1 0 0 0 0 eb13b3b844e3e53ddb2294ae02ceacec1cb5608037b7ecee46e16fcaefdb5b9c
+lemma_signed_5 1 0 0 0 0 326d6d474778ab05cacd4672feaee35d2d2985a36b0626b3365d3a9acb7bf065
+lemma_signed_6 1 0 0 0 0 6216a71b48c94b064fb23f108efbf9dff906748414b8a80a72ec048a49507d71
+lemma_signed_7 1 0 0 0 0 9de212268e084a6e61f463d159e5760001f15061063e0b1319506d5ad0b14260
+lemma_signed_8 1 0 0 0 0 8f590682fd1aab038a0ccaa25878dc108bea7cc75e699085b01716ec226c8469
+lemma_signed_9 1 0 0 0 0 88f49bdd0ba90185e848bc931cbf5d4d028d598fa2c704ed6baf79a0be8a58a2
+lemma_zeroand 1 0 0 0 0 8f44540699cfa6e715b64da45701e6ddbfaace45dee1c3f6f428932df013f968
+total 21 0 0 0 0
+goal lemma_bitand lemma_bitand 1
+goal lemma_bitor lemma_bitor 1
+goal lemma_flip lemma_flip 1
+goal lemma_masked lemma_masked 1
+goal lemma_signed_0 lemma_signed_0 1
+goal lemma_signed_1 lemma_signed_1 1
+goal lemma_signed_10 lemma_signed_10 1
+goal lemma_signed_11 lemma_signed_11 1
+goal lemma_signed_12 lemma_signed_12 1
+goal lemma_signed_13 lemma_signed_13 1
+goal lemma_signed_14 lemma_signed_14 1
+goal lemma_signed_15 lemma_signed_15 1
+goal lemma_signed_2 lemma_signed_2 1
+goal lemma_signed_3 lemma_signed_3 1
+goal lemma_signed_4 lemma_signed_4 1
+goal lemma_signed_5 lemma_signed_5 1
+goal lemma_signed_6 lemma_signed_6 1
+goal lemma_signed_7 lemma_signed_7 1
+goal lemma_signed_8 lemma_signed_8 1
+goal lemma_signed_9 lemma_signed_9 1
+goal lemma_zeroand lemma_zeroand 1

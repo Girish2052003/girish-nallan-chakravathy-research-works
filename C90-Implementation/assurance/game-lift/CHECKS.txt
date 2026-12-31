@@ -1,0 +1,219 @@
+EasyCrypt lazy oracle, conditioning and fixed pools with Z3 4.12.6
+e5a90118031fc133f5501254b2b77f7b1b6581632fee0040e75906a7b281b7e7  ../easycrypt/Chord.ec
+07014a93a516ca43fe7d9a8896b686d3848181ae302ce6e0516e14f3a83b66a7  ../easycrypt/TwoStage.ec
+df0e03eae75a38c6ca1f5469a8f3b0666c57438e03ff54c516bd306545da0dd5  ../easycrypt/Failure.ec
+f1515af551945d31e2a571bd38d40d2cce57f27d5de5d5cb83e0e43a34bd37a4  Advantage.ec
+ed3ee44cc2653326463d7cc6affa8961ac46703f70a6ce67f33173f125e3a3c2  Bound.ec
+aaf7991971fa875c63ed7789ca9c2b8d35422a9731c7deaec20488754e5d1132  Bridge.ec
+3eef11b584dc10756caa4cccc989daf681fc2b2bf4024834bb5eafd22ca1500d  Callback.ec
+1cff9214b86844902319d9f513559deb13669d2783fff1f76e7b977f8330f8b3  Combined.ec
+965f8854c5598089920488ec45fef0b434053914d34ce4669bfead68dc3e7653  Condition.ec
+4843bbf3ad075051ac2b2ffbd52afd78618a3e6b48ca10984974ff4d908b9127  Cursor.ec
+b4a92ff08380e8affa9268d695efa1babcbf6984f24f3a96d12d4853734136f0  Decision.ec
+d90b8b2f8d2252a692fe3688acaf766c8ebf76cf5e495daed100b8ed34cb50ee  Delay.ec
+f5effa0ee2cea7e350765ca9443a78002a4bbf114c68ec88077101f3c0aa4ff3  DigitLaw.ec
+6f4606e7c9a9551e6e4932aa0a95cc3b093ca8271a2a61818c2f0a946a0f7c23  Early.ec
+8c41de265e22ea8ab925377698f5c26dc863556df1feff8b803dc00d7a1cd159  Entropy.ec
+f95a2a926618ccf45026888413d4df563798776ef510fd03c3411666141a96cf  Factor.ec
+85ba4ddd253a0779a33b54151dc2f89bd78736edb682d225a4bcc946974d3993  Fair.ec
+6afb6f425762fe45876ea41233e5816f10e1f735bd3aae68708a5dc0068bd618  Joint.ec
+7915e3e095ae656d7d7cfe077ae736d96e7e14b10ced2ae7b429af58bbca568f  KeyPool.ec
+5ff447f4a7e3550259438788207275845f481808f9865345b1e061a9a8442b9f  LazyKey.ec
+33f7e1e48e798a2815c616a000377f1a9298f0c13c02761d343b55ac6742bc01  Linked.ec
+965596f65628482418c72a236dc5d0018846e7650898e8f1aaeb88a8c804e324  MessageLaw.ec
+032a6a6e357182e04f8b6b06da7a5969decdbe5237049f4dc6a50f50618643ee  MessagePool.ec
+d3c4cefe73457daa71d1cfe593c306adde627969e1aae6d1213612450d027428  Observe.ec
+8b8f2406cb4e087552abf1e7997929bf6c453a85c23258c22844464a97fae038  Pool.ec
+8958c6d8bb1e1a7516438b87ec2747acd53498c4ff5121d421a6c3c0363eae13  PooledSource.ec
+75793fefeafedd9b2764661308dd2971151cc21acabbb861dd5ceaa88301c5ce  Prefix.ec
+b0508744fff66b7cc160c223745d96ca912a7b8469977484c974b25c27604af9  Radix.ec
+ee5937039f14da6a9060653012eef85e12d2f130ac9fc94653c4b6d617941ae5  Readback.ec
+dab7b87a2d6124dbc6158ef7b7a36d660939e402cf76818e8a874c1c58d0b727  Retry.ec
+cff51e18daa12be9011e7d707702c1e65e68273c3c65b243ce4b59dfd461211e  Source.ec
+78b14cd3bacfbdaa6c178dde983bd69474108c62f472e2f7fa0c4a5556b11b2d  Tape.ec
+dd3c48ac96309f13873aa5feb8215e16d2710b4e0d26929949b9200ab7a665d7  TapeLaw.ec
+6e5d6d0f6b3ea29195045adfa5b67f7262bb3b9a58ed4b5da208e79a9eac08b0  TapedPools.ec
+verified Advantage.ec union_bound
+verified Advantage.ec phases_ll
+verified Advantage.ec two_stage_bias
+verified Advantage.ec uniform_list
+verified Advantage.ec uniform_bias
+verified Bound.ec pool_answer
+verified Bound.ec scale_distance
+verified Bound.ec pool_distance
+verified Bridge.ec src_key_result
+verified Bridge.ec key_source_agree
+verified Bridge.ec src_checked_iff
+verified Bridge.ec src_key_gate
+verified Bridge.ec src_step
+verified Bridge.ec src_end
+verified Bridge.ec scan_ll
+verified Bridge.ec scan_source_agree
+verified Bridge.ec sender_exit
+verified Bridge.ec sender_gate
+verified Callback.ec condition_pair
+verified Callback.ec all_mass
+verified Callback.ec condition_tape
+verified Callback.ec callback_mass
+replayed dependency Chord.ec
+verified Combined.ec induced_eq
+verified Combined.ec staged_equiv
+verified Combined.ec staged_mass
+verified Combined.ec staged_success
+verified Condition.ec mixture_equiv
+verified Condition.ec mixture_pr
+verified Condition.ec hit_scaling
+verified Condition.ec response_scaling
+verified Condition.ec guess_scaling
+verified Condition.ec zero_setup
+verified Cursor.ec guard_exact
+verified Cursor.ec gate_division
+verified Cursor.ec invalid_read
+verified Cursor.ec valid_read
+verified Cursor.ec collect_ll
+verified Cursor.ec cursor_progress
+verified Cursor.ec cursor_model
+verified Decision.ec receiver_status
+verified Decision.ec receiver_retains
+verified Decision.ec receiver_binds
+verified Decision.ec before_disclosure
+verified Delay.ec gate_sub
+verified Delay.ec delay_draw
+verified DigitLaw.ec prefix_mass
+verified DigitLaw.ec prefix_law
+verified DigitLaw.ec certain_condition
+verified DigitLaw.ec rows_ll
+verified DigitLaw.ec row_certain
+verified DigitLaw.ec valid_mass
+verified DigitLaw.ec hit_pair
+verified DigitLaw.ec pair_point
+verified DigitLaw.ec byte_retry
+verified DigitLaw.ec tight_ratio
+verified DigitLaw.ec tight_budget
+verified Early.ec early_prefix
+verified Early.ec early_bound
+verified Entropy.ec readback_result
+verified Entropy.ec byte_two_stage
+verified Factor.ec separate_law
+verified Factor.ec pooled_two_stage
+verified Factor.ec message_atom
+verified Factor.ec zero_pools
+replayed dependency Failure.ec
+verified Fair.ec real_branch
+verified Fair.ec fresh_branch
+verified Fair.ec fresh_lossless
+verified Fair.ec fair_distance
+verified Joint.ec raw_ll
+verified Joint.ec success_product
+verified Joint.ec success_mass_pair
+verified Joint.ec conditional_key
+verified Joint.ec conditional_message
+verified Joint.ec conditional_inputs
+verified KeyPool.ec key_model
+verified KeyPool.ec key_ll
+verified KeyPool.ec key_picked
+verified KeyPool.ec key_partition
+verified KeyPool.ec key_winE
+verified KeyPool.ec random_mass
+verified KeyPool.ec internal_mass
+verified KeyPool.ec retry_mass
+verified KeyPool.ec key_event
+verified KeyPool.ec key_mass
+verified KeyPool.ec key_law
+verified LazyKey.ec first_lookup
+verified LazyKey.ec repeat_lookup
+verified LazyKey.ec other_lookup
+verified LazyKey.ec lookup_off
+verified LazyKey.ec disclosed_iff
+verified LazyKey.ec indirect_off
+verified LazyKey.ec same_off
+verified LazyKey.ec lazy_coupling
+verified LazyKey.ec miss_law
+verified LazyKey.ec cache_law
+verified LazyKey.ec d_law
+verified LazyKey.ec lazy_classify
+verified LazyKey.ec lazy_distance
+verified Linked.ec linked_equiv
+verified Linked.ec as_staged
+verified Linked.ec linked_two_stage
+verified MessageLaw.ec no_read_error
+verified MessageLaw.ec read_error
+verified MessageLaw.ec message_status
+verified MessageLaw.ec message_event
+verified MessageLaw.ec message_random
+verified MessageLaw.ec message_retry
+verified MessageLaw.ec message_mass
+verified MessageLaw.ec message_law
+verified MessagePool.ec finish_initial
+verified MessagePool.ec finish_step
+verified MessagePool.ec message_model
+verified MessagePool.ec message_ll
+verified Observe.ec post_not_early
+verified Observe.ec freeze_early
+verified Observe.ec before_same
+verified Pool.ec select_nil
+verified Pool.ec select_cons
+verified Pool.ec first_valid
+verified Pool.ec all_rejected
+verified Pool.ec first_step
+verified Pool.ec step_mass
+verified Pool.ec success_mass
+verified Pool.ec all_miss_mass
+verified Pool.ec event_scale
+verified Pool.ec selected_mass
+verified Pool.ec chance_positive
+verified PooledSource.ec select_total
+verified PooledSource.ec select_model
+verified PooledSource.ec selected_contract
+verified PooledSource.ec input_size
+verified PooledSource.ec source_equivalent
+verified PooledSource.ec source_pool_mass
+verified PooledSource.ec source_selected
+verified Prefix.ec prefix_bound
+verified Prefix.ec list_mass
+verified Prefix.ec delayed_bound
+verified Radix.ec digit_range
+verified Radix.ec digit_point
+verified Radix.ec reconstruct
+verified Radix.ec split_pair
+verified Radix.ec quotient_range
+verified Radix.ec combine_uniform
+verified Radix.ec split_uniform
+verified Radix.ec value_append
+verified Radix.ec value_law
+verified Radix.ec head_law
+verified Radix.ec low_first_law
+verified Readback.ec profile_table
+verified Readback.ec bytes_K
+verified Readback.ec bytes_M
+verified Readback.ec read_cursor
+verified Readback.ec gate_K
+verified Readback.ec gate_M
+verified Retry.ec batch_lossless
+verified Retry.ec represent_event
+verified Retry.ec batch_event
+verified Retry.ec batch_mass
+verified Retry.ec batch_cond
+verified Retry.ec retry_bias
+verified Retry.ec retry_distance
+verified Source.ec extracted_controls
+verified Tape.ec slice_add
+verified Tape.ec first_block
+verified Tape.ec invert_slices
+verified Tape.ec slicing_law
+verified Tape.ec byte_mass
+verified Tape.ec tape_keygen
+verified Tape.ec tape_encaps
+verified TapeLaw.ec prefilled_eq
+verified TapeLaw.ec all_profiles
+verified TapeLaw.ec table_32_64
+verified TapeLaw.ec width_16
+verified TapeLaw.ec wrapper_guard
+verified TapedPools.ec two_rows
+verified TapedPools.ec prefilled_rows
+verified TapedPools.ec exact_raw
+verified TapedPools.ec prefilled_conditional
+replayed dependency TwoStage.ec
+Inverted cache insertion rejected in separate negative control.
+Changed key completion gate rejected in separate negative control.
+Proof replay completed.

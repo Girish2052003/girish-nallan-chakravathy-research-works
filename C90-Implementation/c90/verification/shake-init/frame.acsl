@@ -1,0 +1,77 @@
+before     memcpy(frame, prefix, sizeof prefix);
+/*@ assert initial: literal(&prefix[0]); */
+before     off = sizeof prefix;
+/*@ assert literal_frame: literal(&frame[0]); */
+before     bits = ch_bits(&c->p);
+/*@ assert header_frame: header(&frame[0]); */
+    /*@ assert leading: \initialized(frame+(0..15)); */
+    /*@ assert shape: \valid_read(&c->p) && \initialized(c->p.v+(0 .. CH_LIMBS-1)) &&
+          c->p.v[0]!=0 && c->p.v[CH_LIMBS-1]<=255; */
+before     len = (bits + 7) / 8;
+/*@ assert observed: bits==width_observation; */
+before     ch_norm(c, &t, a);
+/*@ assert dimensions: 1<=bits<=8*CH_PK_MAX && 1<=len<=CH_PK_MAX; */
+before     ch_write(frame + off, len, &t);
+/*@ assert off16: off==16; */
+    /*@ assert div: \separated(frame+(0..15),frame+16+(0..len-1)); */
+    /*@ assert sep0_words: \separated(frame+16+(0..len-1),&c->words); */
+    /*@ assert sep0_factor: \separated(frame+16+(0..len-1),&c->factor); */
+    /*@ assert sep0_modulus: \separated(frame+16+(0..len-1),c->p.v+(0 .. CH_LIMBS-1)); */
+    /*@ assert sep0_square: \separated(frame+16+(0..len-1),c->rr.v+(0 .. CH_LIMBS-1)); */
+    /*@ assert sep1_words: \separated(&frame[16+len],&c->words); */
+    /*@ assert sep1_factor: \separated(&frame[16+len],&c->factor); */
+    /*@ assert sep1_modulus: \separated(&frame[16+len],c->p.v+(0 .. CH_LIMBS-1)); */
+    /*@ assert sep1_square: \separated(&frame[16+len],c->rr.v+(0 .. CH_LIMBS-1)); */
+    /*@ assert sep2_words: \separated(&frame[17+len],&c->words); */
+    /*@ assert sep2_factor: \separated(&frame[17+len],&c->factor); */
+    /*@ assert sep2_modulus: \separated(&frame[17+len],c->p.v+(0 .. CH_LIMBS-1)); */
+    /*@ assert sep2_square: \separated(&frame[17+len],c->rr.v+(0 .. CH_LIMBS-1)); */
+before     off += len;
+/*@ assert same_header: header(&frame[0]); */
+    /*@ assert still_leading: \initialized(frame+(0..15)); */
+    /*@ assert sent: \forall integer j; 16<=j<16+len ==> \initialized(&frame[j]); */
+    /*@ assert payload: serialization(&frame[0],len); */
+    /*@ assert partial: \initialized(frame+(0..15+len)); */
+    /*@ assert alive0: \initialized(&c->words) && \initialized(&c->factor) &&
+         \initialized(c->p.v+(0 .. CH_LIMBS-1)) && \initialized(c->rr.v+(0 .. CH_LIMBS-1)); */
+before     frame[off++] = (unsigned char)step;
+/*@ assert offset: off==17+len; */
+    /*@ assert plus: \initialized(frame+(0..16+len)); */
+before     ch_shake(raw, len, frame, off);
+/*@ assert keep_header: header(&frame[0]); */
+    /*@ assert keep_payload: serialization(&frame[0],len); */
+    /*@ assert step_bytes: suffix(&frame[0],len); */
+    /*@ assert length: off==18+len; */
+    /*@ assert exact: input_frame(&frame[0],len); */
+    /*@ assert full: \initialized(frame+(0..off-1)); */
+before     raw[0] &= (unsigned char)(255U >> (len * 8 + 1 - bits));
+/*@ assert raw_initial: raw[0]==raw_byte(0); */
+    /*@ assert count: 1<=len*8+1-bits<=8; */
+    /*@ assert count_exact: (size_t)(len*8+1-bits)==len*8+1-bits; */
+before     ch_read(r, raw, len);
+/*@ assert direct: raw[0]==(255 & ((unsigned char)(255 >> (size_t)(len*8+1-bits)) & raw_byte(0))); */
+    /*@ assert unchanged: \forall integer j; 1<=j<len ==> raw[j]==raw_byte(j); */
+    /*@ assert sep_words: \separated(r,&c->words); */
+    /*@ assert sep_factor: \separated(r,&c->factor); */
+    /*@ assert sep_modulus: \separated(r,c->p.v+(0 .. CH_LIMBS-1)); */
+    /*@ assert sep_square: \separated(r,c->rr.v+(0 .. CH_LIMBS-1)); */
+    /*@ assert alive1: \initialized(&c->words) && \initialized(&c->factor) &&
+         \initialized(c->p.v+(0 .. CH_LIMBS-1)) && \initialized(c->rr.v+(0 .. CH_LIMBS-1)); */
+before     ch_set(&t, 2);
+/*@ assert read_value: \initialized(r->v+(0 .. CH_LIMBS-1)); */
+    /*@ assert read_range: 1<=c->words<=CH_LIMBS; */
+    /*@ assert alive2: \initialized(&c->words) && \initialized(&c->factor) &&
+         \initialized(c->p.v+(0 .. CH_LIMBS-1)) && \initialized(c->rr.v+(0 .. CH_LIMBS-1)); */
+before     ch_mont(c, r, r);
+/*@ assert candidate: \forall integer j; 0<=j< CH_LIMBS ==> r->v[j]==chosen(j); */
+    /*@ assert selected_value: \initialized(r->v+(0 .. CH_LIMBS-1)); */
+    /*@ assert selected_range: 1<=c->words<=CH_LIMBS; */
+    /*@ assert alive3: \initialized(&c->words) && \initialized(&c->factor) &&
+         \initialized(c->p.v+(0 .. CH_LIMBS-1)) && \initialized(c->rr.v+(0 .. CH_LIMBS-1)); */
+before     ch_clear(&t, sizeof t);
+/*@ assert ready: \initialized(r->v+(0 .. CH_LIMBS-1)); */
+    /*@ assert disjoint: \separated(r,&t,frame+(0.. CH_PK_MAX+17),raw+(0.. CH_PK_MAX-1)); */
+before     ch_clear(frame, sizeof frame);
+/*@ assert ready1: \initialized(r->v+(0 .. CH_LIMBS-1)); */
+before     ch_clear(raw, sizeof raw);
+/*@ assert ready2: \initialized(r->v+(0 .. CH_LIMBS-1)); */

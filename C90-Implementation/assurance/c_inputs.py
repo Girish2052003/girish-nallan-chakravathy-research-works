@@ -20,9 +20,12 @@ def reject_unless(ok, detail):
 
 def coverage():
     groups = [
-        ("Library", "fast vectors extended memcheck lean mathlib objects tools calls composition arithmetic radix",
+        ("Library", "provider big-endian deductive shake-init validation-init codec-init source-flow sampler-wp byte-loops fast vectors extended memcheck lean mathlib objects tools calls composition arithmetic radix",
          "chord.h internal.h shake.h chord.c action.c field.c point.c shake.c"),
-        ("Wrapper", "packages vectors extended memcheck objects calls tools", "checked/checked.h checked/checked.c"),
+        ("Wrapper", "provider big-endian deductive source-flow byte-loops packages vectors extended memcheck objects calls tools", "checked/checked.h checked/checked.c"),
+        ("Tape", "provider big-endian packages tape tape-init deductive source-flow objects game-lift", "tape/tape.c tape/tape.h"),
+        ("Tape tests", "tape", "tape/test.c tape/model.c"),
+        ("Tape amalgamation", "packages tape", "single/chord_tape.c"),
         ("Demo", "fast packages", "demo.c"),
         ("Amalgamation", "packages extended", "single/chord_bounded.c single/chord_checked.c"),
         ("Fixtures", "fast vectors extended", "tests/kat.c tests/vectors.h tests/velu.h tests/check_actions.c "
@@ -31,6 +34,11 @@ def coverage():
         ("Wrapper model", "calls", "checked/model.c"),
     ]
     models = [
+        ("big-endian","big-endian","driver.c"),
+        ("action-links", "calls", "calls.c"),
+        ("provider", "provider", "monitor.c"),
+        ("sampler-wp", "sampler-wp", "bits.c"),
+        ("shake-init", "shake-init", "objects.c point-call.c"),
         ("arithmetic", "lean", "export.c"),
         ("bmc", "tools", "cases.c"),
         ("composition", "composition", "api.c children.h group.c prefix.c"),

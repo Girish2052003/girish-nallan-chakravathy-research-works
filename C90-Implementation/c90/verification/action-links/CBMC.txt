@@ -1,0 +1,75 @@
+6.11.0 (cbmc-6.11.0)
+Z3 version 4.13.3 - 64 bit
+90ff4fdc880db30b51f6a26bce043ac03bc1ec96597378b8704c8dd20de46daf  ../../action.c
+2c40dcc810324e0199013f380714a99d74b7fe93c283ff9a6304f490ea0bf222  ../../field.c
+2dc72d429520068f58acf99cd10ac89185583216193f55b7ba1f1f3619cc283d  ../../point.c
+d05645f569fa8d2af0f1ec7a0914e607deefc8c3b9ac30897ded51e95d3328ce  ../../internal.h
+7bb227c2cd476783fc86ab214c6b73242769a27ac85ed79042736641dd8df0e9  ../../chord.h
+3eeef6e3096f5a3aec35b28debe0dc86e774cac15d82bbd046db8f181daf896a  calls.c
+8db9816afdb26ebfe93cbf654bee925153488676919355261c5bacc4408127fa  extract.py
+4e5d5ffe71ffb58cb79aba7b39f7c299e15bd30986403d8a1311e4046ba52d23  check-c.sh
+98ce1da1281d435f2eea981e4358584680d6ee9033c6499753dc131299cf6246  calls.inc
+LP64 ratio
+** 0 of 125 failed (1 iterations)
+VERIFICATION SUCCESSFUL
+LP64 curve
+** 0 of 64 failed (1 iterations)
+VERIFICATION SUCCESSFUL
+LP64 pair
+** 0 of 78 failed (1 iterations)
+VERIFICATION SUCCESSFUL
+LP64 quotient
+** 0 of 519 failed (1 iterations)
+VERIFICATION SUCCESSFUL
+LP64 carriers
+** 0 of 250 failed (1 iterations)
+VERIFICATION SUCCESSFUL
+LP64 slot
+** 0 of 421 failed (1 iterations)
+VERIFICATION SUCCESSFUL
+LP64 ladder
+** 0 of 393 failed (1 iterations)
+VERIFICATION SUCCESSFUL
+LP64-small ratio
+** 0 of 125 failed (1 iterations)
+VERIFICATION SUCCESSFUL
+LP64-small curve
+** 0 of 64 failed (1 iterations)
+VERIFICATION SUCCESSFUL
+LP64-small pair
+** 0 of 78 failed (1 iterations)
+VERIFICATION SUCCESSFUL
+LP64-small quotient
+** 0 of 519 failed (1 iterations)
+VERIFICATION SUCCESSFUL
+LP64-small carriers
+** 0 of 250 failed (1 iterations)
+VERIFICATION SUCCESSFUL
+LP64-small slot
+** 0 of 421 failed (1 iterations)
+VERIFICATION SUCCESSFUL
+LP64-small ladder
+** 0 of 393 failed (1 iterations)
+VERIFICATION SUCCESSFUL
+ILP32 ratio
+** 0 of 125 failed (1 iterations)
+VERIFICATION SUCCESSFUL
+ILP32 curve
+** 0 of 64 failed (1 iterations)
+VERIFICATION SUCCESSFUL
+ILP32 pair
+** 0 of 78 failed (1 iterations)
+VERIFICATION SUCCESSFUL
+ILP32 quotient
+** 0 of 519 failed (1 iterations)
+VERIFICATION SUCCESSFUL
+ILP32 carriers
+** 0 of 250 failed (1 iterations)
+VERIFICATION SUCCESSFUL
+ILP32 slot
+** 0 of 421 failed (1 iterations)
+VERIFICATION SUCCESSFUL
+ILP32 ladder
+** 0 of 393 failed (1 iterations)
+VERIFICATION SUCCESSFUL
+CBMC rejected the altered doubling operator at the expected assertion.

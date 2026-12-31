@@ -1,0 +1,158 @@
+#define ch_clear unused_clear_declaration
+#include "internal.h"
+#undef ch_clear
+typedef struct { ch_num x, y; } pair;
+/*@ predicate smaller{L}(unsigned char *a, unsigned char *b, integer i, integer k) =
+        a[k] < b[k] && (\forall integer j; i <= j < k ==> a[j] == b[j]);
+    predicate LT{L}(unsigned char *a, unsigned char *b, integer i, integer n) =
+        \exists integer k; i <= k < n && smaller(a,b,i,k); */
+/*@ requires 0 < n <= CH_CT_MAX;
+    requires bit == 0 || bit == 1;
+    requires \valid(dst + (0..n-1));
+    requires \valid_read(src + (0..n-1));
+    requires \base_addr(dst) != \base_addr(src);
+    requires \separated(dst + (0..n-1), src + (0..n-1));
+    assigns dst[0..n-1];
+    ensures \forall integer j; 0 <= j < n ==>
+        dst[j] == (bit == 1 ? src[j] : \old(dst[j])); */
+static void pick(unsigned char *dst, const unsigned char *src, size_t n,
+                 unsigned bit);
+/*@ requires 0 < n <= CH_CT_MAX;
+    requires \valid_read(a + (0..n-1));
+    requires \valid_read(b + (0..n-1));
+    assigns \nothing;
+    ensures \result == 0 || \result == 1;
+    ensures \result == 1 <==> LT(a,b,0,\old(n)); */
+static unsigned below(const unsigned char *a, const unsigned char *b, size_t n);
+
+/*@ axiomatic Schedule {
+    logic integer raw(integer row, integer position);
+    logic integer half_limb(integer k);
+    logic integer half_byte(integer k);
+    logic integer divided_byte(integer k);
+    logic integer low_limb(integer k);
+    logic integer high_limb(integer k);
+    logic integer bound_at(integer position);
+    logic integer response(integer row);
+ } */
+/*@ predicate ones(integer v) = v==0 || v==1 || v==3 || v==7 || v==15 || v==31 || v==63 || v==127 || v==255;
+    logic integer upper(integer b) =
+        b > 127 ? 255 : b > 63 ? 127 : b > 31 ? 63 :
+        b > 15 ? 31 : b > 7 ? 15 : b > 3 ? 7 :
+        b > 1 ? 3 : b > 0 ? 1 : 0;
+    logic integer cap(integer k) = (unsigned char)bound_at(k);
+    logic integer unit(integer i,integer k) = (unsigned char)raw(i,k);
+    logic integer top_byte(integer m, integer v)=255 & m & v;
+    logic integer candidate(integer i, integer k) =
+        k == 0 ? top_byte((unsigned char)upper(cap(0)),unit(i,0)) : unit(i,k);
+    predicate wins(integer row,integer k) =
+        candidate(row,k) < cap(k) && (\forall integer j; 0 <= j < k ==> candidate(row,j) == cap(j));
+    predicate eligible(integer row,integer n) =
+        \exists integer k; 0 <= k < n && wins(row,k);
+    predicate okay(integer i) = (int)response(i) != 0;
+*/
+/*@ predicate held{L}(unsigned char *p, integer n, integer r) =
+        \forall integer j; 0<=j<n ==> p[j] == (r==256 ? 0 : candidate(r,j));
+    predicate consistent{L}(unsigned char *a, unsigned char *b, integer r, integer n) =
+        \forall integer j; 0<=j<n ==> a[j] == candidate(r,j) && b[j] == cap(j);
+    lemma witness_at{L}: \forall unsigned char *a,*b; \forall integer r,n,k;
+        consistent(a,b,r,n) && 0<=k<n ==> (smaller(a,b,0,k) <==> wins(r,k));
+    lemma winner{L}: \forall unsigned char *a,*b; \forall integer r,n;
+        consistent(a,b,r,n) ==> (LT(a,b,0,n) <==> eligible(r,n));
+*/
+unsigned cursor;
+unsigned decoded;
+unsigned char consumed[CH_M_MAX];
+/*@ ghost unsigned first; */
+
+/*@ requires 0 < n <= CH_M_MAX;
+    requires \valid(out+(0..n-1));
+    requires cursor < 256;
+    requires \separated(out+(0..n-1), &cursor);
+    assigns cursor, out[0..n-1];
+    ensures cursor == \old(cursor) + 1;
+    ensures \result != 0 <==> okay(\old(cursor));
+    ensures \result != 0 ==> (\forall integer j; 0 <= j < n ==>
+            out[j] == unit(\old(cursor),j));
+*/
+int provider(void *s, unsigned char *out, size_t n);
+
+/*@ requires 0 < n <= CH_M_MAX;
+    requires \valid(dst + (0..n-1));
+    requires x == 0;
+    assigns \result \from dst;
+    assigns dst[0..n-1];
+    ensures \forall integer j; 0 <= j < n ==> dst[j] == 0;
+*/
+void *memset(unsigned char *dst,int x,size_t n);
+/*@ requires 0 < n <= CH_M_MAX;
+    requires \valid(p + (0..n-1));
+    assigns p[0..n-1];
+    ensures \forall integer k; 0<=k<n ==> p[k]==0;
+*/
+void ch_clear(unsigned char *p,size_t n);
+/*@ requires \valid(a);
+    requires x==0;
+    assigns *a;
+    ensures \forall integer k; 0<=k< CH_LIMBS ==> a->v[k]==0;
+*/
+void ch_set(ch_num *a, unsigned x);
+/*@ requires \valid(a) && \valid_read(in+(0..len-1));
+    requires 0 < len <= CH_PK_MAX;
+    requires \forall integer k; 0<=k<len ==> in[k] == (unsigned char)divided_byte(k);
+    assigns *a;
+    ensures \forall integer k; 0<=k< CH_LIMBS ==> a->v[k]==(ch_word)high_limb(k);
+*/
+void ch_read(ch_num *a, const unsigned char *in, size_t len);
+/*@ requires \valid(out+(0..len-1)) && \valid_read(a);
+    requires 0 < len <= CH_PK_MAX;
+    requires \forall integer k; 0<=k< CH_LIMBS ==> a->v[k]==(ch_word)half_limb(k);
+    assigns out[0..len-1];
+    ensures \forall integer k; 0<=k<len ==> out[k] == (unsigned char)half_byte(k);
+*/
+void ch_write(unsigned char *out, size_t len, const ch_num *a);
+/*@ requires \valid_read(c) && \valid_read(v) && \valid(acc+(0..n-1));
+    requires 0 < c->sizes.pk_bytes <= CH_PK_MAX && c->sizes.pk_bytes <= n <= CH_M_MAX;
+    requires \forall integer k; 0<=k< CH_LIMBS ==> v->v[k]==0;
+    requires \forall integer k; 0<=k<n-c->sizes.pk_bytes ==> acc[k]==0;
+    requires \forall integer k; 0<=k<c->sizes.pk_bytes ==>
+             acc[n-c->sizes.pk_bytes+k]==(unsigned char)half_byte(k);
+    assigns acc[0..n-1];
+    ensures \forall integer k; 0<=k<n ==> acc[k] == cap(k);
+*/
+static void append(const ch_ctx *c,unsigned char *acc,size_t n,const ch_num *v);
+/*@ requires \valid_read(c) && \valid(v) && \valid(a+(0..n-1));
+    requires 0 < c->sizes.pk_bytes <= CH_PK_MAX && c->sizes.pk_bytes <= n <= CH_M_MAX;
+    requires \separated(consumed+(0.. CH_M_MAX-1),a+(0..n-1),&decoded,v,c);
+    assigns a[0..n-1],*v,consumed[0..n-1],decoded;
+    ensures \forall integer k; 0<=k<n ==> consumed[k] == \old(a[k]);
+    ensures decoded==1;
+    ensures \forall integer k; 0<=k<c->sizes.pk_bytes ==>
+             a[n-c->sizes.pk_bytes+k]==(unsigned char)divided_byte(k);
+    ensures \forall integer k; 0<=k< CH_LIMBS ==> v->v[k]==(ch_word)low_limb(k);
+*/
+static void pop(const ch_ctx *c,unsigned char *a,size_t n,ch_num *v);
+
+/*@ requires \valid_read(c) && \valid(m);
+    requires \separated(c,m,&cursor,&decoded,consumed+(0.. CH_M_MAX-1),&first);
+    requires \forall integer k; 0<=k< CH_LIMBS ==> c->half.v[k]==(ch_word)half_limb(k);
+    requires rng == provider;
+    requires cursor == 0 && decoded == 0;
+    requires 0 < c->sizes.pk_bytes <= CH_PK_MAX;
+    requires c->sizes.pk_bytes <= c->sizes.m_bytes <= CH_M_MAX;
+    assigns *m,cursor,decoded,consumed[0.. c->sizes.m_bytes-1],first;
+    ensures output_x: \result != CH_RANDOM ==>
+        (\forall integer k; 0<=k< CH_LIMBS ==> m->x.v[k]==(ch_word)high_limb(k));
+    ensures output_y: \result != CH_RANDOM ==>
+        (\forall integer k; 0<=k< CH_LIMBS ==> m->y.v[k]==(ch_word)low_limb(k));
+    ensures \result == CH_RANDOM || \result == 0 || \result == 1;
+    ensures \result == CH_RANDOM ==> decoded==0 && 1<=cursor<=256 && !okay(cursor-1);
+    ensures \result == CH_RANDOM ==> (\forall integer k; 0<=k<cursor-1 ==> okay(k));
+    ensures \result != CH_RANDOM ==> decoded==1 && cursor==256;
+    ensures \result != CH_RANDOM ==> (\forall integer k; 0<=k<256 ==> okay(k));
+    ensures \result != CH_RANDOM ==> (first == 256 <==> \result == 0);
+    ensures \result != CH_RANDOM ==> (\forall integer k; 0<=k<first ==> !eligible(k,c->sizes.m_bytes));
+    ensures \result == 1 ==> first < 256 && eligible(first,c->sizes.m_bytes);
+    ensures \result != CH_RANDOM ==> (\forall integer j; 0<=j<c->sizes.m_bytes ==>
+            consumed[j] == (first == 256 ? 0 : candidate(first,j)));
+*/

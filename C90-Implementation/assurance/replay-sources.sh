@@ -20,6 +20,8 @@ check_log() {
 
 case "${1:-}" in
     calls)
+        ( if [ -n "${ARITH_Z3_DIR:-}" ]; then export PATH="$ARITH_Z3_DIR:$PATH"; fi
+          check_log action-links/CBMC.txt action-links/check-c.sh )
         check_log ../checked/CBMC.txt ../checked/verify.sh
         sh guards/check.sh
         check_log dispatch/CHECKS.txt dispatch/check.sh

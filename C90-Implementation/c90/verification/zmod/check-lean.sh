@@ -19,7 +19,7 @@ lake env sh -ec '
   export LEAN_PATH="$out:$LEAN_PATH"
   lean --version
   set -- "$here/MontBridge.lean" "$here/FoldBridge.lean" "$here/Translation.lean" \
-      "$here/ApplyPad.lean" "$here/Concrete.lean"
+      "$here/ApplyPad.lean" "$here/Concrete.lean" "$here/Scan.lean"
   : >"$out/log"
   for path in Chord.lean "$@"; do
     stem=$(basename "$path" .lean)

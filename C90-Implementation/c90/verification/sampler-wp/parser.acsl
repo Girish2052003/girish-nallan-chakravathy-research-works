@@ -1,0 +1,68 @@
+#include "internal.h"
+typedef struct { ch_num x, y; } pair;
+/*@ axiomatic Decoding {
+    logic integer plain(integer j);
+    logic integer divided(integer step,integer j);
+    logic integer limb(integer step,integer j);
+    logic integer montgomery(integer j);
+    logic integer validates;
+} */
+/*@ logic integer byte_at(integer s,integer j) =
+       s==0 ? (unsigned char)plain(j) : (unsigned char)divided(s,j);
+    logic integer tail(integer n,integer salt) = n - (salt+7)/8;
+    predicate zeros(integer n) = \forall integer j; 0<=j<n ==> byte_at(3,j)==0;
+    predicate fits(integer n,integer salt) =
+       zeros(tail(n,salt)) &&
+       (salt%8==0 || (byte_at(3,tail(n,salt)) >> (salt%8)) == 0);
+    predicate digits{L}(ch_num *p, integer s) =
+        \forall integer j; 0<=j< CH_LIMBS ==> p->v[j]==(ch_word)limb(s,j);
+    lemma gate_union: \forall unsigned x,y;
+        ((x|y) == 0 <==> x==0 && y==0);
+*/
+unsigned calls;
+unsigned checked;
+/*@ requires \valid(dst+(0..n-1)) && \valid_read(src+(0..n-1));
+    requires \separated(dst+(0..n-1),src+(0..n-1));
+    assigns dst[0..n-1];
+    ensures \forall integer j; 0<=j<n ==> dst[j]==src[j];
+*/
+void copy_bytes(unsigned char *dst,const unsigned char *src,size_t n);
+/*@ requires \valid_read(c) && \valid(v) && \valid(a+(0..n-1));
+    requires 0<c->sizes.pk_bytes<=CH_PK_MAX && c->sizes.pk_bytes<=n<=CH_CT_MAX;
+    requires \separated(c,v,&calls,a+(0..n-1));
+    requires calls<3;
+    requires \forall integer j; 0<=j<n ==> a[j]==byte_at(calls,j);
+    assigns calls,*v,a[0..n-1];
+    ensures calls==\old(calls)+1;
+    ensures \forall integer j; 0<=j<n ==> a[j]==byte_at(calls,j);
+    ensures digits(v,calls);
+*/
+static void pop(const ch_ctx *c,unsigned char *a,size_t n,ch_num *v);
+/*@ requires \valid_read(c) && \valid(t) && \valid_read(a);
+    requires digits(a,3) && calls==3;
+    assigns *t;
+    ensures \forall integer j; 0<=j< CH_LIMBS ==> t->v[j]==(ch_word)montgomery(j);
+*/
+void ch_mont(const ch_ctx *c,ch_num *t,const ch_num *a);
+/*@ requires \valid_read(c) && \valid_read(t);
+    requires checked==0;
+    requires \forall integer j; 0<=j< CH_LIMBS ==> t->v[j]==(ch_word)montgomery(j);
+    assigns checked;
+    ensures checked==1 && \result==(validates!=0 ? 1:0);
+*/
+int ch_valid(const ch_ctx *c,const ch_num *t);
+
+/*@ requires \valid_read(c) && \valid(v) && \valid(body);
+    requires 0<c->sizes.pk_bytes<=CH_PK_MAX;
+    requires c->sizes.pk_bytes<=c->sizes.ct_bytes<=CH_CT_MAX;
+    requires 1<=c->salt_bits<=8*c->sizes.ct_bytes;
+    requires \valid_read(ct+(0..c->sizes.ct_bytes-1));
+    requires \separated(c,v,body,ct+(0..c->sizes.ct_bytes-1),&calls,&checked);
+    requires \forall integer j; 0<=j<c->sizes.ct_bytes ==> ct[j]==byte_at(0,j);
+    requires calls==0 && checked==0;
+    assigns *v,*body,calls,checked;
+    ensures routed: calls==3 && digits(&body->y,1) && digits(&body->x,2) && digits(v,3);
+    ensures tested: checked==1 <==> fits(c->sizes.ct_bytes,c->salt_bits);
+    ensures exact: \result==1 <==> fits(c->sizes.ct_bytes,c->salt_bits) && validates!=0;
+    ensures boolean: \result==0 || \result==1;
+*/

@@ -52,3 +52,18 @@ This is a scoped register. It cannot exhaust every future platform, side channel
 | [Instruction traces](c90/verification/trace/README.md) | Kernel checks for modeled observation dependencies and nested calls, plus [wrapper loops](c90/verification/checked-trace/README.md) and [write bounds](c90/verification/ranges/README.md) | Correct extraction, instruction transfer facts, call routing, register conventions, public data, store and address interpretation, supplied memory extents, library behavior, stack discipline, hardware and the observations permitted by the application |
 
 A classical H-query event bound cannot be reused as a quantum query argument. The [game notes](SECURITY_GAMES.md) distinguish the EasyCrypt experiments from the external reduction results. No result here establishes the computational prediction premise. No in-house review can certify independent academic acceptance.
+
+## Assumptions of the C90 verification extension
+
+| Evidence | What a caller or reviewer still has to establish |
+| --- | --- |
+| [Prefilled entropy](c90/tape/README.md) | The exact number of independent uniform bytes must be generated and checked before the call. Keep both tapes disjoint, secret, writable and single-use. The C library has no internal entropy generator. Clearing a declared buffer does not erase the provider's copies. |
+| [Classical two-stage theorem](assurance/game-lift/README.md) | Positive selection probability, the supported-row decoding laws, lossless procedures, the separated setup gate, the fixed observation policy, an independent lazy H and a direct-query bound. The pre-reveal term assumes the observer has the specified public marginal law. |
+| [Private action](c90/verification/action-links/README.md) | The concrete evaluator must implement its additive action and twist rules, selected degrees, point selection, image transport, finite chart and kernel conditions. Correct event counting alone cannot guarantee enough ready events in a fixed schedule. |
+| [WP inputs](c90/verification/deductive/README.md) | The caller provides valid live inputs and sufficient storage. The typed footprint, initialization, permitted aliasing, library and helper contracts apply at every call. The byte and struct projections must have the intended semantics. The recorded WP memory-model hypotheses remain conditions. |
+| [Context values](c90/verification/deductive/CONTEXT.txt) | The calculation uses an eight-bit byte and one of the recorded integer widths. Exact post-doubling constants rely on private volatile scratch behaving like ordinary storage with no external modification. Eva's memory and library models apply. |
+| [Source trace](c90/verification/source-flow/README.md) | The C-to-graph translation must account for every consequential operand and alias. Defined execution, equal public input values and addresses, public callback success behavior and the stated observation alphabet are required. |
+| [Tape object graphs](c90/verification/tape-trace/README.md) | The compiler, object decoder, ABI, child calls, callback identity, stack and memory facts must match the pinned build. Unmodeled machine effects, different link-time optimization, returned values, faults and caller-visible retries need separate analysis. |
+| [Machine and runtime](c90/verification/big-endian/README.md) | Successful cross-builds, emulation and solver runs apply to the stated compilers, integer layouts and fixtures. A new platform requires fresh ABI and compiler validation. |
+
+The [verification ledger](VERIFICATION.md) keeps the separate proof groups and their limits visible. No complete source-to-executable semantics or production assurance case is claimed.

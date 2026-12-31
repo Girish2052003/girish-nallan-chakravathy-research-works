@@ -86,7 +86,7 @@ class Insn:
     def label(self):
         return f'{self.pc:x} {self.op} {self.args}'.rstrip()
 
-def decode(obj,marks,code):
+def decode(obj,marks,code,*,tape=False):
     functions={}
     expect=0
     for line in tool('objdump','-drw','-Mintel',str(obj)).splitlines():
@@ -106,7 +106,17 @@ def decode(obj,marks,code):
             expect+=len(raw)
             rel=re.search(r'R_X86_64_PLT32\s+(\w+)-0x4$',rest)
             if '[rip' in rest:
-                need('R_X86_64_PC32' in rest,line)
+                if tape and 'R_X86_64_PC32' not in rest:
+                    # Only the two local function addresses in tape.o.
+                    # Each RIP-relative LEA must encode &tape_read exactly.
+                    prefix={'ch_tape_keygen':bytes.fromhex('488d15'),
+                            'ch_tape_encaps':bytes.fromhex('4c8d05')}
+                    need(name in prefix and op=='lea' and len(raw)==7 and
+                         raw[:3]==prefix[name] and rest.endswith('# 0 <tape_read>') and
+                         pc+7+int.from_bytes(raw[3:],'little',signed=True)==0 and
+                         functions['tape_read'][0].pc==0,line)
+                else:
+                    need('R_X86_64_PC32' in rest,line)
             if 'R_X86_64' in rest:
                 need((op in ('call','jmp') and rel) or
                      ('[rip' in rest and 'R_X86_64_PC32' in rest and
@@ -161,7 +171,7 @@ def objects(mode):
                     anchors[address]=labels.pop(label)
             need(not labels,labels)
             code=binary[0]['.text'][-1]
-            yield unit,sha(obj.read_bytes()),sha(code),decode(obj,anchors,code)
+            yield unit,sha(obj.read_bytes()),sha(code),decode(obj,anchors,code,tape=(unit=='tape'))
 
 if __name__=='__main__':
     for w in (32,16):

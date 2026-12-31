@@ -13,6 +13,18 @@ Use a fresh checkout of this repository. Keep the `research-isogenies/round18` f
 | `sh replay.sh mathlib` | Lean 4.19.0, Lake, Git, Python with pycparser 3.00 and a C preprocessor. Requires the pinned Mathlib dependency graph. The script builds the necessary modules and rechecks the generated ladder and recorded visits. Also replays finite distributions, spread implications, the limb-to-field bridge, public order test, geometry and [array validator](c90/verification/abscissa/README.md) proofs |
 | `sh replay.sh helpers` | Run after the Mathlib build. Prints dependencies of additional helper theorems using temporary source copies with reporting commands inserted. Then checks the saved evidence for consistency |
 | `sh replay.sh tools` | Core and checked-interface runs with GCC, AddressSanitizer and UndefinedBehaviorSanitizer, Valgrind 3.24.0 with headers, the [pinned GCC and binutils](c90/verification/binary/README.md), Lean 4.19.0, [Frama-C Eva](c90/verification/eva/README.md), [CBMC 6.11.0](c90/verification/bmc/README.md) and appropriate development headers for both ABIs |
+| `sh replay.sh tape` | Single-use C90 buffer tests including last draws. Requires GCC, Clang, sanitizer support, i386 toolchain, emulator and CBMC. The full tests are slow |
+| `sh replay.sh codec-init` | Initialization of byte arithmetic, encoding and hash framing with WP and CBMC |
+| `sh replay.sh shake-init` | SHAKE256 state and output initialization and point-parameter framing, with WP and typed CBMC comparisons |
+| `sh replay.sh validation-init` | Recursive validation, index prefixes and product state with WP |
+| `sh replay.sh tape-init` | Checked cursor, typed wrapper, erasure and repeated reads with [WP](c90/verification/tape-init/README.md) |
+| `sh replay.sh provider` | [CBMC checks](c90/verification/provider/README.md) from both full-size tape wrappers through the real callback and sampler decisions |
+| `sh replay.sh big-endian` | [s390x cross-build and emulation](c90/verification/big-endian/README.md) with `BE_CC`, `BE_RUN` and CBMC |
+| `sh replay.sh source-flow` | Recompute the three C dependency graphs, check their agreement and replay the Lean certificates and rejection tests |
+| `sh replay.sh byte-loops` | CBMC, goto-cc and goto-instrument 6.11.0 for five inductive byte-loop checks on two layouts |
+| `sh replay.sh sampler-wp` | [Sampling, key generation and decision checks](c90/verification/sampler-wp/README.md). Set `CVC4` for the independent bit-vector identity |
+| `sh replay.sh deductive` | [C contracts](c90/verification/deductive/README.md), projected syntax comparisons, CBMC bridges, Eva context runs and WP on four machine models. Allow several hours |
+| `sh replay.sh game-lift` | [Additional classical games](assurance/game-lift/README.md), source checks and controls with EasyCrypt r2026.10 and Z3 4.12.6 |
 | `sh replay.sh inventory` | Check the publication manifest and stored proof records, regenerate the summary and compare it with the published inventory |
 | `sh replay.sh easycrypt` | Replay all three classical game files with [EasyCrypt and Why3](assurance/easycrypt/README.md) and check that a false lemma fails |
 | `sh replay.sh objects` | Rebuild and compare the optimized x86-64 [library](c90/verification/trace/README.md) and [checked wrappers](c90/verification/checked-trace/README.md), regenerate Lean certificates and check both sets, including the [write ranges and profile contexts](c90/verification/ranges/README.md), [stack-use bounds](c90/verification/stack-use/README.md) and [read and argument checks](c90/verification/reads/README.md) |
@@ -34,6 +46,8 @@ For long replays, use a fixed commit in a separate checkout. Updating a script o
 
 For cross-compilation, `CC32` may point to a multilib compiler wrapper and `I386_RUNNER` to an emulator. An explicitly empty `I386_RUNNER` executes a native 32-bit binary. The full checked driver accepts `CLANG`. Use `CC`, `CBMC`, `FRAMAC` and `EASYCRYPT` to select tools where supported. The binary trace replay pins its own compiler path. For a combined run keep Z3 4.12.6 on PATH and point `ARITH_Z3_DIR` at the directory containing Z3 4.13.3. EasyCrypt uses its Why3 configuration. The recorded compiler, solver versions, source digests and raw properties can affect byte comparisons. A difference should be reviewed before replacing a log. The project requires the same Python packages for regenerated source checks as for the Mathlib proof build.
 
+The deductive groups use Frama-C 25.0-beta (Manganese), Why3 1.5.1, Z3 4.13.3 and CVC4 1.8. `FRAMAC_WP` selects a WP launcher with RTE and JSON reporting. `FRAMAC_CONTEXT` can select a separate Eva launcher for the context comparisons. Configure Why3 so that the requested versions are the ones actually selected. The [private action replay](c90/verification/action-links/README.md) belongs to `mathlib`. Its CBMC probes belong to `calls`. The 53-function callback graphs belong to `objects`.
+
 ## Interpreting the logs
 
 A Lean report from `#print axioms` records dependencies of a named declaration. Repeated dependencies appear in several group logs. Inspect the types of the declarations to see their hypotheses. The number of printed reports is not a measure of whole-program coverage. The Std and Mathlib replays use `-DwarningAsError=true` for local sources. The public test records and C-exported constants are inputs to checked statements. Their faithful extraction from the intended execution remains part of the evidence chain.
@@ -44,6 +58,6 @@ The two [Std](assurance/helpers-std.txt) and [Mathlib](assurance/helpers-mathlib
 
 ## Paper and integrity
 
-The [review manuscript](review/Chord-v1-review.pdf) is a new document for this reconstruction. Rebuild it with `python3 review/build.py` using ReportLab 4.4.9 and DejaVu Sans and Serif. The [four-page verification supplement](review/Chord-v1-supplement.pdf) uses `python3 review/supplement.py` with the same dependencies. Both scripts accept `DEJAVU_DIR` if the fonts are outside Debian’s default location.
+The [review manuscript](review/Chord-v1-review.pdf) and the supplement describe earlier snapshots of this reconstruction. Use the [current ledger](VERIFICATION.md) for subsequent results. Rebuild it with `python3 review/build.py` using ReportLab 4.4.9 and DejaVu Sans and Serif. The [four-page verification supplement](review/Chord-v1-supplement.pdf) uses `python3 review/supplement.py` with the same dependencies. Both scripts accept `DEJAVU_DIR` if the fonts are outside Debian’s default location.
 
 Use `sha256sum -c SHA256SUMS` to check the publication manifest from this directory. The manifest covers this release and the Round 18 reference files used for replay. It excludes itself, generated object files, the compiler and external packages. The [older digests](evidence/previous-c90.sha256) are separately labeled for the historical comparison and will report differences.

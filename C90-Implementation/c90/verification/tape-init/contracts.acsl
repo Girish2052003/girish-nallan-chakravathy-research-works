@@ -1,0 +1,331 @@
+@@headers@@
+/*@ logic integer k_width(integer p) = p == 128 ? 38 : p == 192 ? 52 : p == 256 ? 66 : 0;
+    logic integer m_width(integer p) = p == 128 ? 130 : p == 192 ? 194 : p == 256 ? 258 : 0;
+    predicate profile_ok(integer p) = p == 128 || p == 192 || p == 256; */
+
+/*@ requires \valid(s);
+    assigns *s;
+    ensures sizes_status: (\result == CH_OK) <==> profile_ok(profile);
+    ensures sizes_readable: \result == CH_OK ==>
+                 \initialized(&s->sk_bytes) && \initialized(&s->m_bytes);
+    ensures sizes_values: \result == CH_OK ==>
+                 s->sk_bytes == k_width(profile) && s->m_bytes == m_width(profile); */
+@@ch_get_sizes@@
+
+/*@ assigns \nothing;
+    ensures exact_key_length: \result == 2*k_width(profile); */
+@@ch_tape_keygen_bytes@@
+
+/*@ assigns \nothing;
+    ensures exact_message_length: \result == (256*m_width(profile) > (size_t)-1 ? 0 : 256*m_width(profile)); */
+@@ch_tape_encaps_bytes@@
+
+/*@ requires \valid(dst+(0 .. n-1));
+    requires \valid_read(src+(0 .. n-1));
+    requires \initialized(src+(0 .. n-1));
+    requires \separated(dst+(0 .. n-1),src+(0 .. n-1));
+    assigns dst[0 .. n-1];
+    ensures full_copy: \initialized(dst+(0 .. n-1));
+    ensures copy_bytes: \forall integer k; 0 <= k < n ==> dst[k] == src[k]; */
+static void copy_row(unsigned char *dst, const unsigned char *src, size_t n)
+{
+    size_t i;
+    /*@ loop invariant i <= n;
+        loop invariant \initialized(&i);
+        loop invariant \initialized(src+(0 .. n-1));
+        loop invariant \initialized(dst+(0 .. i-1));
+        loop invariant \forall integer k; 0 <= k < i ==> dst[k] == src[k];
+        loop assigns i,dst[0 .. n-1];
+        loop variant n-i; */
+    for (i = 0; i < n; ++i) dst[i] = src[i];
+}
+
+/*@ predicate fits{L}(ch_cursor *c,integer n) =
+        n > 0 && n == c->width && n <= c->left;
+    predicate primed{L}(ch_cursor *c) = \initialized(&c->next) &&
+             \initialized(&c->width) && \initialized(&c->left);
+    predicate row_init{L}(unsigned char *p, integer n) =
+             \initialized(p+(0 .. n-1));
+    predicate same_row{L}(unsigned char *p, unsigned char *q, integer n) =
+             \forall integer j; 0<=j<n ==> p[j]==q[j];
+    predicate at_offset(unsigned char *p, unsigned char *s, integer used) =
+             p == s+used;
+    predicate bytes_ready{L}(unsigned char *p, integer n) =
+             \valid_read(p+(0 .. n-1)) && \initialized(p+(0 .. n-1)); */
+
+/*@ requires \valid(state);
+    requires primed(state);
+    requires fits(state,n) ==> \valid_read(state->next+(0 .. n-1));
+    requires fits(state,n) ==> \valid_read(state->next+(n .. state->left-1));
+    requires fits(state,n) ==> row_init(state->next,state->left);
+    requires fits(state,n) ==> \valid(out+(0 .. n-1));
+    requires fits(state,n) ==>
+         \separated(state,out+(0 .. n-1),state->next+(0 .. state->left-1));
+    assigns state->next,state->left,out[0 .. n-1];
+    ensures gate: (\result == 1) <==> \old(fits(state,n));
+    ensures bit: 0 <= \result <= 1;
+    ensures ready: primed(state);
+    ensures stride: state->width == \old(state->width);
+    ensures remaining: state->left == \old(state->left) - (\result == 1 ? n : 0);
+    ensures position: state->next == \old(state->next) + (\result == 1 ? n : 0);
+    behavior accepted:
+      assumes fits(state,n);
+      ensures written: row_init(out,n);
+      ensures equivalent: same_row(out,\at(state->next,Pre),n);
+      ensures content: \forall integer k; 0 <= k < n ==> out[k] == \at(state->next[k],Pre);
+      ensures suffix_valid: \valid_read(state->next+(0 .. state->left-1));
+      ensures source_init: \initialized(\at(state->next,Pre)+(0 .. \at(state->left,Pre)-1));
+    behavior rejected:
+      assumes !fits(state,n);
+      assigns \nothing;
+    complete behaviors;
+    disjoint behaviors; */
+@@tape_read@@
+
+/*@ requires \valid(p+(0 .. len-1));
+    assigns p[0 .. len-1]; */
+@@volatile_clear@@
+
+/*@ requires \valid(p+(0 .. len-1));
+    assigns p[0 .. len-1];
+    ensures initialized_bytes: \initialized(p+(0 .. \old(len)-1));
+    ensures zeros: \forall integer j; 0 <= j < \old(len) ==> p[j] == 0; */
+@@clear@@
+
+/*@ requires \valid(dst);
+    requires n == sizeof(*dst);
+    assigns *dst;
+    ensures keypair_written: \initialized(dst->pk+(0 .. CH_PK_MAX-1)) &&
+              \initialized(dst->sk+(0 .. CH_SK_MAX-1));
+    ensures keypair_zero: (\forall integer i; 0<=i<CH_PK_MAX ==> dst->pk[i]==0) &&
+              (\forall integer i; 0<=i<CH_SK_MAX ==> dst->sk[i]==0); */
+static void erase_keygen(ch_keypair *dst, size_t n)
+{
+    erase_bytes(dst->pk,sizeof dst->pk);
+    erase_bytes(dst->sk,sizeof dst->sk);
+}
+
+/*@ requires \valid(dst);
+    requires n == sizeof(*dst);
+    assigns *dst;
+    ensures packet_written: \initialized(dst->ct+(0 .. CH_CT_MAX-1)) &&
+              \initialized(dst->key+(0 .. CH_KEY_BYTES-1));
+    ensures packet_zero: (\forall integer i; 0<=i<CH_CT_MAX ==> dst->ct[i]==0) &&
+              (\forall integer i; 0<=i<CH_KEY_BYTES ==> dst->key[i]==0); */
+static void erase_encaps(ch_packet *dst, size_t n)
+{
+    erase_bytes(dst->ct,sizeof dst->ct);
+    erase_bytes(dst->key,sizeof dst->key);
+}
+
+typedef int (*typed_provider)(ch_cursor *, unsigned char *, size_t);
+
+/*@ axiomatic Supplied { predicate passed;
+    predicate exhausted; }
+ */
+
+/*@ requires \valid(r);
+    requires n == sizeof(*r);
+    assigns *r; */
+void erase_cursor(ch_cursor *r, size_t n);
+
+/*@ requires \valid(dst);
+    requires \valid(r) && primed(r);
+    requires read == tape_read;
+    requires profile_ok(profile);
+    requires r->width == k_width(profile) && r->left == 2*r->width;
+    requires bytes_ready(r->next,r->left);
+    requires \separated(dst,r,r->next+(0 .. r->left-1));
+    assigns *dst,*r;
+    ensures 0 <= \result <= 1;
+    ensures (\result == 1) <==> passed;
+    ensures \initialized(&r->left);
+    ensures (r->left == 0) <==> exhausted;
+    ensures \initialized(dst->pk+(0 .. CH_PK_MAX-1)) &&
+              \initialized(dst->sk+(0 .. CH_SK_MAX-1));
+    ensures \result == 0 ==> (\forall integer i; 0<=i<CH_PK_MAX ==> dst->pk[i]==0) &&
+              (\forall integer i; 0<=i<CH_SK_MAX ==> dst->sk[i]==0); */
+int supply_keygen(unsigned profile, ch_keypair *dst, typed_provider read, ch_cursor *r);
+
+/*@ requires \valid(dst);
+    requires \valid(r) && primed(r);
+    requires read == tape_read;
+    requires profile_ok(profile);
+    requires r->width == m_width(profile) && r->left == 256*r->width;
+    requires bytes_ready(r->next,r->left);
+    requires \separated(dst,r,r->next+(0 .. r->left-1));
+    requires pk != \null ==> bytes_ready(pk,pk_len) &&
+                 \separated(dst,r,r->next+(0 .. r->left-1),pk+(0 .. pk_len-1));
+    assigns *dst,*r;
+    ensures 0 <= \result <= 1;
+    ensures (\result == 1) <==> passed;
+    ensures \initialized(&r->left);
+    ensures (r->left == 0) <==> exhausted;
+    ensures \initialized(dst->ct+(0 .. CH_CT_MAX-1)) &&
+              \initialized(dst->key+(0 .. CH_KEY_BYTES-1));
+    ensures \result == 0 ==> (\forall integer i; 0<=i<CH_CT_MAX ==> dst->ct[i]==0) &&
+              (\forall integer i; 0<=i<CH_KEY_BYTES ==> dst->key[i]==0); */
+int supply_encaps(unsigned profile, ch_packet *dst, const unsigned char *pk,
+                  size_t pk_len, typed_provider read, ch_cursor *r);
+
+/*@ requires dst != \null ==> \valid(dst);
+    requires tape != \null ==> \valid(tape+(0 .. length-1));
+    requires dst != \null && tape != \null ==> \separated(dst,tape+(0 .. length-1));
+    requires dst != \null && tape != \null && length != 0 && length == 2*k_width(profile)
+             ==> \initialized(tape+(0 .. length-1));
+    assigns *dst,tape[0 .. length-1];
+    ensures keygen_bit: 0 <= \result <= 1;
+    ensures keygen_gate: (\result == 1) <==>
+        dst != \null && tape != \null && length != 0 && length == 2*k_width(profile)
+           && passed && exhausted;
+    ensures keygen_written: dst != \null ==> \initialized(dst->pk+(0 .. CH_PK_MAX-1)) &&
+              \initialized(dst->sk+(0 .. CH_SK_MAX-1));
+    ensures keygen_failure: dst != \null && \result == 0 ==> (\forall integer i; 0<=i<CH_PK_MAX ==> dst->pk[i]==0) &&
+              (\forall integer i; 0<=i<CH_SK_MAX ==> dst->sk[i]==0);
+    ensures keygen_tape_written: tape != \null ==> \initialized(tape+(0 .. length-1));
+    ensures keygen_tape_zero: tape != \null ==> (\forall integer j; 0 <= j < length ==> tape[j] == 0); */
+@@ch_tape_keygen@@
+
+/*@ requires dst != \null ==> \valid(dst);
+    requires tape != \null ==> \valid(tape+(0 .. length-1));
+    requires dst != \null && tape != \null ==> \separated(dst,tape+(0 .. length-1));
+    requires dst != \null && tape != \null && length != 0 && length == 256*m_width(profile)
+             ==> \initialized(tape+(0 .. length-1));
+    requires dst != \null && tape != \null && length != 0 && length == 256*m_width(profile)
+             && pk != \null ==> bytes_ready(pk,pk_len) &&
+                   \separated(dst,tape+(0 .. length-1),pk+(0 .. pk_len-1));
+    assigns *dst,tape[0 .. length-1];
+    ensures encaps_bit: 0 <= \result <= 1;
+    ensures encaps_gate: (\result == 1) <==>
+        dst != \null && tape != \null && length != 0 && length == 256*m_width(profile)
+           && passed && exhausted;
+    ensures ct_written: dst != \null ==> \initialized(dst->ct+(0 .. CH_CT_MAX-1));
+    ensures key_written: dst != \null ==> \initialized(dst->key+(0 .. CH_KEY_BYTES-1));
+    ensures encaps_failure: dst != \null && \result == 0 ==> (\forall integer i; 0<=i<CH_CT_MAX ==> dst->ct[i]==0) &&
+              (\forall integer i; 0<=i<CH_KEY_BYTES ==> dst->key[i]==0);
+    ensures encaps_tape_written: tape != \null ==> \initialized(tape+(0 .. length-1));
+    ensures encaps_tape_zero: tape != \null ==> (\forall integer j; 0 <= j < length ==> tape[j] == 0); */
+@@ch_tape_encaps@@
+
+/*@ requires \valid_read(dst+(0 .. used+width-1));
+    requires \valid_read(tape+(0 .. used+width-1));
+    requires \initialized(dst+(0 .. used-1));
+    requires at_offset(chunk,dst,used) && at_offset(point,tape,used);
+    requires row_init(chunk,width);
+    requires \forall integer j; 0<=j<used ==> dst[j]==tape[j];
+    requires same_row(chunk,point,width);
+    assigns \nothing;
+    ensures joined: \initialized(dst+(0 .. used+width-1));
+    ensures whole: \forall integer j; 0<=j<used+width ==> dst[j]==tape[j]; */
+static void join_rows(const unsigned char *dst, const unsigned char *tape,
+                      const unsigned char *chunk, const unsigned char *point,
+                      size_t used, size_t width)
+{
+    size_t i;
+    /*@ loop invariant i <= width;
+        loop invariant \initialized(&i);
+        loop invariant \initialized(dst+(0 .. used+i-1));
+        loop invariant \forall integer j; 0<=j<used+i ==> dst[j]==tape[j];
+        loop assigns i;
+        loop variant width-i; */
+    for (i=0; i<width; ++i) {
+        /*@ assert origin: \initialized(chunk+i) && chunk[i]==point[i]; */
+        /*@ assert byte_readable: \initialized(dst+(used+i)); */
+        /*@ assert byte_matches: dst[used+i]==tape[used+i]; */
+        ;
+    }
+}
+
+/*@ requires used <= length;
+    requires \valid_read(tape+(0 .. length-1));
+    requires \initialized(tape+(0 .. length-1));
+    requires at_offset(point,tape,used);
+    assigns \nothing;
+    ensures suffix: row_init(point,length-used); */
+static void slice_ready(const unsigned char *tape, const unsigned char *point,
+                        size_t length, size_t used)
+{
+    size_t i;
+    /*@ loop invariant i <= length-used;
+        loop invariant \initialized(&i);
+        loop invariant \initialized(point+(0 .. i-1));
+        loop assigns i;
+        loop variant length-used-i; */
+    for (i=0; i<length-used; ++i) {
+        /*@ assert absolute: \initialized(tape+(used+i)); */
+        /*@ assert relative: \initialized(point+i); */
+        ;
+    }
+}
+
+/*@ requires \valid(c) && primed(c);
+    requires width>0 && used+width<=length;
+    requires c->next == tape+used && c->width == width && c->left + used == length;
+    requires \valid(dst+(0 .. length-1));
+    requires \valid_read(tape+(0 .. length-1));
+    requires \initialized(tape+(0 .. length-1));
+    requires \separated(c,dst+(0 .. length-1),tape+(0 .. length-1));
+    requires \initialized(dst+(0 .. used-1));
+    requires \forall integer j; 0<=j<used ==> dst[j]==tape[j];
+    assigns *c, dst[0 .. length-1];
+    ensures read_bit: \result == 1;
+    ensures read_ready: primed(c);
+    ensures read_cursor: c->next == tape+(used+width) && c->width == width && c->left+used+width == length;
+    ensures retained: \initialized(tape+(0 .. length-1));
+    ensures read_prefix: \initialized(dst+(0 .. used+width-1));
+    ensures prefix_copy: \forall integer j; 0<=j<used+width ==> dst[j]==tape[j]; */
+static int extend(ch_cursor *c, unsigned char *dst, const unsigned char *tape,
+                  size_t length, size_t width, size_t used)
+{
+    int bit = 0;
+    /*@ assert accepted: fits(c,width); */
+    slice_ready(tape,tape+used,length,used);
+    bit = tape_read(c,dst+used,width);
+    join_rows(dst,tape,dst+used,tape+used,used,width);
+    return bit;
+}
+
+/*@ requires width > 0;
+    requires count > 0 && count*width == length;
+    requires \valid(dst+(0 .. length-1));
+    requires \valid_read(tape+(0 .. length-1));
+    requires \initialized(tape+(0 .. length-1));
+    requires \separated(dst+(0 .. length-1),tape+(0 .. length-1));
+    assigns dst[0 .. length-1];
+    ensures exact_exhaustion: \result == 1;
+    ensures all_bytes: \initialized(dst+(0 .. length-1));
+    ensures concatenation: \forall integer j; 0 <= j < length ==> dst[j] == \old(tape[j]); */
+static int draw_rows(unsigned char *dst, const unsigned char *tape,
+                     size_t length, size_t width, size_t count)
+{
+    size_t i, used;
+    ch_cursor c;
+    c.next = tape;
+    c.left = length;
+    c.width = width;
+    used = 0;
+    /*@ loop invariant i <= count;
+        loop invariant \initialized(&i) && \initialized(&used);
+        loop invariant primed(&c);
+        loop invariant c.width == width;
+        loop invariant c.left + used == length;
+        loop invariant c.next == tape+used;
+        loop invariant tally: used == i*width;
+        loop invariant \initialized(tape+(0 .. length-1));
+        loop invariant \initialized(dst+(0 .. used-1));
+        loop invariant \forall integer j; 0 <= j < used ==> dst[j] == tape[j];
+        loop assigns i,used,c,dst[0 .. length-1];
+        loop variant count-i; */
+    for (i = 0; i < count; ++i) {
+        int bit = 0;
+        /*@ assert room: used + width <= length; */
+        /*@ assert bounds: (size_t)(i+1) == i+1 && (size_t)(used+width) == used+width; */
+        /*@ assert successor: ((size_t)(i+1))*width == (size_t)(used+width); */
+        bit = extend(&c,dst,tape,length,width,used);
+        /*@ assert consumed: bit == 1; */
+        if (!bit) return 0;
+        used += width;
+    }
+    /*@ assert final: c.left == 0; */
+    return 1;
+}

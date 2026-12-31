@@ -1,0 +1,104 @@
+ilp32 boundary x86_32 -UCH_SMALL
+annotated 56d00b8000c0e4ae364a0380121fa4c8f4e78fe7b62fab0515990719c75fafe9
+selection 5f271536feb274395ae76f001f41b4030ae5cdc3b57305d8e66a13f33f0f00bd
+ch_checked_decaps 30 0 0 0 9 7dd46844afcc507aadb4406079c4919990d3fecf8018074bc4b4dfcb47d5e366
+ch_checked_encaps 29 0 0 0 9 660b85958834a2c83877c0ababc93e0e09a966b196b54c3b2f09a741b15eeaf3
+ch_checked_keygen 26 0 0 0 8 721dc0b196af05a44cbcd7c5fe545f2cd2377eef73b3acbc56460cdf9ee903df
+ch_tape_encaps 40 0 0 0 13 4cd49d4c40fe186002f393c519b1ce49ba612bdfc151d6c52b76c590a223bfb4
+ch_tape_encaps_bytes 8 0 0 0 1 337548e6f733b09324edce0543af4c85dcf9c345822098bada7bbeda6450458c
+ch_tape_keygen 39 0 0 0 12 cdd5aa0f1f3f6224efbeb92c4416cd3b961b367d752a52f17754501e61f67083
+ch_tape_keygen_bytes 8 0 0 0 1 0fbd1f3af08a9aeab608e28503bb747f4263f5318176e13cefa8127298340945
+finish 16 2 4 2 0 1b225ea5bf4be541de5cf3152de0fe082e038dd05a0bcf1d028b5eaee2d2981c
+tape_read 23 7 0 0 3 1818c7ffecd73adbd44df5e8c7e9a049d4a283d1e95741b4d9129a0e8fbc656a
+total 219 9 4 2 56
+goal ch_checked_decaps ch_checked_decaps_assigns 20
+goal ch_checked_decaps ch_checked_decaps_ensures 1
+goal ch_checked_decaps ch_decaps_requires 1
+goal ch_checked_decaps ch_decaps_requires_2 1
+goal ch_checked_decaps ch_decaps_requires_3 1
+goal ch_checked_decaps ch_decaps_requires_4 1
+goal ch_checked_decaps ch_get_sizes_requires_3 1
+goal ch_checked_decaps erase_ch_shared_requires 1
+goal ch_checked_decaps erase_ch_shared_requires_2 1
+goal ch_checked_decaps finish_ch_shared_requires 1
+goal ch_checked_decaps finish_ch_shared_requires_2 1
+goal ch_checked_encaps ch_checked_encaps_assigns 19
+goal ch_checked_encaps ch_checked_encaps_ensures 1
+goal ch_checked_encaps ch_encaps_requires 1
+goal ch_checked_encaps ch_encaps_requires_2 1
+goal ch_checked_encaps ch_encaps_requires_3 1
+goal ch_checked_encaps ch_encaps_requires_4 1
+goal ch_checked_encaps ch_get_sizes_requires_2 1
+goal ch_checked_encaps erase_ch_packet_requires 1
+goal ch_checked_encaps erase_ch_packet_requires_2 1
+goal ch_checked_encaps finish_ch_packet_requires 1
+goal ch_checked_encaps finish_ch_packet_requires_2 1
+goal ch_checked_keygen ch_checked_keygen_assigns 17
+goal ch_checked_keygen ch_checked_keygen_ensures 1
+goal ch_checked_keygen ch_get_sizes_requires 1
+goal ch_checked_keygen ch_keygen_requires 1
+goal ch_checked_keygen ch_keygen_requires_2 1
+goal ch_checked_keygen ch_keygen_requires_3 1
+goal ch_checked_keygen erase_ch_keypair_requires 1
+goal ch_checked_keygen erase_ch_keypair_requires_2 1
+goal ch_checked_keygen finish_ch_keypair_requires 1
+goal ch_checked_keygen finish_ch_keypair_requires_2 1
+goal ch_tape_encaps ch_tape_encaps_assigns 26
+goal ch_tape_encaps ch_tape_encaps_ensures 1
+goal ch_tape_encaps clear_bytes_requires_2 1
+goal ch_tape_encaps erase_ch_packet_requires_3 1
+goal ch_tape_encaps erase_ch_packet_requires_4 1
+goal ch_tape_encaps erase_ch_packet_requires_5 1
+goal ch_tape_encaps erase_ch_packet_requires_6 1
+goal ch_tape_encaps erase_cursor_requires_3 1
+goal ch_tape_encaps erase_cursor_requires_4 1
+goal ch_tape_encaps taped_packet_requires 1
+goal ch_tape_encaps taped_packet_requires_2 1
+goal ch_tape_encaps taped_packet_requires_3 1
+goal ch_tape_encaps taped_packet_requires_4 1
+goal ch_tape_encaps taped_packet_requires_5 1
+goal ch_tape_encaps taped_packet_requires_6 1
+goal ch_tape_encaps_bytes ch_get_sizes_requires_5 1
+goal ch_tape_encaps_bytes ch_tape_encaps_bytes_assigns 6
+goal ch_tape_encaps_bytes ch_tape_encaps_bytes_ensures 1
+goal ch_tape_keygen ch_tape_keygen_assigns 26
+goal ch_tape_keygen ch_tape_keygen_ensures 1
+goal ch_tape_keygen clear_bytes_requires 1
+goal ch_tape_keygen erase_ch_keypair_requires_3 1
+goal ch_tape_keygen erase_ch_keypair_requires_4 1
+goal ch_tape_keygen erase_ch_keypair_requires_5 1
+goal ch_tape_keygen erase_ch_keypair_requires_6 1
+goal ch_tape_keygen erase_cursor_requires 1
+goal ch_tape_keygen erase_cursor_requires_2 1
+goal ch_tape_keygen taped_sender_requires 1
+goal ch_tape_keygen taped_sender_requires_2 1
+goal ch_tape_keygen taped_sender_requires_3 1
+goal ch_tape_keygen taped_sender_requires_4 1
+goal ch_tape_keygen taped_sender_requires_5 1
+goal ch_tape_keygen_bytes ch_get_sizes_requires_4 1
+goal ch_tape_keygen_bytes ch_tape_keygen_bytes_assigns 6
+goal ch_tape_keygen_bytes ch_tape_keygen_bytes_ensures 1
+goal finish finish_assert_rte_mem_access 1
+goal finish finish_assert_rte_mem_access_2 1
+goal finish finish_assigns 5
+goal finish finish_ensures 1
+goal finish finish_loop_assigns 2
+goal finish finish_loop_invariant 2
+goal finish finish_loop_invariant_2 2
+goal finish finish_loop_variant 2
+goal tape_read copy_bytes_requires 1
+goal tape_read copy_bytes_requires_2 1
+goal tape_read copy_bytes_requires_3 1
+goal tape_read tape_read_assert_rte_mem_access 1
+goal tape_read tape_read_assert_rte_mem_access_2 1
+goal tape_read tape_read_assert_rte_mem_access_3 1
+goal tape_read tape_read_assert_rte_mem_access_4 1
+goal tape_read tape_read_assert_rte_mem_access_5 1
+goal tape_read tape_read_assert_rte_mem_access_6 1
+goal tape_read tape_read_assert_rte_mem_access_7 1
+goal tape_read tape_read_assigns 8
+goal tape_read tape_read_ensures 1
+goal tape_read tape_read_ensures_2 1
+goal tape_read tape_read_ensures_3 1
+goal tape_read tape_read_ensures_4 1
+goal tape_read tape_read_ensures_5 1

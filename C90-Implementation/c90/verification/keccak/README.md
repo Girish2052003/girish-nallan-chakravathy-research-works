@@ -32,8 +32,10 @@ The proof checks both directions of the π mapping, lifts the [word identities](
 
 | Application | Input bytes in profile order | Output bytes in profile order |
 | --- | --- | --- |
-| Batch parameter | 83, 115, 147 | 65, 97, 129 |
+| Batch parameter | 83, 116, 147 | 65, 98, 129 |
 | G | 220, 316, 412 | 93, 136, 178 |
 | H | 220, 316, 412 | 32, 32, 32 |
 
-The nine width pairs and five boundary cases run on both LP64 and ILP32, including a 135-byte tail, a full rate block and zero-length output. The driver bounds are fixed to those cases, with unwinding assertions enabled. The solver checks and Lean proofs have separate semantics. Their correspondence depends on the table reader, the source transformations, C and solver semantics, review of the mathematical definitions and the call-frame contracts. There is no verified compiler or automatic C-to-Lean translation here.
+The parameter width in [point.c](../../point.c) is the ceiling of the bit length of the modulus divided by eight. The earlier profile 192 test used the folded public-key width of 97 in this position. The 777-bit modulus instead requires 98 bytes. The current matrix tests 116 input bytes and 98 output bytes for that parameter and keeps the 115/97 pair as an additional boundary case. The public-key width used in G and H remains 97.
+
+The nine application pairs and six boundary cases run on both LP64 and ILP32, including a 135-byte tail, a full rate block and zero-length output. The driver bounds are fixed to those cases, with unwinding assertions enabled. The solver checks and Lean proofs have separate semantics. Their correspondence depends on the table reader, the source transformations, C and solver semantics, review of the mathematical definitions and the call-frame contracts. There is no verified compiler or automatic C-to-Lean translation here.

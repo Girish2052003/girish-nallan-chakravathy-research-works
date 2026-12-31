@@ -15,3 +15,7 @@ The proposal under review is **Chord**, the one-cell construction with an ordere
 | Bounded evaluator, checks and Lean evidence | Implementation and verification work | Claims are limited to the exact sources, theorems, hypotheses and tool results identified here |
 
 This is a focused comparison using the cited sources and the existing Round 18 bibliography. It does not establish first publication, independent invention, exhaustive coverage of the literature or legal clearance.
+
+## Separate screening record
+
+The repository also contains a [literature screening archive](https://github.com/Girish2052003/girish-nallan-chakravathy-research-works/blob/f0056eb2b49f6fe5f01fd07711efd51fd7ba506b/SG-DIFRA-Chord-v1-Literature-Review.zip). Its CSV has 1,010,000 `Paper` rows and 48 `Focus note` rows. The count of distinct identifiers prefixed `arXiv:` in the ID column is 1,010,000. These are counts of records in the supplied archive. The guide distinguishes automated comparisons from individual readings. The counts do not establish completeness of retrieval, accuracy of each comparison, priority or independent peer review.

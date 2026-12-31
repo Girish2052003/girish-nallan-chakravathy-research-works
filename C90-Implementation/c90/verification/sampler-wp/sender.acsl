@@ -1,0 +1,133 @@
+#define ch_clear unused_clear_declaration
+#include "internal.h"
+#undef ch_clear
+typedef struct { ch_num x, y; } pair;
+@@SAMPLER@@
+
+/*@ axiomatic Trial {
+      logic integer ready;
+      logic integer valid_public;
+      logic integer trivial;
+      logic integer order;
+      logic integer encrypted;
+      logic integer message_width;
+      logic integer public_width;
+      logic integer wire_width;
+      logic integer packet(integer j);
+      logic integer secret(integer j);
+    } */
+
+/*@ predicate invoked(integer n,integer k,integer p) =
+      ready!=0 && n==wire_width && k==CH_KEY_BYTES && p==public_width &&
+      trivial==0 && order<0 && valid_public!=0;
+    predicate failed = \exists integer i; 0<=i<256 && !okay(i);
+    predicate selected = \exists integer i; 0<=i<256 && eligible(i,message_width);
+    predicate status(integer n, integer k, integer p, integer r) =
+        !invoked(n,k,p) ? r==CH_INVALID : failed ? r==CH_RANDOM :
+        !selected ? r==CH_RETRY : encrypted==0 ? r==CH_INTERNAL : r==CH_OK;
+    logic integer verdict(integer f,integer o) =
+        f==0 ? CH_RETRY : o==0 ? CH_INTERNAL : CH_OK;
+    lemma gate_and: \forall integer x,y; (x==0 || x==1) && (y==0 || y==1) ==>
+         (x&y) == (x==1 ? y:0);
+    lemma gate_result: \forall integer f,o; (f==0 || f==1) && (o==0 || o==1) ==>
+         CH_RETRY*(1-f) + CH_INTERNAL*f*(1-o) == verdict(f,o);
+*/
+
+/*@ requires \valid(c);
+    requires 0<public_width<=CH_PK_MAX;
+    requires public_width<=message_width<=CH_M_MAX;
+    requires 0<wire_width<=CH_CT_MAX;
+    assigns *c;
+    ensures \result != 0 <==> ready!=0;
+    ensures ready!=0 ==> c->sizes.pk_bytes==public_width &&
+                      c->sizes.m_bytes==message_width && c->sizes.ct_bytes==wire_width;
+    ensures ready!=0 ==> (\forall integer k; 0<=k< CH_LIMBS ==> c->half.v[k]==(ch_word)half_limb(k));
+*/
+int ch_init(ch_ctx *c,unsigned profile);
+/*@ requires \valid(p+(0..n-1));
+    assigns p[0..n-1];
+    ensures \forall integer j; 0<=j<n ==> p[j]==0;
+*/
+void ch_clear(unsigned char *p,size_t n);
+/*@ requires \valid(p);
+    requires n==sizeof(*p);
+    assigns *p;
+*/
+void wipe_pair(pair *p,size_t n);
+/*@ requires \valid(dst+(0..n-1));
+    requires dst != \null;
+    assigns dst[0..n-1];
+    ensures n==expected ==> (\forall integer j; 0<=j<n ==> dst[j]==0);
+    ensures n!=expected ==> (\forall integer j; 0<=j<n ==> dst[j]==\old(dst[j]));
+*/
+@@OUTPUT@@
+
+/*@ requires \valid(a) && \valid_read(in+(0..len-1));
+    requires 0<len<=CH_PK_MAX;
+    assigns *a;
+*/
+void ch_read(ch_num *a,const unsigned char *in,size_t len);
+/*@ requires \valid_read(a);
+    assigns \nothing;
+    ensures \result == (trivial!=0 ? 1:0);
+*/
+int ch_zero(const ch_num *a);
+/*@ requires \valid_read(a) && \valid_read(b);
+    assigns \nothing;
+    ensures \result < 0 <==> order<0;
+*/
+int ch_cmp(const ch_num *a,const ch_num *b);
+/*@ requires \valid_read(c) && \valid(t) && \valid_read(a);
+    assigns *t;
+*/
+void ch_mont(const ch_ctx *c,ch_num *t,const ch_num *a);
+/*@ requires \valid_read(c) && \valid_read(t);
+    assigns \nothing;
+    ensures \result != 0 <==> valid_public!=0;
+*/
+int ch_valid(const ch_ctx *c,const ch_num *t);
+/*@ requires \valid_read(c) && \valid(ct+(0..c->sizes.ct_bytes-1));
+    requires \valid(key+(0.. CH_KEY_BYTES-1)) && \valid_read(pk+(0..c->sizes.pk_bytes-1));
+    requires \valid_read(u) && \valid_read(m);
+    requires \separated(ct+(0..c->sizes.ct_bytes-1),key+(0.. CH_KEY_BYTES-1));
+    requires \forall integer k; 0<=k< CH_LIMBS ==> m->x.v[k]==(ch_word)high_limb(k);
+    requires \forall integer k; 0<=k< CH_LIMBS ==> m->y.v[k]==(ch_word)low_limb(k);
+    assigns ct[0..c->sizes.ct_bytes-1],key[0.. CH_KEY_BYTES-1];
+    ensures \result == (encrypted!=0 ? 1:0);
+    ensures \forall integer j; 0<=j<c->sizes.ct_bytes ==> ct[j]==(unsigned char)packet(j);
+    ensures \forall integer j; 0<=j<CH_KEY_BYTES ==> key[j]==(unsigned char)secret(j);
+*/
+static int encrypt(const ch_ctx *c,unsigned char *ct,unsigned char *key,
+                   const unsigned char *pk,const ch_num *u,const pair *m);
+@@KEEP@@
+
+/*@ requires 0 < key_len <= CH_KEY_BYTES;
+    requires 0 < ct_len <= CH_CT_MAX;
+    requires 0 < pk_len <= CH_PK_MAX;
+    requires key!=\null && ct!=\null && pk!=\null;
+    requires \valid(key+(0..key_len-1)) && \valid(ct+(0..ct_len-1)) &&
+          \valid_read(pk+(0..pk_len-1));
+    requires \separated(key+(0..key_len-1), ct+(0..ct_len-1), pk+(0..pk_len-1),
+          &cursor,&decoded,consumed+(0.. CH_M_MAX-1),&first);
+    requires rng==provider && rng!=\null;
+    requires cursor==0 && decoded==0;
+    requires 0<public_width<=CH_PK_MAX;
+    requires public_width<=message_width<=CH_M_MAX;
+    requires 0<wire_width<=CH_CT_MAX;
+    assigns key[0..key_len-1],ct[0..ct_len-1],cursor,decoded,consumed[0.. CH_M_MAX-1],first;
+    ensures exact: status(ct_len,key_len,pk_len,\result);
+    ensures reached: cursor>0 <==> invoked(ct_len,key_len,pk_len);
+    ensures random_iff: \result==CH_RANDOM <==> cursor>0 && !okay(cursor-1);
+    ensures first_failure: \result==CH_RANDOM ==> 1<=cursor<=256 &&
+                         (\forall integer k; 0<=k<cursor-1 ==> okay(k));
+    ensures all_calls: \result!=CH_RANDOM && cursor>0 ==> cursor==256 &&
+                         (\forall integer k; 0<=k<256 ==> okay(k));
+    ensures wrong_key: (ready==0 || key_len!=CH_KEY_BYTES) ==>
+           (\forall integer j; 0<=j<key_len ==> key[j]==\old(key[j]));
+    ensures wrong_ct: (ready==0 || ct_len!=wire_width) ==>
+           (\forall integer j; 0<=j<ct_len ==> ct[j]==\old(ct[j]));
+    ensures key_bytes: ready!=0 && key_len==CH_KEY_BYTES ==>
+          (\forall integer j; 0<=j<key_len ==> key[j]==(\result==CH_OK ? (unsigned char)secret(j) : 0));
+    ensures ct_bytes: ready!=0 && ct_len==wire_width ==>
+          (\forall integer j; 0<=j<ct_len ==> ct[j]==(\result==CH_OK ? (unsigned char)packet(j) : 0));
+*/

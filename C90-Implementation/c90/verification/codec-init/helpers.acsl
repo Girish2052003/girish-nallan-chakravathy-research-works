@@ -1,0 +1,134 @@
+#include "internal.h"
+#include "shake.h"
+@@PAIR@@
+
+@@BITAND@@
+@@PROFILE@@
+/*@ predicate digits{L}(signed char *e, integer n) =
+    \forall integer i; 0 <= i < n ==> -8 <= e[i] <= 7;
+    predicate ctx_init{L}(ch_ctx *c) =
+    \initialized(&c->profile) && \initialized(&c->n) && \initialized(&c->salt_bits) &&
+    \initialized(&c->sizes.pk_bytes) && \initialized(&c->sizes.m_bytes) &&
+    \initialized(&c->sizes.ct_bytes) && \initialized(&c->sizes.sk_bytes) &&
+    \initialized(&c->words) && \initialized(&c->factor) &&
+    \initialized(c->primes + (0 .. c->n-1)) &&
+    \initialized(c->p.v + (0 .. CH_LIMBS-1)) &&
+    \initialized(c->half.v + (0 .. CH_LIMBS-1)) &&
+    \initialized(c->order.v + (0 .. CH_LIMBS-1)) &&
+    \initialized(c->one.v + (0 .. CH_LIMBS-1)) &&
+    \initialized(c->two.v + (0 .. CH_LIMBS-1)) &&
+    \initialized(c->rr.v + (0 .. CH_LIMBS-1));
+*/
+
+/*@ requires kept <= CH_CT_MAX;
+    requires \valid_read(dst+(-kept ..-1));
+    requires \initialized(dst+(-kept ..-1));
+    requires \valid(dst + (0 .. n-1));
+    requires \valid_read(src + (0 .. n-1));
+    requires \initialized(src + (0 .. n-1));
+    requires \separated(dst + (0 .. n-1),src + (0 .. n-1));
+    assigns dst[0 .. n-1];
+    ensures \initialized(dst + (0 .. n-1));
+    ensures \forall integer k; 0 <= k < n ==> dst[k] == src[k];
+    ensures preserved: \initialized(dst+(-kept .. n-1)); */
+static void copy_bytes(unsigned char *dst, const unsigned char *src, size_t n, size_t kept)
+{
+    size_t i;
+    /*@ loop invariant 0 <= i <= n;
+        loop invariant \initialized(&i);
+        loop invariant \initialized(dst + (0 .. i-1));
+        loop invariant \forall integer k; 0 <= k < i ==> dst[k] == src[k];
+        loop invariant preserved: \initialized(dst+(-kept ..-1));
+        loop assigns i,dst[0 .. n-1];
+        loop variant n-i; */
+    for (i = 0; i < n; ++i) dst[i] = src[i];
+}
+
+/*@ requires kept <= CH_CT_MAX;
+    requires dst == base + kept;
+    requires \valid(base + (0 .. kept+n-1));
+    requires \initialized(base + (0 .. kept-1));
+    requires \valid(dst + (0 .. n-1));
+    requires \valid_read(src + (0 .. n-1));
+    requires \initialized(src + (0 .. n-1));
+    requires \separated(dst + (0 .. n-1),src + (0 .. n-1));
+    assigns dst[0 .. n-1];
+    ensures \initialized(dst + (0 .. n-1));
+    ensures \forall integer k; 0 <= k < n ==> dst[k] == src[k];
+    ensures preserved: \initialized(base + (0 .. kept+n-1)); */
+static void copy_packet(unsigned char *dst, const unsigned char *src, size_t n, unsigned char *base, size_t kept)
+{
+    size_t i;
+    /*@ loop invariant 0 <= i <= n;
+        loop invariant \initialized(&i);
+        loop invariant \initialized(dst + (0 .. i-1));
+        loop invariant \forall integer k; 0 <= k < i ==> dst[k] == src[k];
+        loop invariant preserved: \initialized(base + (0 .. kept+i-1));
+        loop assigns i,dst[0 .. n-1];
+        loop variant n-i; */
+    for (i = 0; i < n; ++i) dst[i] = src[i];
+}
+
+/*@ requires \valid(dst + (0 .. n-1));
+    requires x == 0;
+    assigns dst[0 .. n-1];
+    ensures \initialized(dst + (0 .. n-1));
+    ensures \forall integer k; 0 <= k < n ==> dst[k] == 0; */
+static void zero_bytes(unsigned char *dst, int x, size_t n)
+{
+    size_t i;
+    /*@ loop invariant 0 <= i <= n;
+        loop invariant \initialized(&i);
+        loop invariant \initialized(dst + (0 .. i-1));
+        loop invariant \forall integer k; 0 <= k < i ==> dst[k] == 0;
+        loop assigns i,dst[0 .. n-1];
+        loop variant n-i; */
+    for (i = 0; i < n; ++i) dst[i] = (unsigned char)x;
+}
+
+/*@ requires \valid(p+(0 .. n-1));
+    assigns p[0 .. n-1]; */
+void clear_bytes(unsigned char *p, size_t n);
+/*@ requires \valid(e+(0 .. n-1)); assigns e[0..n-1]; */
+void erase_digits(signed char *e, size_t n);
+/*@ requires \valid(p);
+    requires n == sizeof(*p);
+    assigns *p; */
+void erase_num(ch_num *p, size_t n);
+
+/*@ requires \valid_read(c);
+    requires ready(c);
+    requires ctx_init(c);
+    requires \valid_read(a);
+    requires \initialized(a->v + (0 .. CH_LIMBS-1));
+    requires \valid(out);
+    requires \valid_read(e + (0 .. c->n-1));
+    requires \initialized(e + (0 .. c->n-1));
+    requires digits(e,c->n);
+    requires \separated(c,out,e+(0 .. c->n-1));
+    assigns *out;
+    ensures \initialized(out->v + (0 .. CH_LIMBS-1));
+    ensures 0 <= \result <= 1; */
+int ch_act(const ch_ctx *c, ch_num *out, const ch_num *a, const signed char *e);
+
+/*@ requires \valid_read(c);
+    requires ready(c);
+    requires ctx_init(c);
+    requires \valid_read(a);
+    requires \initialized(a->v + (0 .. CH_LIMBS-1));
+    assigns \nothing;
+    ensures 0 <= \result <= 1; */
+int ch_valid(const ch_ctx *c, const ch_num *a);
+
+/*@ requires \valid_read(in+(0 .. in_len-1));
+    requires \initialized(in+(0 .. in_len-1));
+    requires \valid(out+(0 .. out_len-1));
+    requires \separated(out+(0 .. out_len-1),in+(0 .. in_len-1));
+    assigns out[0 .. out_len-1];
+    ensures \initialized(out+(0 .. out_len-1)); */
+void ch_shake(unsigned char *out, size_t out_len,
+              const unsigned char *in, size_t in_len);
+
+@@FIELD@@
+@@COPY@@
+@@NIBBLE@@

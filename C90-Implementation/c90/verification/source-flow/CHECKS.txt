@@ -1,0 +1,32 @@
+Three C90 configurations agree on the source dependency graph.
+functions 81 contexts 210 cells 5517
+rules 9119 observations 1883
+advance 8
+alias 5
+branch 100
+cursor 1
+divide 106
+failure-flag 2
+index 484
+indirect 720
+length 32
+loop 184
+offset 32
+pointer-store 3
+provider 3
+recursive-public 2
+shift 129
+short 59
+switch 3
+ternary 10
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+'ChordFlow.publicInputs' depends on axioms: [propext, Quot.sound]
+'ChordFlow.putPreserves' depends on axioms: [propext, Quot.sound]
+'ChordFlow.sound' depends on axioms: [propext, Quot.sound]
+'ChordFlow.member' depends on axioms: [propext]
+'ChordFlow.indexedSound' depends on axioms: [propext, Quot.sound]
+'ChordFlow.join' depends on axioms: [propext]
+'ChordFlow.projectedFailure' does not depend on any axioms
+'ChordFlow.certified' depends on axioms: [propext, Quot.sound]
+'ChordFlow.indexedCertificate' depends on axioms: [propext, Quot.sound]
+The extractor classified the synthetic branch as private. Lean rejected the invalid edge.

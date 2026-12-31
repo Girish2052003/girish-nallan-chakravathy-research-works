@@ -32,7 +32,7 @@ for arch in LP64 ILP32; do
         grep -E '^\*\* 0 of |^VERIFICATION SUCCESSFUL' "$work/log"
     done <<'CASES'
 param 128 83 65
-param 192 115 97
+param 192 116 98
 param 256 147 129
 G 128 220 93
 G 192 316 136
@@ -40,6 +40,7 @@ G 256 412 178
 H 128 220 32
 H 192 316 32
 H 256 412 32
+edge folded-width 115 97
 edge empty 0 32
 edge short 135 135
 edge exact 136 136

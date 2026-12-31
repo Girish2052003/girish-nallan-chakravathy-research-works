@@ -1,0 +1,14 @@
+gcc
+Profile 0 size, guard, failure and erase tests passed
+Profile 0 last-draw keypair, ciphertext, keys, tails and erasure passed
+Profile 128 size, guard, failure and erase tests passed
+Profile 128 last-draw keypair, ciphertext, keys, tails and erasure passed
+Profile 192 size, guard, failure and erase tests passed
+Profile 192 last-draw keypair, ciphertext, keys, tails and erasure passed
+Profile 256 size, guard, failure and erase tests passed
+Profile 256 last-draw keypair, ciphertext, keys, tails and erasure passed
+  passed
+clang-small
+  passed
+sanitize
+  passed

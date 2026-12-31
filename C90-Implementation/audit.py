@@ -10,7 +10,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from assurance.helper_audit import decl, reported
 from assurance.record_audit import check_records
-from assurance import c_inputs
+from assurance import c_inputs, ledger
 
 ROOT = Path(__file__).resolve().parent
 V = ROOT / "c90/verification"
@@ -35,6 +35,9 @@ def proof_inventory():
         (V/"reads/CHECKS.txt", [V/"reads"]),
         (V/"reads/arguments/CHECKS.txt", [V/"reads/arguments"]),
         (V/"decision/CHECKS.txt", [V/"decision"]),
+        (V/"action-links/CHECKS.txt", [V/"action-links"]),
+        (V/"source-flow/CHECKS.txt", [V/"source-flow"]),
+        (V/"tape-trace/CHECKS.txt", [V/"tape-trace"]),
         (V/"abscissa/CHECKS.txt", [V/"abscissa"]),
         (V/"stack-use/CHECKS.txt", [V/"stack-use"]),
         (V/"ranges/CHECKS.txt", [V/"ranges"]),
@@ -122,10 +125,11 @@ def execution_records():
     print(f"{count} recorded actions, {slots} visits, {batches} batches")
     for folder, script, expected in [(visits,"witness.py","Data.lean"),
                                       (V/"projective","derive.py","LadderCode.lean"),
+                                      (V/"action-links","source.py","ActionSource.lean"),
                                       (V/"abscissa","source.py","ArraySource.lean")]:
         out = subprocess.check_output([sys.executable,"-B",script],cwd=folder)
         require(out==(folder/expected).read_bytes(), expected)
-    print("Generated visits, ladder and public validation sources match")
+    print("Generated visits, ladder, validation and action sources match")
     eva = V/"eva"
     cases = set()
     for f in ("core.txt","group-hash.txt","wire.txt"):
@@ -143,7 +147,11 @@ if __name__ == "__main__":
     proof_inventory()
     sys.stdout.flush()
     execution_records()
-    check_records()
+    bounded = check_records()
+    sys.stdout.flush()
+    report = subprocess.check_output([sys.executable,"-IB","assurance/deep_audit.py"], text=True)
+    print(report,end="")
+    ledger.verify(report,bounded)
     inputs = c_inputs.check()
     c_inputs.controls()
     print(f"{inputs} C files and headers assigned to replay groups, four change controls rejected")

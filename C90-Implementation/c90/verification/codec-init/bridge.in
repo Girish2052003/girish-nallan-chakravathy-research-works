@@ -1,0 +1,104 @@
+/* Verification only. The inputs are arbitrary initialized limb arrays. */
+#include "internal.h"
+#include <assert.h>
+#include <stddef.h>
+#define SEPARATE(t,a,b) assert(offsetof(t,a) + sizeof(((t *)0)->a) <= offsetof(t,b))
+#ifndef EXPECT_BITS
+#define EXPECT_BITS 32
+#define EXPECT_LIMB 32
+#endif
+
+@@PAIR@@
+@@WORK@@
+@@COPY@@
+
+extern void __CPROVER_assert(int, const char *);
+extern ch_num nondet_num(void);
+extern pair nondet_pair(void);
+
+void compare(void)
+{
+    ch_num t, u, *v, ordinary, before, actual;
+    pair input, old, target;
+    pair *m;
+    encrypt_work w;
+    unsigned i;
+    __CPROVER_assert(sizeof(unsigned) * CHAR_BIT == EXPECT_BITS, "expected int width");
+    __CPROVER_assert(CH_W == EXPECT_LIMB, "expected limb width");
+    SEPARATE(pair,x,y);
+    SEPARATE(pad_work,zero,a);
+    SEPARATE(pad_work,a,b);
+    SEPARATE(pad_work,b,u);
+    SEPARATE(pad_work,u,v);
+    SEPARATE(pad_work,v,t);
+    SEPARATE(encrypt_work,raw,msg);
+    SEPARATE(encrypt_work,msg,e);
+    SEPARATE(encrypt_work,e,v);
+    SEPARATE(encrypt_work,v,body);
+    t = nondet_num();
+    before = t;
+    v = &ordinary;
+    @@POP@@
+    actual = nondet_num();
+    v = &actual;
+    @@POP_COPY@@
+    for (i = 0; i < CH_LIMBS; ++i) {
+        assert(actual.v[i] == ordinary.v[i]);
+        assert(t.v[i] == before.v[i]);
+    }
+    u = nondet_num();
+    before = u;
+    v = &ordinary;
+    @@TRANSLATE@@
+    actual = nondet_num();
+    v = &actual;
+    @@TRANSLATE_COPY@@
+    for (i = 0; i < CH_LIMBS; ++i) {
+        assert(actual.v[i] == ordinary.v[i]);
+        assert(u.v[i] == before.v[i]);
+    }
+    input = nondet_pair();
+    m = &input;
+    old = input;
+    @@ENCRYPT@@
+    target = w.body;
+    w.body = nondet_pair();
+    @@ENCRYPT_COPY@@
+    for (i = 0; i < CH_LIMBS; ++i) {
+        assert(w.body.x.v[i] == target.x.v[i]);
+        assert(w.body.y.v[i] == target.y.v[i]);
+        assert(input.x.v[i] == old.x.v[i]);
+        assert(input.y.v[i] == old.y.v[i]);
+    }
+}
+
+extern unsigned nondet_unsigned(void);
+static unsigned nibble(unsigned v, unsigned b, unsigned j)
+{
+    return v | (b << j);
+}
+
+void digits(void)
+{
+    unsigned v, b, j, k, previous, expected;
+    unsigned char a[1];
+    size_t n;
+    __CPROVER_assert(sizeof(unsigned) * CHAR_BIT == EXPECT_BITS, "expected int width");
+    __CPROVER_assert(CH_W == EXPECT_LIMB, "expected limb width");
+    v = nondet_unsigned() & 15U;
+    b = nondet_unsigned() & 1U;
+    assert((unsigned)(b != 0) == b);
+    assert(((int)b != 0) == (int)b);
+    j = nondet_unsigned() & 3U;
+    assert(nibble(v,b,j) <= 15U);
+    n = 1;
+    k = nondet_unsigned() & 7U;
+    a[0] = (unsigned char)nondet_unsigned();
+    previous = v;
+    @@TERM@@
+    expected = v;
+    v = previous;
+    @@TERM_COPY@@
+    assert(v == expected);
+    assert(v <= 15U);
+}

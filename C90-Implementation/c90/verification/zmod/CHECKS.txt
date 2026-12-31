@@ -64,4 +64,12 @@ Checking Concrete.lean
 'Chord.C90.ZWords.plain_witness' depends on axioms: [propext, Quot.sound]
 'Chord.C90.ZWords.message_witness' depends on axioms: [propext, Quot.sound]
 'Chord.C90.ZWords.concreteFields' depends on axioms: [propext, Classical.choice, Quot.sound]
-Checked all 36 local theorems and 3 additional definitions.
+Checking Scan.lean
+'Chord.C90.ZWords.scan_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.C90.ZWords.scan_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.C90.ZWords.scan_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.C90.ZWords.scan_unit' depends on axioms: [propext, Quot.sound]
+'Chord.C90.ZWords.scan_successor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.C90.ZWords.scan_start' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.C90.ZWords.scan_progress' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked all 43 local theorems and 3 additional definitions.

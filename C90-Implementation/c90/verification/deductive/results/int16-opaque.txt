@@ -1,0 +1,30 @@
+int16 opaque x86_16 -UCH_SMALL
+annotated 3ac71f8347f2969e3d67e50626b81fdff9914945cf48af096e310bbcf42b366b
+selection a3bd47a94cb2f24ca49895fc177f6b9a30b9f0601f17575f57989ef6aca45da9
+select_words 32 15 8 2 0 69803b6173e73ca61a6c6511df12f205b545649a63723938ae021acc0a1cc878
+total 32 15 8 2 0
+goal select_words select_words_assert_rte_index_bound 1
+goal select_words select_words_assert_rte_index_bound_2 1
+goal select_words select_words_assert_rte_index_bound_3 1
+goal select_words select_words_assert_rte_initialization 1
+goal select_words select_words_assert_rte_initialization_2 1
+goal select_words select_words_assert_rte_initialization_3 1
+goal select_words select_words_assert_rte_initialization_4 1
+goal select_words select_words_assert_rte_initialization_5 1
+goal select_words select_words_assert_rte_initialization_6 1
+goal select_words select_words_assert_rte_initialization_7 1
+goal select_words select_words_assert_rte_initialization_8 1
+goal select_words select_words_assert_rte_initialization_9 1
+goal select_words select_words_assert_rte_mem_access 1
+goal select_words select_words_assert_rte_mem_access_2 1
+goal select_words select_words_assert_rte_mem_access_3 1
+goal select_words select_words_assigns 4
+goal select_words select_words_ensures 1
+goal select_words select_words_loop_assigns 2
+goal select_words select_words_loop_invariant 2
+goal select_words select_words_loop_invariant_2 2
+goal select_words select_words_loop_invariant_3 2
+goal select_words select_words_loop_invariant_4 2
+goal select_words select_words_loop_variant 2
+volatile unsafe read-access to volatile l-value
+volatile unsafe write-access to volatile l-value

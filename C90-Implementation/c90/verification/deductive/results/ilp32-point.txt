@@ -1,0 +1,48 @@
+ilp32 point x86_32 -UCH_SMALL
+annotated 2ed140900818f00df0e514a3eef0207b4d1088fd7c2143860f7a3cb1d35e7933
+selection 94f33c0c8b9c40c272a2f09b7adecc4586c3754ec1a12537561b26707b53233b
+ch_param 101 7 0 0 31 50cbec30fcc190f84fa171ede67e7b8b5e95ca545cf08a7dce30c041a9b545bd
+total 101 7 0 0 31
+goal ch_param ch_bits_requires 1
+goal ch_param ch_lt_requires 1
+goal ch_param ch_lt_requires_2 1
+goal ch_param ch_mont_requires 1
+goal ch_param ch_mont_requires_2 1
+goal ch_param ch_mont_requires_3 1
+goal ch_param ch_mont_requires_4 1
+goal ch_param ch_mont_requires_5 1
+goal ch_param ch_mont_requires_6 1
+goal ch_param ch_norm_requires 1
+goal ch_param ch_norm_requires_2 1
+goal ch_param ch_norm_requires_3 1
+goal ch_param ch_norm_requires_4 1
+goal ch_param ch_norm_requires_5 1
+goal ch_param ch_norm_requires_6 1
+goal ch_param ch_param_assert 1
+goal ch_param ch_param_assert_2 1
+goal ch_param ch_param_assert_3 1
+goal ch_param ch_param_assert_rte_index_bound 1
+goal ch_param ch_param_assert_rte_index_bound_2 1
+goal ch_param ch_param_assert_rte_index_bound_3 1
+goal ch_param ch_param_assert_rte_index_bound_4 1
+goal ch_param ch_param_assert_rte_mem_access 1
+goal ch_param ch_param_assert_rte_mem_access_2 1
+goal ch_param ch_param_assert_rte_shift 1
+goal ch_param ch_param_assigns 60
+goal ch_param ch_read_requires 1
+goal ch_param ch_read_requires_2 1
+goal ch_param ch_select_requires 1
+goal ch_param ch_select_requires_2 1
+goal ch_param ch_set_requires 1
+goal ch_param ch_shake_requires 1
+goal ch_param ch_shake_requires_2 1
+goal ch_param ch_write_requires 1
+goal ch_param ch_write_requires_2 1
+goal ch_param clear_bytes_requires 1
+goal ch_param clear_bytes_requires_2 1
+goal ch_param copy_bytes_requires 1
+goal ch_param copy_bytes_requires_2 1
+goal ch_param copy_bytes_requires_3 1
+goal ch_param erase_num_requires 1
+goal ch_param erase_num_requires_2 1
+requires Memory model hypotheses for function 'ch_param': /*@ behavior wp_typed: requires \separated(c + (..), (unsigned char const *)ch_param_prefix + (..)); requires \separated(a, (unsigned char const *)ch_param_prefix + (..)); requires \separated(r, (unsigned char const *)ch_param_prefix + (..)); */ void ch_param(ch_ctx const *c, ch_num *r, ch_num const *a, unsigned int step);

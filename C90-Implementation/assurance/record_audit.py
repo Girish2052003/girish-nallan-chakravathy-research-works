@@ -82,10 +82,22 @@ def tabulated(folder, table, files, count, properties):
 
 
 def bounded_checks():
-    sponge = ["param 128 83 65", "param 192 115 97", "param 256 147 129",
+    # The batch parameter uses the full field, including the 777th bit.
+    schedules=(V/"limbs/Schedules.lean").read_text()
+    widths=[]
+    for p in (128,192,256):
+        values=[]
+        for bits in (16,32):
+            matches=re.findall(r"^theorem profile"+str(p)+"_"+str(bits)+r" : Profile [^\n]+\n (0x[0-9a-fA-F]+)$",schedules,re.M)
+            require(len(matches)==1,(p,bits))
+            values.append(int(matches[0],16))
+        require(values[0]==values[1],p)
+        n=(values[0].bit_length()+7)//8
+        widths.append(f"param {p} {18+n} {n}")
+    sponge = widths + [
               "G 128 220 93", "G 192 316 136", "G 256 412 178",
               "H 128 220 32", "H 192 316 32", "H 256 412 32",
-              "edge empty 0 32", "edge short 135 135", "edge exact 136 136",
+              "edge folded-width 115 97", "edge empty 0 32", "edge short 135 135", "edge exact 136 136",
               "edge long 137 137", "edge none 136 0"]
     guards = []
     for arch in ("LP64", "LP64-small", "ILP32"):
@@ -94,7 +106,20 @@ def bounded_checks():
         guards += batch_words([arch], ["clear-bytes clear"],
                               "1 2 4 32 38 52 65 66 97 129 250 374 498".split())
     check_sums(V/"guards", (V/"guards/Reviewed.sha256").read_text())
+    be = V/"big-endian"
+    report = (be/"RESULTS.txt").read_text()
+    check_sums(be, report)
+    for model in batch_words(["native","s390x"],["32","16"]):
+        for kind in ["production amalgamation matched","split tiny-enabled matched","exhaustive tiny field passed",
+                     "tests/kat light passed","checked/test light passed","tape/test light passed"]:
+            require(report.splitlines().count(f"{model} {kind}")==1,(model,kind))
+    require(report.count("rejected altered tiny key")==6 and report.count("rejected reversed writer")==2,be)
+    print("Native and emulated s390x transcripts, exhaustive tiny fields and 12 light suites agreed")
     totals = [
+        brief(V/"big-endian/CBMC.txt",batch_words(["s390x","s390x-small"],
+              "sizes tiny-sizes 0 1 2 4 32 38 52 65 66 97 98 129 130 131 132 133 194 250 258 374 498 499".split())),
+        brief(V/"action-links/CBMC.txt", batch_words(["LP64","LP64-small","ILP32"],
+              ["ratio","curve","pair","quotient","carriers","slot","ladder"]), "calls.inc"),
         brief(C/"checked/CBMC.txt", batch_words(ARCH,
               ["decaps unwind 34", "keygen unwind 197", "encaps unwind 532"])),
         brief(V/"keccak/ROUND.txt", batch_words(["SAT", "Z3"], ARCH)),
@@ -138,6 +163,7 @@ def bounded_checks():
     print(f"{len(raw)} additional zero-alarm i386 radix summaries, {total} valid preconditions")
     jobs, props = map(sum, zip(*totals))
     print(f"{jobs} additional CBMC analyses, {props} property instances")
+    return jobs,props
 
 
 def eva(file, tags, end):
@@ -220,11 +246,13 @@ def packages():
             for cc in ("gcc", "clang")]
     require("14.2.0" in a[0] and "19.1.7" in b[0] and a[2:] == b[2:], "C90 build comparisons")
     require("bounded public function names agree" in a and "checked public function names agree" in a
+            and "tape public function names agree" in a
             and a[-1] == "Archive and single-file checks completed.", "C90 archives")
     for script, file in [("amalgamate.sh", "chord_bounded.c"),
-                         ("checked/amalgamate.sh", "chord_checked.c")]:
+                         ("checked/amalgamate.sh", "chord_checked.c"),
+                         ("tape/amalgamate.sh", "chord_tape.c")]:
         require(subprocess.check_output(["sh", script], cwd=C) == (C/"single"/file).read_bytes(), file)
-    print("Both single-file builds regenerated, GCC and Clang package test results agree")
+    print("All three single-file builds regenerated, GCC and Clang package test results agree")
 
 
 def executions():
@@ -287,13 +315,14 @@ def read_ranges():
 
 def check_records():
     script_proofs()
-    bounded_checks()
+    bounded = bounded_checks()
     composition()
     write_ranges()
     stack_use()
     packages()
     executions()
     read_ranges()
+    return bounded
 
 
 if __name__ == "__main__":

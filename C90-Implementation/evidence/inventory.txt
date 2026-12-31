@@ -1,19 +1,100 @@
-186 local Lean files, 1414 source dependency-report requests covered
+214 local Lean files, 1612 source dependency-report requests covered
 123 additional helper reports checked
 Dependency logs contain only propext, Quot.sound, Classical.choice or no axioms
 11 input hashes match. 40 recorded reports agree with the summary.
 This consistency check did not rerun CBMC.
 33 recorded actions, 68508 visits, 4224 batches
-Generated visits, ladder and public validation sources match
+Generated visits, ladder, validation and action sources match
 72 distinct zero-alarm Eva summaries
 42 EasyCrypt lemma records and one rejected false statement
+Native and emulated s390x transcripts, exhaustive tiny fields and 12 light suites agreed
 8 additional zero-alarm i386 radix summaries, 44 valid preconditions
-639 additional CBMC analyses, 69438 property instances
+710 additional CBMC analyses, 80642 property instances
 72 additional zero-alarm Eva summaries, 2151 valid reached properties
 232 optimized write entries matched to 59 range theorems
 751 stack site records for 12 conditional API bounds
-Both single-file builds regenerated, GCC and Clang package test results agree
+All three single-file builds regenerated, GCC and Clang package test results agree
 3 extended core records and Clang checked exchanges match, 4 checked Memcheck records
 2795 read sites including 22 excluded tails, 592 call and tail sites agree with the stack analysis
-50 C files and headers assigned to replay groups, four change controls rejected
+10 CBMC analyses, 1066 property instances in tape
+10 CBMC analyses, 642 property instances in byte-loops
+Six separate unsigned-mask wrap diagnostics matched, both negative controls rejected
+Four light and three native full tape runs agree, i386 through profile 192
+Three C90 configurations agree on the source dependency graph.
+functions 81 contexts 210 cells 5517
+rules 9119 observations 1883
+advance 8
+alias 5
+branch 100
+cursor 1
+divide 106
+failure-flag 2
+index 484
+indirect 720
+length 32
+loop 184
+offset 32
+pointer-store 3
+provider 3
+recursive-public 2
+shift 129
+short 59
+switch 3
+ternary 10
+Two nested object trace certificates with 53 function graphs each
+30009 WP goals across 60 records in the deductive package
+WP maps 81 library functions to 86 proof functions over 4 layouts
+WP verified goal instances, RTE, loop invariants, variants, requires: 19439 3564 1036 576 5876
+WP curve initialization supplement, same columns: 4462 68 120 48 3148
+Of these, 56 RTE initialization checks in the curve supplement.
+WP validator progress supplement, same columns: 629 36 32 24 249
+WP field initialization supplement, same columns: 5479 1436 1352 224 1080
+Of these, 912 RTE initialization checks. The opaque mask uses ordinary-memory semantics.
+Matched 324 projected C syntax trees in four WP layouts, 204 unchanged
+12 CBMC initialization handoffs, 5004 property instances
+3 CBMC struct assignment checks, 66 property instances
+4 CBMC value comparisons, 336 property instances
+Eva context and tape sizing, 28 analyses, 6532 source assertions
+Sampler records match inputs, 1455 WP goals, 27 CBMC cases, 1545 property instances, 2 controls
+Receiver records match inputs, 462 receiver WP goals
+Routing records match inputs, 675 routing WP goals, 1 bit-vector identity and 1 control
+Keygen records match inputs, 684 key generation WP goals
+Eva private transitions, 32 analyses, 704 assertions, 624 preconditions, 4 controls
+Checked stored inventory only. all goals 1287 204 135
+Connected callbacks, 12 CBMC analyses, 3084 property instances, 3 controls
+6388 WP goal instances, 8 CBMC runs with 292 properties, two expected CBMC rejections
+lp64-state 403 including 100 WP initialization checks
+lp64-frame 306 including 34 WP initialization checks
+lp64-schedule 162 including 10 WP initialization checks
+lp64-shake_objects 32 CBMC properties
+lp64-point_objects 48 CBMC properties
+lp64-point_width 42 CBMC properties
+lp64-point128 264 CBMC properties
+lp64-point192 264 CBMC properties
+lp64-point256 264 CBMC properties
+ilp32-state 403 including 100 WP initialization checks
+ilp32-frame 306 including 34 WP initialization checks
+ilp32-schedule 162 including 10 WP initialization checks
+ilp32-shake_objects 32 CBMC properties
+ilp32-point_objects 48 CBMC properties
+ilp32-point_width 42 CBMC properties
+ilp32-point128 264 CBMC properties
+ilp32-point192 264 CBMC properties
+ilp32-point256 264 CBMC properties
+short-frame 306 including 34 WP initialization checks
+short-point_objects 48 CBMC properties
+short-point_width 42 CBMC properties
+short-point128 264 CBMC properties
+short-point192 264 CBMC properties
+short-point256 264 CBMC properties
+int16-state 403 including 100 WP initialization checks
+int16-frame 306 including 34 WP initialization checks
+int16-schedule 162 including 10 WP initialization checks
+Record inspection only {'WP': 2919, 'initialization': 466, 'CBMC': 2710, 'negative_controls': 3}
+Stored inventory only. 3352 goals including 344 runtime checks and 256 initialization obligations.
+11 C function syntax digests, both limb configurations, Source.ec SHA-256 cff51e18daa12be9011e7d707702c1e65e68273c3c65b243ce4b59dfd461211e
+Seven expression edits changed generated terms and an eighth changed the enclosing body digest
+178 additional EasyCrypt lemma records in 31 files, three replayed dependencies and two rejected mutations
+C ledger agrees with the records, 47231 WP obligations, 853 CBMC runs and 102076 CBMC properties
+61 C files and headers assigned to replay groups, four change controls rejected
 Evidence consistency checks passed. Run replay.sh to repeat the verification.

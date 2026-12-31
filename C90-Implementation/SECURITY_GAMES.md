@@ -80,3 +80,19 @@ The abort event attains this difference. The bound $2^{-2n}+2^{-256}$ uses [cond
 ## Why this build needs additional justification
 
 The ideal transform assumes total honest encryption and exact decapsulation. The C program has two recipient draws, a 256-candidate message pool, 56 action rounds, and explicit local failure codes. Even if each successful test transcript matches exactly, the distribution conditioned on passing all these gates need not equal the ideal distribution. A transfer argument must model the failure events, any retries and any observable differences. The [counting proof](assurance/sampling/README.md) and [distribution proofs](assurance/distributions/README.md) isolate uniform sampling and show how an additional exception probability would enter under a specified coupling. No concrete SHAKE256 ideality theorem, deployment claim, external certification or numerical prediction guarantee is supplied.
+
+## From independent bytes to a classical two-stage bound
+
+The [additional EasyCrypt development](assurance/game-lift/README.md) starts at independent finite byte buffers. Equal-width slicing has the distribution of independent draws. The model checks the recipient's two trials and the full 256-row message scan. A callback failure during a later trial can cancel an earlier choice. Selection of a successful recipient conditions the raw distribution on eligibility, which includes completion of the required action.
+
+Let $P$ denote the probability that the two pools produce eligible rows. Let $M$ be the number of messages and $q_D$ the allowed number of pre-reveal decapsulation requests in the defined game. Write $Q_H$ for the event that the observer directly queries H at the selected message in the independent lazy experiment. For the setup and oracle interfaces in [Entropy.ec](assurance/game-lift/Entropy.ec), `byte_two_stage` establishes
+
+$$
+\frac12\left|\Pr[\mathrm{response}=1\mid b=1]-
+\Pr[\mathrm{response}=1\mid b=0]\right|
+\le \frac{P}{2}\left(\Pr_{\mathrm{independent}}[Q_H]+\frac{q_D}{M}\right).
+$$
+
+The pre-reveal term uses uniform conditional message atoms under the byte law and the specified injective decoder. The direct-query term still needs a bound. The result requires the separated kernel, losslessness and positive-probability hypotheses in the [game proof](assurance/game-lift/README.md). It fixes an explicit-rejection observation channel and a setup policy. A failed private setup ends the experiment before the observer starts.
+
+If the raw masked row has $L$ equally likely values, $M \le L \le 2M$ and every read succeeds, the message pool exhausts with probability $(1-M/L)^{256}\le 2^{-256}$. This calculation concerns only the sampling step. It supplies no bound on action completion, total decapsulation failure, adversarial advantage or concrete bit strength. The C source checks and typed provider proofs constrain the implementation of this experiment. Transferring its conclusion to a complete executable, an actual entropy source, SHAKE256 or a quantum oracle remains conditional.

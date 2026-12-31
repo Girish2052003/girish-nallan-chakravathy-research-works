@@ -1,0 +1,87 @@
+cc (Debian 14.2.0-19) 14.2.0
+s390x-linux-gnu-gcc-14 (Debian 14.2.0-19) 14.2.0
+qemu-s390x version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)
+Python 3.12.14
+7bb227c2cd476783fc86ab214c6b73242769a27ac85ed79042736641dd8df0e9  ../../chord.h
+d05645f569fa8d2af0f1ec7a0914e607deefc8c3b9ac30897ded51e95d3328ce  ../../internal.h
+5d4204ef03eaa9887915ac5955a9e4f55a84148c0b7e742cc5cb27bd906eb952  ../../shake.h
+f48498f61a8b3c00deb9d6569590c06aa80e379bcfe609f6e61061d285399468  ../../checked/checked.h
+4028c351dff41a634e8054787410b138fd312795a804cd7d4ddbba5e27b7abba  ../../tape/tape.h
+2c40dcc810324e0199013f380714a99d74b7fe93c283ff9a6304f490ea0bf222  ../../field.c
+2dc72d429520068f58acf99cd10ac89185583216193f55b7ba1f1f3619cc283d  ../../point.c
+90ff4fdc880db30b51f6a26bce043ac03bc1ec96597378b8704c8dd20de46daf  ../../action.c
+f6faa8b411acbf87c2089f8167ba8007b7df2d4ef862f25458e851833adf6c79  ../../shake.c
+9f93b2c32f81c5eb263b1af7f0d70aa7b91f7bfd762366ea8c8aa44b5ba9411c  ../../chord.c
+3d0ad95394c08efa50ef75f9a5723f884a3d0e8fdce97ca15e042b75587b6c7e  ../../checked/checked.c
+0f71e7d4be3e08e2fdca3c94fe422d206a1346c53dd5927e25ae855ebd417606  ../../tape/tape.c
+2db5f5e533505330a4d62568998c4fbd63d87466fd1a8effb2b53c72a5bab4ca  ../../demo.c
+4b3c4926c3498dc5c01ab27108a65db6ba479bdc77ef587e05363d332840b7e0  ../../amalgamate.sh
+f9e450fa6008535b2f1f04ff55488bfbc7a0716a30f151876524f5e3b014157e  ../../checked/amalgamate.sh
+14d9603936ecb2f2b8d2658a2a27bfd30c024193c0e7ef2caabb318bc2ed1a57  ../../tape/amalgamate.sh
+cbf2d40fbd7ef0773bac14c51fe355295044783c7cc55db159ce8871cb75cc93  ../../single/chord_tape.c
+17105b90508d7afb769d1a5c9bbf5abad8ac80984b421beb23ef8a7d9895d8db  ../../tests/kat.c
+94e87ab01627019342e6219917399dee4b22d1a489e9fa26f5db5a795245b70c  ../../tests/vectors.h
+421564378e5a637bf6fae6696887d1898a31d89516cf2c1d381deca14278a46a  ../../checked/test.c
+17eda40e66e57591d02ce2e717dd2ad24c022ac6def9641a9c1dce60b36e3f1a  ../../tape/test.c
+65338e69b2a8e3d46d63e977d40d064c509dc949a3aeb21b96bfd942060ba767  ../../tests/check_tiny_field.c
+427db142a7896b2ea258fff7a2a38aa2d0bdddee0cbae3a7a38dbfdbd307854c  ../../tests/codec.c
+14b547d94205e755dccc58b6dbd58c4ff488bc90d674106f7127d20edb79adbb  driver.c
+bac89cac560a8d67bac1219941b917fec8f874b04dd547f6a59f80ec45af88e7  reference.py
+95b16fab7bdbcb4361732be9cebef5a6b95a22535a45f2f3b670f5e253dfb319  check.sh
+Transcript production 66883 bytes SHA256 c4254a690134ca329d71b64c17866e5111d3039e2728faaf811fea18463d9db8
+Transcript tiny 72842 bytes SHA256 570479c076a595818348d5e6175bb0373370d4617179a3c1e73c986841bf1239
+native 32 production amalgamation matched
+native 32 split tiny-enabled matched
+native 32 exhaustive tiny field passed
+Profile 0 lengths, invalid encodings, entropy failure and clearing passed
+Profile 0 key generation, ciphertext, sender and recipient key matched
+Tiny re-encryption rejection, pool exhaustion and invalid secret passed
+Profile 128 lengths, invalid encodings, entropy failure and clearing passed
+Profile 192 lengths, invalid encodings, entropy failure and clearing passed
+Profile 256 lengths, invalid encodings, entropy failure and clearing passed
+native 32 tests/kat light passed
+Tiny partial-fill failure at both recipient draws and every message draw passed
+Profile 0 guards and clearing passed
+Profile 0 last-candidate exchange and zero tails passed
+Profile 128 guards and clearing passed
+Profile 192 guards and clearing passed
+Profile 256 guards and clearing passed
+native 32 checked/test light passed
+Profile 0 size, guard, failure and erase tests passed
+Profile 0 last-draw keypair, ciphertext, keys, tails and erasure passed
+Profile 128 size, guard, failure and erase tests passed
+Profile 192 size, guard, failure and erase tests passed
+Profile 256 size, guard, failure and erase tests passed
+native 32 tape/test light passed
+native 16 production amalgamation matched
+native 16 split tiny-enabled matched
+native 16 exhaustive tiny field passed
+native 16 tests/kat light passed
+native 16 checked/test light passed
+native 16 tape/test light passed
+s390x 32 production amalgamation matched
+s390x 32 split tiny-enabled matched
+F_419, 32-bit limbs: all 419 residues passed conversion, halving, squaring, inversion and character checks
+All 175561 pairs passed addition, subtraction and Montgomery multiplication
+Each binary operation checked with separate, left and right output aliasing
+s390x 32 exhaustive tiny field passed
+s390x 32 tests/kat light passed
+s390x 32 tests/kat rejected altered tiny key
+s390x 32 checked/test light passed
+s390x 32 checked/test rejected altered tiny key
+s390x 32 tape/test light passed
+s390x 32 tape/test rejected altered tiny key
+s390x 32 rejected reversed writer
+s390x 16 production amalgamation matched
+s390x 16 split tiny-enabled matched
+F_419, 16-bit limbs: all 419 residues passed conversion, halving, squaring, inversion and character checks
+All 175561 pairs passed addition, subtraction and Montgomery multiplication
+Each binary operation checked with separate, left and right output aliasing
+s390x 16 exhaustive tiny field passed
+s390x 16 tests/kat light passed
+s390x 16 tests/kat rejected altered tiny key
+s390x 16 checked/test light passed
+s390x 16 checked/test rejected altered tiny key
+s390x 16 tape/test light passed
+s390x 16 tape/test rejected altered tiny key
+s390x 16 rejected reversed writer

@@ -10,7 +10,7 @@ FIXTURES = tests/kat.c tests/vectors.h
 TINY = -DCH_TEST_TINY
 .PHONY: all check full clean fixtures affine actions sanitize single-check
 
-all: libchord.a libchord-checked.a chord_demo
+all: libchord.a libchord-checked.a libchord-tape.a chord_demo
 
 %.o: %.c $(HEADERS)
 	$(BUILD) -c $< -o $@
@@ -19,6 +19,11 @@ libchord.a: $(OBJ)
 	$(AR) rcs $@ $^
 
 checked/checked.o: checked/checked.h
+
+tape/tape.o: tape/tape.h checked/checked.h
+
+libchord-tape.a: $(OBJ) checked/checked.o tape/tape.o
+	$(AR) rcs $@ $^
 
 libchord-checked.a: $(OBJ) checked/checked.o
 	$(AR) rcs $@ $^
@@ -32,7 +37,7 @@ kat: $(SRC) $(HEADERS) $(FIXTURES)
 kat-small: $(SRC) $(HEADERS) $(FIXTURES)
 	$(BUILD) $(TINY) -DCH_SMALL $(SRC) tests/kat.c -o $@
 
-single-check: single/chord_bounded.c single/chord_checked.c
+single-check: single/chord_bounded.c single/chord_checked.c single/chord_tape.c
 	sh amalgamate.sh | cmp - $<
 	$(BUILD) -DCH_DEMO $< -o demo-single
 	$(BUILD) $(TINY) $< tests/kat.c -o kat-single
@@ -40,6 +45,9 @@ single-check: single/chord_bounded.c single/chord_checked.c
 	sh checked/amalgamate.sh | cmp - single/chord_checked.c
 	$(BUILD) $(TINY) single/chord_checked.c checked/test.c -o kat-checked-single
 	./kat-checked-single light
+	sh tape/amalgamate.sh | cmp - single/chord_tape.c
+	$(BUILD) $(TINY) single/chord_tape.c tape/test.c -o kat-tape-single
+	./kat-tape-single light
 
 check: all kat kat-small single-check
 	./kat light
@@ -71,7 +79,7 @@ sanitize:
 	./kat-sanitize-small light
 
 clean:
-	$(RM) $(OBJ) checked/checked.o libchord.a libchord-checked.a kat-checked-single chord_demo demo-single kat kat-small kat-single kat-sanitize kat-sanitize-small
+	$(RM) $(OBJ) checked/checked.o tape/tape.o libchord-tape.a kat-tape-single libchord.a libchord-checked.a kat-checked-single chord_demo demo-single kat kat-small kat-single kat-sanitize kat-sanitize-small
 	$(RM) check-affine check-affine-small check-actions check-actions-small check-tiny check-tiny-small
 
 .PHONY: tiny-field

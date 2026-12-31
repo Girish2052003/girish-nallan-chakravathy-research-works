@@ -1,0 +1,20 @@
+functions 81 contexts 210 cells 5517
+rules 9119 observations 1883
+advance 8
+alias 5
+branch 100
+cursor 1
+divide 106
+failure-flag 2
+index 484
+indirect 720
+length 32
+loop 184
+offset 32
+pointer-store 3
+provider 3
+recursive-public 2
+shift 129
+short 59
+switch 3
+ternary 10

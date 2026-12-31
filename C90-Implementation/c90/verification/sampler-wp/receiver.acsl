@@ -1,0 +1,143 @@
+#define ch_clear unused_clear_declaration
+#include "internal.h"
+#undef ch_clear
+typedef struct { ch_num x, y; } pair;
+@@TYPE@@
+
+/*@ axiomatic Trial {
+      logic integer ready;
+      logic integer parsed;
+      logic integer base_ok;
+      logic integer trivial;
+      logic integer pad_ok;
+      logic integer replay_ok;
+      logic integer count;
+      logic integer public_width;
+      logic integer secret_width;
+      logic integer wire_width;
+      logic integer repeated(integer j);
+      logic integer secret(integer j);
+    } */
+
+/*@ predicate is_bit(integer x) = x==0 || x==1;
+    predicate usable = (base_ok!=0) && (pad_ok!=0) && (replay_ok!=0);
+    predicate top_bad(integer b) = (count & 1)!=0 && (b & 240)!=0;
+    predicate malformed(integer b) = top_bad(b) || ((base_ok!=0) && (trivial!=0));
+    predicate same{L}(unsigned char *p, integer n) =
+        \forall integer j; 0<=j<n ==> p[j] == (unsigned char)repeated(j);
+    predicate status{L}(integer k, integer s, integer b, unsigned char *p, integer n, integer r) =
+        ready==0 || k!=CH_KEY_BYTES || s!=secret_width ? r==CH_INVALID :
+        n!=wire_width || parsed==0 ? r==CH_REJECT :
+        malformed(b) ? r==CH_INVALID : !usable ? r==CH_INTERNAL :
+        same(p,n) ? r==CH_OK : r==CH_REJECT;
+    logic integer verdict(integer d, integer o, integer m) =
+        d==1 ? CH_INVALID : (o==0 ? CH_INTERNAL : (m==0 ? CH_REJECT : CH_OK));
+    lemma gate_and: \forall integer x,y; (x==0 || x==1) && (y==0 || y==1) ==>
+         (x&y) == (x==1 ? y:0);
+    lemma gate_or: \forall integer x,y; (x==0 || x==1) && (y==0 || y==1) ==>
+         (x|y) == (x==1 ? 1:y);
+    lemma gate_result: \forall integer d,o,m; 0<=d<=1 && 0<=o<=1 && 0<=m<=1 ==>
+        CH_INVALID*d + (1-d)*(CH_INTERNAL*(1-o) + CH_REJECT*(o & (1-m))) ==
+        (d==1 ? CH_INVALID : (o==0 ? CH_INTERNAL : (m==0 ? CH_REJECT : CH_OK)));
+    lemma gate_xor: \forall integer x,y; ((x^y)==0 <==> x==y);
+    lemma gate_union: \forall unsigned x,y;
+        ((x|y) == 0 <==> x==0 && y==0);
+    lemma gate_cast: \forall unsigned char x,y;
+          ((unsigned)(x^y))==(x^y);
+*/
+/*@ requires \valid(c);
+    requires 0<count<=CH_MAX_N;
+    requires 0<public_width<=CH_PK_MAX;
+    requires 0<secret_width<=CH_SK_MAX;
+    requires 0<wire_width<=CH_CT_MAX;
+    assigns *c;
+    ensures \result != 0 <==> (ready!=0);
+    ensures (ready!=0) ==> c->n==count && c->sizes.pk_bytes==public_width &&
+                      c->sizes.sk_bytes==secret_width && c->sizes.ct_bytes==wire_width;
+*/
+int ch_init(ch_ctx *c,unsigned profile);
+/*@ requires \valid(p+(0..n-1));
+    assigns p[0..n-1];
+    ensures \forall integer j; 0<=j<n ==> p[j]==0;
+*/
+void wipe_bytes(unsigned char *p,size_t n);
+/*@ requires \valid(p);
+    requires n==sizeof(*p);
+    assigns *p;
+*/
+void ch_clear(receiver_work *p,size_t n);
+/*@ requires \valid(dst+(0..n-1));
+    requires dst != \null;
+    assigns dst[0..n-1];
+    ensures n==expected ==> (\forall integer j; 0<=j<n ==> dst[j]==0);
+    ensures n!=expected ==> (\forall integer j; 0<=j<n ==> dst[j]==\old(dst[j]));
+*/
+@@OUTPUT@@
+/*@ requires \valid_read(c) && \valid_read(ct+(0..c->sizes.ct_bytes-1));
+    requires \valid(v) && \valid(body);
+    assigns *v,*body;
+    ensures \result != 0 <==> (parsed!=0);
+*/
+static int unpack(const ch_ctx *c,const unsigned char *ct,ch_num *v,pair *body);
+/*@ requires \valid_read(c) && \valid(e+(0..c->n-1)) && \valid_read(a+(0..n-1));
+    requires offset==0 && 4*c->n<=8*n;
+    assigns e[0..c->n-1];
+*/
+static void exponents(const ch_ctx *c,signed char *e,const unsigned char *a,size_t n,unsigned offset);
+/*@ requires \valid_read(c) && \valid(u) && \valid_read(e+(0..c->n-1));
+    assigns *u;
+    ensures \result == ((base_ok!=0) ? 1:0);
+*/
+static int base_action(const ch_ctx *c,ch_num *u,const signed char *e);
+/*@ requires \valid_read(a);
+    assigns \nothing;
+    ensures \result == ((trivial!=0) ? 1:0);
+*/
+int ch_zero(const ch_num *a);
+/*@ requires \valid(out+(0..len-1)) && \valid_read(a);
+    assigns out[0..len-1];
+*/
+void ch_write(unsigned char *out, size_t len, const ch_num *a);
+/*@ requires \valid_read(c) && \valid(body) && \valid_read(peer) && \valid_read(e+(0..c->n-1));
+    requires sender==0;
+    assigns *body;
+    ensures \result == ((pad_ok!=0) ? 1:0);
+*/
+static int apply_pad(const ch_ctx *c,pair *body,const ch_num *peer,const signed char *e,int sender);
+/*@ requires \valid_read(c) && \valid(ct+(0..c->sizes.ct_bytes-1));
+    requires \valid(key+(0.. CH_KEY_BYTES-1)) && \valid_read(pk+(0..c->sizes.pk_bytes-1));
+    requires \valid_read(u) && \valid_read(m);
+    requires \separated(ct+(0..c->sizes.ct_bytes-1),key+(0.. CH_KEY_BYTES-1));
+    assigns ct[0..c->sizes.ct_bytes-1],key[0.. CH_KEY_BYTES-1];
+    ensures \result == ((replay_ok!=0) ? 1:0);
+    ensures \forall integer j; 0<=j<c->sizes.ct_bytes ==> ct[j]==(unsigned char)repeated(j);
+    ensures \forall integer j; 0<=j<CH_KEY_BYTES ==> key[j]==(unsigned char)secret(j);
+*/
+static int encrypt(const ch_ctx *c,unsigned char *ct,unsigned char *key,
+                   const unsigned char *pk,const ch_num *u,const pair *m);
+/*@ requires 0 < n <= CH_CT_MAX;
+    requires bit == 0 || bit == 1;
+    requires \valid(dst + (0..n-1));
+    assigns dst[0..n-1];
+    ensures \forall integer j; 0 <= j < n ==>
+        dst[j] == (bit == 1 ? \old(dst[j]) : 0); */
+static void keep(unsigned char *dst, size_t n, unsigned bit);
+
+/*@ requires 0 < key_len <= CH_KEY_BYTES;
+    requires 0 < ct_len <= CH_CT_MAX;
+    requires 0 < sk_len <= CH_SK_MAX;
+    requires key!=\null && ct!=\null && sk!=\null;
+    requires \valid(key+(0..key_len-1)) && \valid_read(ct+(0..ct_len-1)) &&
+          \valid_read(sk+(0..sk_len-1));
+    requires \separated(key+(0..key_len-1), ct+(0..ct_len-1), sk+(0..sk_len-1));
+    requires 0<count<=CH_MAX_N && 4*count<=8*secret_width;
+    requires 0<public_width<=CH_PK_MAX;
+    requires 0<secret_width<=CH_SK_MAX;
+    requires 0<wire_width<=CH_CT_MAX;
+    assigns key[0..key_len-1];
+    ensures exact: status(key_len,sk_len,sk[0],ct,ct_len,\result);
+    ensures wrong_buffer: (ready==0 || key_len!=CH_KEY_BYTES) ==>
+           (\forall integer j; 0<=j<key_len ==> key[j]==\old(key[j]));
+    ensures key_bytes: (ready!=0) && key_len==CH_KEY_BYTES ==>
+          (\forall integer j; 0<=j<key_len ==> key[j]==(\result==CH_OK ? (unsigned char)secret(j) : 0));
+*/

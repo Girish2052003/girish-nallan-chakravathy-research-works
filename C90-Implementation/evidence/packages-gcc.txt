@@ -12,6 +12,11 @@ Profile 0 last-candidate exchange and zero tails passed
 Profile 128 guards and clearing passed
 Profile 192 guards and clearing passed
 Profile 256 guards and clearing passed
+Profile 0 size, guard, failure and erase tests passed
+Profile 0 last-draw keypair, ciphertext, keys, tails and erasure passed
+Profile 128 size, guard, failure and erase tests passed
+Profile 192 size, guard, failure and erase tests passed
+Profile 256 size, guard, failure and erase tests passed
 Profile 0 lengths, invalid encodings, entropy failure and clearing passed
 Profile 0 key generation, ciphertext, sender and recipient key matched
 Tiny re-encryption rejection, pool exhaustion and invalid secret passed
@@ -26,6 +31,10 @@ Profile 192 lengths, invalid encodings, entropy failure and clearing passed
 Profile 256 lengths, invalid encodings, entropy failure and clearing passed
 bounded public function names agree
 checked public function names agree
+Profile 128 size, guard, failure and erase tests passed
+Profile 192 size, guard, failure and erase tests passed
+Profile 256 size, guard, failure and erase tests passed
+tape public function names agree
 Tiny partial-fill failure at both recipient draws and every message draw passed
 Profile 0 guards and clearing passed
 Profile 0 last-candidate exchange and zero tails passed

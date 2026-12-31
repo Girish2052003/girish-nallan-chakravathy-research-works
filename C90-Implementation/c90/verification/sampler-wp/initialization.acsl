@@ -1,0 +1,99 @@
+#define ch_clear unused_clear_declaration
+#include "internal.h"
+#undef ch_clear
+typedef struct { ch_num x, y; } pair;
+/*@ predicate whole{L}(unsigned char *p, integer n) =
+    \initialized(p + (0..n-1)); */
+/*@ requires 0 < n <= CH_CT_MAX;
+    requires bit == 0 || bit == 1;
+    requires \valid(dst + (0..n-1));
+    requires \initialized(dst + (0..n-1));
+    requires \valid_read(src + (0..n-1));
+    requires \initialized(src + (0..n-1));
+    requires \separated(dst + (0..n-1), src + (0..n-1));
+    assigns dst[0..n-1];
+    ensures \initialized(dst + (0..n-1));
+*/
+@@pick@@
+/*@ requires 0 < n <= CH_CT_MAX;
+    requires bit == 0 || bit == 1;
+    requires \valid(dst + (0..n-1));
+    requires \initialized(dst + (0..n-1));
+    assigns dst[0..n-1];
+    ensures \initialized(dst + (0..n-1));
+*/
+@@keep@@
+@@below@@
+
+/*@ requires 0 < n <= CH_M_MAX;
+    requires \valid(out+(0..n-1));
+    assigns out[0..n-1];
+    ensures \result != 0 ==> \initialized(out+(0..n-1));
+*/
+int provider(void *s, unsigned char *out, size_t n);
+/*@ requires 0 < n <= CH_M_MAX;
+    requires \valid(dst + (0..n-1));
+    requires x == 0;
+    assigns \result \from dst;
+    assigns dst[0..n-1];
+    ensures \initialized(dst+(0..n-1));
+*/
+void *memset(unsigned char *dst,int x,size_t n);
+/*@ requires 0 < n <= CH_M_MAX;
+    requires \valid(p + (0..n-1));
+    assigns p[0..n-1];
+    ensures \initialized(p+(0..n-1));
+*/
+void ch_clear(unsigned char *p,size_t n);
+/*@ requires \valid(a);
+    assigns *a;
+    ensures \initialized(&a->v[0]+(0.. CH_LIMBS-1));
+*/
+void ch_set(ch_num *a, unsigned x);
+/*@ requires \valid(a) && \valid_read(in+(0..len-1));
+    requires 0 < len <= CH_PK_MAX;
+    requires \initialized(in+(0..len-1));
+    assigns *a;
+    ensures \initialized(&a->v[0]+(0.. CH_LIMBS-1));
+*/
+void ch_read(ch_num *a, const unsigned char *in, size_t len);
+/*@ requires \valid(out+(0..len-1)) && \valid_read(a);
+    requires 0 < len <= CH_PK_MAX;
+    requires \initialized(&a->v[0]+(0.. CH_LIMBS-1));
+    assigns out[0..len-1];
+    ensures whole(out,len);
+*/
+void ch_write(unsigned char *out, size_t len, const ch_num *a);
+/*@ requires \valid_read(c) && \valid_read(v) && \valid(acc+(0..n-1));
+    requires 0 < c->sizes.pk_bytes <= CH_PK_MAX && c->sizes.pk_bytes <= n <= CH_M_MAX;
+    requires \initialized(&c->sizes.pk_bytes);
+    requires \initialized(&c->half.v[0]+(0.. CH_LIMBS-1));
+    requires \initialized(&v->v[0]+(0.. CH_LIMBS-1));
+    requires \initialized(acc+(0..n-c->sizes.pk_bytes-1));
+    requires suffix: whole(acc+n-c->sizes.pk_bytes,c->sizes.pk_bytes);
+    assigns acc[0..n-1];
+    ensures \initialized(acc+(0..n-1));
+*/
+static void append(const ch_ctx *c,unsigned char *acc,size_t n,const ch_num *v);
+/*@ requires \valid_read(c) && \valid(v) && \valid(a+(0..n-1));
+    requires 0 < c->sizes.pk_bytes <= CH_PK_MAX && c->sizes.pk_bytes <= n <= CH_M_MAX;
+    requires \initialized(&c->half.v[0]+(0.. CH_LIMBS-1));
+    requires \initialized(a+(0..n-1));
+    assigns a[0..n-1],*v;
+    ensures \initialized(a+(0..n-1));
+    ensures \initialized(&v->v[0]+(0.. CH_LIMBS-1));
+*/
+static void pop(const ch_ctx *c,unsigned char *a,size_t n,ch_num *v);
+
+/*@ requires \valid_read(c) && \valid(m);
+    requires \separated(c,m);
+    requires rng == provider;
+    requires \initialized(&c->sizes.pk_bytes) && \initialized(&c->sizes.m_bytes);
+    requires \initialized(&c->half.v[0]+(0.. CH_LIMBS-1));
+    requires 0 < c->sizes.pk_bytes <= CH_PK_MAX;
+    requires c->sizes.pk_bytes <= c->sizes.m_bytes <= CH_M_MAX;
+    assigns *m;
+    ensures \result != CH_RANDOM ==> \initialized(&m->x.v[0]+(0.. CH_LIMBS-1));
+    ensures \result != CH_RANDOM ==> \initialized(&m->y.v[0]+(0.. CH_LIMBS-1));
+*/
+@@draw_message@@

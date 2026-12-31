@@ -2,16 +2,22 @@
 
 **Experimental research only.** This directory contains a bounded C90 implementation, portable test fixtures and machine-checked parts of the mathematical specification. The 128, 192 and 256 profile labels are research targets. No concrete security level is established.
 
-[Five-phase verification record](CLAIMS.md) · [Reproduction guide](REPLAY.md) · [Baseline manuscript (PDF)](review/Chord-v1-review.pdf) · [Verification supplement (PDF)](review/Chord-v1-supplement.pdf) · [Build and API](c90/README.md) · [Lean proof map](assurance/standalone/README.md) · [Source provenance](RECOVERY.md) · [Chord specification](../research-isogenies/round18/CHORD.md) · [Conditional reductions](../research-isogenies/round18/CHORD_PROOFS.md)
+[C90 proof coverage](VERIFICATION.md) · [Five-phase verification record](CLAIMS.md) · [Reproduction guide](REPLAY.md) · [Baseline manuscript (PDF)](review/Chord-v1-review.pdf) · [Verification supplement (PDF)](review/Chord-v1-supplement.pdf) · [Build and API](c90/README.md) · [Lean proof map](assurance/standalone/README.md) · [Source provenance](RECOVERY.md) · [Chord specification](../research-isogenies/round18/CHORD.md) · [Conditional reductions](../research-isogenies/round18/CHORD_PROOFS.md)
 
 This is a **reconstruction**. Two C files match previously recorded hashes. The other original implementation files and the full historical verification bundle have not been restored byte for byte. [The provenance record](RECOVERY.md) distinguishes earlier reports from results obtained here.
 
 [Assumption register](ASSUMPTIONS.md) · [Security games and scope](SECURITY_GAMES.md) · [Contribution and prior work](PRIOR_ART.md)
 
+The new [single-use entropy interface](c90/tape/README.md) accepts exactly two key-generation draws or 256 message draws in one mutable buffer. The original C90 APIs and wire format are unchanged. The [proof coverage ledger](VERIFICATION.md) connects the C source, the proof inputs, their machine models and the remaining conditions. Start with the [replay guide](REPLAY.md) to reproduce an individual result.
+
 ## Checks by layer
 
 | Layer | Result in this reconstruction | Remaining boundary |
 | --- | --- | --- |
+| [C contracts](c90/verification/deductive/README.md) | [Six WP groups](VERIFICATION.md#accounting-for-the-c-proof-records) check 47,231 obligations. The main group covers all 81 definitions across four machine configurations. Eva checks the initializer and exact buffer widths | Selected preconditions and postconditions, typed projections, live storage, separation, initialized reads and arithmetic models |
+| [Entropy and outputs](c90/verification/tape-init/README.md) | Typed cursor, [connected callbacks](c90/verification/provider/README.md), draw sequence, length checks and clearing. [Sampler proofs](c90/verification/sampler-wp/README.md) cover first selection, callback failure and receiver decisions | Byte provider, disjointness, helper call effects and volatile semantics |
+| [Private action](c90/verification/action-links/README.md) | Conditional arithmetic result through all 56 rounds, a success criterion and the modeled byte exchange | Group and kernel laws, event readiness, matching representation, helper semantics and source translation |
+| [Source trace](c90/verification/source-flow/README.md) and [callback graphs](c90/verification/tape-trace/README.md) | Lean relational proof over 9,119 extracted source rules and two 53-function object graphs | Extraction, actual memory and call behavior, observables, compiler and platform |
 | [Field certificates](assurance/fields/README.md) | All three moduli proved prime | No security estimate follows |
 | [Functional specification](assurance/standalone/README.md) | Lean T1–T8 and byte API | Action and validator contracts |
 | [Limb equations](c90/verification/limbs/README.md) and [field bridge](c90/verification/zmod/README.md) | CIOS multiplication, exponentiation, inversion, character, digit-array message restoration and 391 CBMC runs | Array correspondence, C semantics, action agreement and helper contracts |
@@ -27,11 +33,13 @@ This is a **reconstruction**. Two C files match previously recorded hashes. The 
 | [Read ranges](c90/verification/reads/README.md) | 2,795 load sites classified, including 22 vector tails excluded by profile lengths. [Argument checks](c90/verification/reads/arguments/README.md) cover 592 internal calls and tail transfers | Address and frame interpretation, initialized subobjects, correct delivered arguments, external calls and ABI |
 | [Write ranges](c90/verification/ranges/README.md) | 232 of 232 previously listed write sites and six initialization records under the object contracts | Correct extraction and interpretation, input ranges, ABI, memory separation, library and helper effects |
 | [Dependence on H](c90/verification/decision/README.md) | Lean factors the reply through accepted messages. Paired C runs check gates and ciphertext equality for arbitrary H outputs | The other tapes, call results and memory contracts remain fixed |
-| [Confidentiality](SECURITY_GAMES.md) | [EasyCrypt classical game and exception bounds](assurance/easycrypt/README.md) | Computational premise, reduction mechanization and transfer to the bounded implementation |
+| [Confidentiality](SECURITY_GAMES.md) | [Classical games](assurance/easycrypt/README.md) and [conditional tape and query bounds](assurance/game-lift/README.md) | Computational premise, reduction mechanization and transfer to the bounded implementation |
 
 ## Full-size execution results
 
-GCC and Clang accepted both distribution forms under strict C90 diagnostics. The [i386 emulation](evidence/i386-full.txt), [native 16-bit-limb](evidence/small-full.txt) and [host ASan/UBSan](evidence/asan-full.txt) drivers produced identical result logs. The [Clang single-file checked build](evidence/clang-checked.txt) matched the [GCC multi-file checked build](c90/checked/FULL.txt) through the last recipient and message draws. [Memcheck](c90/verification/ct/README.md) reported no error on the small and three full-size marked-input exchanges. These runs exercise the public fixtures.
+GCC and Clang accepted the core, checked and tape distributions under strict C90 diagnostics. The [i386 emulation](evidence/i386-full.txt), [native 16-bit-limb](evidence/small-full.txt) and [host ASan/UBSan](evidence/asan-full.txt) drivers produced identical result logs. The [Clang single-file checked build](evidence/clang-checked.txt) matched the [GCC multi-file checked build](c90/checked/FULL.txt) through the last recipient and message draws. [Memcheck](c90/verification/ct/README.md) reported no error on the small and three full-size marked-input exchanges. These runs exercise the public fixtures.
+
+The [big-endian replay](c90/verification/big-endian/README.md) checks byte transcripts, exhaustive tiny-field calculations and light suites on emulated s390x and native x86-64. The transcripts include production sizes. Full-size private actions are outside that emulation result.
 
 ## Reproduce the baseline
 

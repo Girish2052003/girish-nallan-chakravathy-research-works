@@ -1,0 +1,162 @@
+/*@ predicate num{L}(ch_num *x) = \initialized(x->v+(0 .. CH_LIMBS-1));
+    predicate point_ready{L}(point *p) = num(&p->x) && num(&p->z);
+    predicate curve_ready{L}(curve *f) = num(&f->n) && num(&f->d);
+    predicate prepared{L}(ch_ctx *c) =
+           \initialized(&c->n) && \initialized(&c->words) && 1 <= c->words <= CH_LIMBS &&
+           \initialized(&c->factor) && num(&c->p) && num(&c->one) &&
+           num(&c->two) && num(&c->half) && num(&c->order) &&
+           1 <= c->n <= CH_MAX_N && \initialized(c->primes+(0 .. c->n-1));
+*/
+
+/*@ requires \valid_read(a) && num(a);
+    assigns \nothing; */
+int ch_zero(const ch_num *a);
+
+/*@ requires \valid_read(a) && num(a);
+    requires \valid_read(b) && num(b);
+    assigns \nothing; */
+int ch_cmp(const ch_num *a, const ch_num *b);
+
+/*@ requires \valid(a);
+    assigns *a;
+    ensures \forall ch_ctx *c; \valid_read(c) && \separated(c,a) &&
+               \at(prepared(c),Pre) ==> prepared(c);
+    ensures \forall curve *f; \valid_read(f) && \separated(f,a) &&
+               \at(curve_ready(f),Pre) ==> curve_ready(f);
+    ensures num(a); */
+void ch_set(ch_num *a, unsigned x);
+
+/*@ requires \valid(a) && num(a);
+    assigns *a;
+    ensures \forall ch_ctx *c; \valid_read(c) && \separated(c,a) &&
+               \at(prepared(c),Pre) ==> prepared(c);
+    ensures \forall curve *f; \valid_read(f) && \separated(f,a) &&
+               \at(curve_ready(f),Pre) ==> curve_ready(f);
+    ensures num(a); */
+void ch_scale(ch_num *a, unsigned x);
+
+/*@ requires \valid_read(c) && prepared(c);
+    requires \valid_read(a) && num(a);
+    assigns \nothing; */
+int ch_bound(const ch_ctx *c, const ch_num *a);
+
+/*@ requires \valid_read(c) && prepared(c);
+    requires \valid_read(a) && num(a);
+    assigns \nothing; */
+int ch_leg(const ch_ctx *c, const ch_num *a);
+
+/*@ requires \valid_read(c) && prepared(c);
+    requires \valid_read(a) && num(a);
+    requires \valid(r) && \separated(c,r);
+    assigns *r;
+    ensures prepared(c);
+    ensures num(&c->two);
+    ensures num(r); */
+void ch_sqr(const ch_ctx *c, ch_num *r, const ch_num *a);
+
+/*@ requires \valid_read(c) && prepared(c);
+    requires \valid_read(a) && num(a);
+    requires \valid_read(b) && num(b);
+    requires \valid(r) && \separated(c,r);
+    assigns *r;
+    ensures \initialized(&c->n);
+    ensures c->n == \old(c->n);
+    ensures prepared(c);
+    ensures \forall ch_num *x; \valid_read(x) && \separated(x,r) &&
+               \at(num(x),Pre) ==> num(x);
+    ensures \forall curve *f; \valid_read(f) && \separated(f,r) &&
+               \at(curve_ready(f),Pre) ==> curve_ready(f);
+    ensures num(r); */
+void ch_add(const ch_ctx *c, ch_num *r, const ch_num *a, const ch_num *b);
+
+/*@ requires \valid_read(c) && prepared(c);
+    requires \valid_read(a) && num(a);
+    requires \valid_read(b) && num(b);
+    requires \valid(r) && \separated(c,r);
+    assigns *r;
+    ensures prepared(c);
+    ensures num(&c->two);
+    ensures num(r); */
+void ch_sub(const ch_ctx *c, ch_num *r, const ch_num *a, const ch_num *b);
+
+/*@ requires \valid_read(c) && prepared(c);
+    requires \valid_read(a) && num(a);
+    requires \valid(f) && \separated(c,f,a);
+    assigns *f;
+    ensures prepared(c);
+    ensures num(&c->one) && num(&c->two);
+    ensures curve_ready(f); */
+static void start_curve(const ch_ctx *c, curve *f, const ch_num *a);
+
+/*@ requires \valid_read(c) && prepared(c);
+    requires \valid_read(p) && point_ready(p);
+    requires \valid_read(k) && num(k);
+    requires \valid_read(f) && curve_ready(f);
+    requires \valid(out) && \separated(c,out,p,f) && \separated(k,out);
+    assigns *out;
+    ensures \initialized(&c->n);
+    ensures c->n == \old(c->n);
+    ensures prepared(c);
+    ensures curve_ready(f);
+    ensures \initialized(&c->words) && 1 <= c->words <= CH_LIMBS;
+    ensures \initialized(&c->factor);
+    ensures num(&c->p) && num(&c->one) && num(&c->two) && num(&c->half) && num(&c->order);
+    ensures point_ready(p);
+    ensures \initialized(f->n.v+(0 .. CH_LIMBS-1));
+    ensures \initialized(f->d.v+(0 .. CH_LIMBS-1));
+    ensures \initialized(p->x.v+(0 .. CH_LIMBS-1));
+    ensures \initialized(c->primes+(0 .. c->n-1));
+    ensures \initialized(p->z.v+(0 .. CH_LIMBS-1));
+    ensures \forall ch_num *x; \valid_read(x) && \separated(x,out) &&
+               \at(num(x),Pre) ==> num(x);
+    ensures \result != 0 ==> point_ready(out); */
+static int multiple(const ch_ctx *c, point *out, const point *p,
+                    const ch_num *k, const curve *f);
+
+/*@ requires \valid_read(c) && prepared(c);
+    requires \valid_read(f) && curve_ready(f);
+    requires \valid_read(bound) && num(bound) && \separated(bound,dst);
+    requires \separated(c,dst) && \separated(f,dst);
+    requires \valid(dst);
+    requires \valid_read(src);
+    requires \separated(dst,src);
+    requires num(src);
+    assigns *dst;
+    ensures prepared(c);
+    ensures curve_ready(f);
+    ensures num(bound);
+    ensures num(src);
+    ensures num(dst);
+    ensures \initialized(dst->v+(0 .. CH_LIMBS-1));
+    ensures exact_copy: \forall integer j; 0 <= j < CH_LIMBS ==> dst->v[j] == \old(src->v[j]); */
+static void copy_num(ch_num *dst, const ch_num *src, const ch_ctx *c,
+                     const curve *f, const ch_num *bound)
+{
+    unsigned i;
+    /*@ loop invariant i <= CH_LIMBS;
+        loop invariant \initialized(&i);
+        loop invariant num(src);
+        loop invariant bound_copy: num(bound);
+        loop invariant ctx_copy: prepared(c);
+        loop invariant curve_copy: curve_ready(f);
+        loop invariant \initialized(dst->v+(0 .. i-1));
+        loop invariant \forall integer j; 0 <= j < i ==> dst->v[j] == \at(src->v[j],Pre);
+        loop assigns i,dst->v[0 .. CH_LIMBS-1];
+        loop variant CH_LIMBS-i; */
+    for (i=0;i<CH_LIMBS;++i) dst->v[i] = src->v[i];
+}
+
+/*@ requires \valid_read(p) && \valid_read(f);
+    requires view_x: \initialized(p->x.v+(0 .. CH_LIMBS-1));
+    requires view_z: \initialized(p->z.v+(0 .. CH_LIMBS-1));
+    requires view_n: \initialized(f->n.v+(0 .. CH_LIMBS-1));
+    requires view_d: \initialized(f->d.v+(0 .. CH_LIMBS-1));
+    assigns \nothing;
+    ensures held_x: num(&p->x);
+    ensures held_z: num(&p->z);
+    ensures held_f: curve_ready(f); */
+static void view_inputs(const point *p, const curve *f)
+{
+    (void)p;
+    (void)f;
+}

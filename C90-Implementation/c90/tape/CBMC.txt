@@ -1,0 +1,23 @@
+6.11.0 (cbmc-6.11.0)
+Z3 version 4.12.6 - 64 bit
+64 sizes ** 0 of 76 failed (1 iterations)
+  properties 31a1ec84a506a4737a67fb49dcad057f6f43c8ce2fdd3019ad72c1120b3a063b
+64 position ** 0 of 19 failed (1 iterations)
+  properties 106446b39d7001cc03969035106afa38899a166a07f62a7d2620104734a63063
+64 read_step ** 0 of 104 failed (1 iterations)
+  properties 60e1f1738a45b6cc4b388a05d08f548446f7a123c06bb124ea08b1b65e8c21ad
+64 keygen ** 0 of 167 failed (1 iterations)
+  properties 21bd05524e7e2bc4f429aa251287a945719df2a242aad0b5a8f8df792bdc0242
+64 encaps ** 0 of 167 failed (1 iterations)
+  properties 21bd05524e7e2bc4f429aa251287a945719df2a242aad0b5a8f8df792bdc0242
+32 sizes ** 0 of 76 failed (1 iterations)
+  properties 31a1ec84a506a4737a67fb49dcad057f6f43c8ce2fdd3019ad72c1120b3a063b
+32 position ** 0 of 19 failed (1 iterations)
+  properties 106446b39d7001cc03969035106afa38899a166a07f62a7d2620104734a63063
+32 read_step ** 0 of 104 failed (1 iterations)
+  properties 60e1f1738a45b6cc4b388a05d08f548446f7a123c06bb124ea08b1b65e8c21ad
+32 keygen ** 0 of 167 failed (1 iterations)
+  properties 21bd05524e7e2bc4f429aa251287a945719df2a242aad0b5a8f8df792bdc0242
+32 encaps ** 0 of 167 failed (1 iterations)
+  properties 21bd05524e7e2bc4f429aa251287a945719df2a242aad0b5a8f8df792bdc0242
+Rejected a cursor that advances one byte too little.
