@@ -26,6 +26,7 @@ def proof_inventory():
         (A/"fields/CHECKS.txt", [A/"fields"]),
         (A/"codec/CHECKS.txt", [A/"codec"]),
         (A/"sampling/CHECKS.txt", [A/"sampling"]),
+        (A/"distributions/CHECKS.txt", [A/"distributions"]),
         (V/"lanes/CHECKS.txt", [V/"lanes"]),
         (V/"keccak/CHECKS.txt", [V/"keccak"]),
         (V/"control/checked.txt", [V/"control"]),

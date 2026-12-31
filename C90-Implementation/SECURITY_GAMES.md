@@ -37,6 +37,22 @@ Here `q_G` and `q_H` count oracle calls, `q_D` counts classical decapsulations, 
 
 The external FO theorem, compressed quantum oracle and computational premise remain outside the checked classical game. The direct-query bound alone does not give the displayed numerical estimates.
 
+## Lean checks of the conditional bounds
+
+[Finite probability and HHM calculations](assurance/distributions/README.md) formalize the numeric substitutions, conditional spread, the zero-failure statement for total honest operations, and monotonicity under explicit bounds. They check the two formulas above, including the square-root exponent and the position of the optional factor four, given the corresponding external inequalities and the hypothesized one-way bound. The QROM calculation does not implement a quantum oracle or reprove Corollary 8.
+
+The same package checks a finite version of EasyCrypt’s table initialization. The pairing is mathematical. The checkers run independently. Both models distinguish arbitrary deterministic SHAKE output from an independent ideal table.
+
+## The exact sampler-only error
+
+Write $z$ for the probability of an identity recipient in one ideal raw draw. For the message, let $L$ be the size of the masked raw space and $M$ the cardinality of the message set. Define $r=((L-M)/L)^{256}$. Under the profile and low-bit hypotheses, with independent uniform bytes, total arithmetic, an explicit abort outcome and both pools as specified, the [joint sampler proof](assurance/distributions/Experiment.lean) gives
+
+$$
+\operatorname{TV}=1-(1-z^2)(1-r).
+$$
+
+The abort event attains this difference. The bound $2^{-2n}+2^{-256}$ uses the low-bit distinctness hypothesis for the recipient count and the masked message width bound. This is a sampling statement. It supplies no bound on computational prediction or on action failures. A common fixed reply on abort scales guessing bias by the joint success probability only in the [restricted observation model](assurance/distributions/Initialization.lean).
+
 ## Why this build needs additional justification
 
-The ideal transform assumes total honest encryption and exact decapsulation. The C program has two recipient draws, a 256-candidate message pool, 56 action rounds, and explicit local failure codes. Even if each successful test transcript matches exactly, the distribution conditioned on passing all these gates need not equal the ideal distribution. A transfer argument must model the failure events, any retries and any observable differences. The [sampling proof](assurance/sampling/README.md) isolates only the uniform-pool portion. No concrete SHAKE256 ideality theorem, deployment claim, external certification or numerical prediction guarantee is supplied.
+The ideal transform assumes total honest encryption and exact decapsulation. The C program has two recipient draws, a 256-candidate message pool, 56 action rounds, and explicit local failure codes. Even if each successful test transcript matches exactly, the distribution conditioned on passing all these gates need not equal the ideal distribution. A transfer argument must model the failure events, any retries and any observable differences. The [counting proof](assurance/sampling/README.md) and [distribution proofs](assurance/distributions/README.md) isolate uniform sampling and show how an additional exception probability would enter under a specified coupling. No concrete SHAKE256 ideality theorem, deployment claim, external certification or numerical prediction guarantee is supplied.
