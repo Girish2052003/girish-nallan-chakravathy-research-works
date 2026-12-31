@@ -12,3 +12,4 @@ __pycache__/
 /c90/kat-*
 /c90/check-actions*
 /c90/check-affine*
+.lake

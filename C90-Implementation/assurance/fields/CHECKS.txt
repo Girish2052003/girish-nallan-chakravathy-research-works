@@ -1,0 +1,19 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Certificates.lean
+'Chord.Certificates.primes128' depends on axioms: [propext, Quot.sound]
+'Chord.Certificates.primes192' depends on axioms: [propext, Quot.sound]
+'Chord.Certificates.primes256' depends on axioms: [propext, Quot.sound]
+OrderCheck.lean
+Cyclic.lean
+Plane.lean
+Bound.lean
+Sound.lean
+'Chord.OrderCheck.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+FieldCertificates.lean
+'Chord.OrderCheck.check128' depends on axioms: [propext]
+'Chord.OrderCheck.p128' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.OrderCheck.check192' depends on axioms: [propext]
+'Chord.OrderCheck.p192' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.OrderCheck.check256' depends on axioms: [propext]
+'Chord.OrderCheck.p256' depends on axioms: [propext, Classical.choice, Quot.sound]
+All Lean modules checked.
