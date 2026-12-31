@@ -1,0 +1,220 @@
+mode	site	class	C line	operation	GCC note
+32	append@21:memory	profile	52	mov rbp,QWORD PTR [rdi+0x220]	c_40(D)->sizes.pk_bytes, m
+32	encrypt@6c7:memory	profile	216	mov rax,QWORD PTR [rdi+0x230]	c_22(D)->sizes.ct_bytes, len
+32	encrypt@6ce:memory	profile	103	mov rbp,QWORD PTR [rbx+0x238]	c_22(D)->sizes.m_bytes, n
+32	encrypt@6ef:memory	profile	216	mov eax,DWORD PTR [rdi+0x218]	c_22(D)->salt_bits, tmp396
+32	encrypt@6ff:memory	profile	217	mov eax,DWORD PTR [rdi]	c_22(D)->n, c_22(D)->n
+32	encrypt@731:memory	profile	105	mov rsi,QWORD PTR [rbx+0x220]	c_22(D)->sizes.pk_bytes, _100
+32	encrypt@784:memory	profile	198	mov r12,QWORD PTR [rbx+0x220]	c_22(D)->sizes.pk_bytes, _93
+32	encrypt@7c5:memory	profile	200	mov r15,QWORD PTR [rbx+0x238]	c_22(D)->sizes.m_bytes, _95
+32	encrypt@7f5:memory	profile	113	mov r8d,DWORD PTR [rbx]	c_22(D)->n,
+32	encrypt@7f8:memory	profile	221	mov eax,DWORD PTR [rbx+0x218]	c_22(D)->salt_bits, _9
+32	encrypt@9c6:result-memcpy	destination	226	call memcpy	-
+32	encrypt@9df:memory	profile	227	sub ecx,DWORD PTR [rbx+0x218]	c_22(D)->salt_bits, _17
+32	encrypt@a47:memory	profile	198	mov r12,QWORD PTR [rbx+0x220]	c_22(D)->sizes.pk_bytes, _54
+32	encrypt@a83:memory	profile	200	mov rbx,QWORD PTR [rbx+0x238]	c_22(D)->sizes.m_bytes, _56
+32	ch_keygen@b16:result-ch_init	initialization	248	call ch_init	-
+32	ch_keygen@b28:memory	profile	11	cmp QWORD PTR [rsp+0x4e0],r10	pk_len, c.sizes.pk_bytes
+32	ch_keygen@b3b:memory	profile	11	cmp QWORD PTR [rsp+0x4e8],r14	sk_len, c.sizes.sk_bytes
+32	ch_keygen@b6e:memory	profile	251	cmp QWORD PTR [rsp+0x4e0],r10	pk_len, c.sizes.pk_bytes
+32	ch_keygen@b7c:memory	profile	251	cmp QWORD PTR [rsp+0x4e8],r14	sk_len, c.sizes.sk_bytes
+32	ch_keygen@bdd:provider-zero	provider-status	256	test eax,eax	tmp362
+32	ch_keygen@be5:memory	profile	262	mov r13d,DWORD PTR [rsp+0x2c0]	c.n, _10
+32	ch_encaps@fb2:result-ch_init	initialization	319	call ch_init	-
+32	ch_encaps@fc4:memory	profile	11	cmp QWORD PTR [rsp+0x7e0],rsi	ct_len, c.sizes.ct_bytes
+32	ch_encaps@102a:memory	profile	322	cmp QWORD PTR [rsp+0x7e0],rax	ct_len, c.sizes.ct_bytes
+32	ch_encaps@1042:memory	profile	323	cmp QWORD PTR [rsp+0x7d0],rbp	pk_len, c.sizes.pk_bytes
+32	ch_encaps@1068:result-ch_zero	recipient-key	325	call ch_zero	-
+32	ch_encaps@1083:result-ch_cmp	recipient-key	325	call ch_cmp	-
+32	ch_encaps@10b1:result-ch_valid	recipient-key	327	call ch_valid	-
+32	ch_encaps@10be:memory	profile	284	mov r12,QWORD PTR [rsp+0x7e8]	c.sizes.m_bytes, n
+32	ch_encaps@10db:memory	profile	286	mov rsi,QWORD PTR [rsp+0x7d0]	c.sizes.pk_bytes, _86
+32	ch_encaps@111f:memory	bound-byte	290	movzx r9d,BYTE PTR [rsp+0x170]	bound[0], mask
+32	ch_encaps@11b5:provider-zero	provider-status	294	test eax,eax	tmp306
+32	ch_encaps@1286:memory	profile	305	mov rdx,QWORD PTR [rsp+0x7d0]	c.sizes.pk_bytes, _132
+32	ch_decaps@14a6:result-ch_init	initialization	375	call ch_init	-
+32	ch_decaps@14f1:memory	profile	377	cmp QWORD PTR [rsp+0x9f8],r15	sk_len, c.sizes.sk_bytes
+32	ch_decaps@14ff:memory	profile	379	cmp QWORD PTR [rsp+0xa00],rbx	ct_len, c.sizes.ct_bytes
+32	ch_decaps@1575:memory	profile	353	mov ecx,DWORD PTR [rsp+0x9e8]	c.salt_bits, _98
+32	ch_decaps@15c0:memory	ciphertext	355	movdqa xmm0,XMMWORD PTR [rax]	MEM <vector(16) unsigned char> [(unsigned char *)_486], vect__104.224
+32	ch_decaps@1645:memory	ciphertext	355	movq xmm0,QWORD PTR [rsp+rdx*1+0xc0]	MEM <vector(8) unsigned char> [(unsigned char *)vectp_tmp.235_434], vect__169.236
+32	ch_decaps@16c1:memory	ciphertext	355	movzx edi,BYTE PTR [rsp+rdx*1+0xc0]	MEM[(unsigned char[498] *)_333][i_421], _220
+32	ch_decaps@16d4:memory	ciphertext	355	movzx edi,BYTE PTR [rsp+rdx*1+0xc1]	MEM[(unsigned char[498] *)_333][i_222], _229
+32	ch_decaps@16e7:memory	ciphertext	355	movzx edi,BYTE PTR [rsp+rdx*1+0xc2]	MEM[(unsigned char[498] *)_333][i_243], _247
+32	ch_decaps@16fa:memory	ciphertext	355	movzx edi,BYTE PTR [rsp+rdx*1+0xc3]	MEM[(unsigned char[498] *)_333][i_249], _253
+32	ch_decaps@170d:memory	ciphertext	355	movzx edi,BYTE PTR [rsp+rdx*1+0xc4]	MEM[(unsigned char[498] *)_333][i_255], _259
+32	ch_decaps@1720:memory	ciphertext	355	movzx edi,BYTE PTR [rsp+rdx*1+0xc5]	MEM[(unsigned char[498] *)_333][i_261], _265
+32	ch_decaps@1733:memory	ciphertext	355	movzx edx,BYTE PTR [rsp+rdx*1+0xc0]	MEM[(unsigned char[498] *)_333][i_267], _68
+32	ch_decaps@1741:memory	ciphertext	356	movzx edx,BYTE PTR [rsp+rsi*1+0xc0]	MEM[(unsigned char[498] *)_333][start_102], _111
+32	ch_decaps@178c:result-ch_valid	ciphertext	359	call ch_valid	-
+32	ch_decaps@1797:memory	profile	381	mov r9d,DWORD PTR [rsp+0x7d0]	c.n,
+32	ch_decaps@18ec:memory	profile	385	mov rsi,QWORD PTR [rsp+0x9f0]	c.sizes.pk_bytes,
+32	multiple@3dc:result-ch_bits	public-scalar	83	call ch_bits	-
+32	multiple@48c:result-ch_at	public-scalar	89	call ch_at	-
+32	multiple@4d8:result-ch_at	public-scalar	99	call ch_at	-
+32	collect@696:result-ch_zero	validation	316	call ch_zero	-
+32	collect@6a8:memory	validation	319	mov ebp,DWORD PTR [r14]	*indices_43(D), _3
+32	collect@6ae:memory	validation	319	cmp BYTE PTR [r15],0x0	, *_4
+32	collect@6bb:result-ch_zero	validation	319	call ch_zero	-
+32	collect@6d4:memory	validation	321	mov esi,DWORD PTR [rbx+rbp*4+0x4]	c_40(D)->primes[i_57], c_40(D)->primes[i_57]
+32	collect@740:memory	validation	326	mov eax,DWORD PTR [rbp+0x0]	MEM[(const unsigned int *)_87], MEM[(const unsigned int *)_87]
+32	collect@74a:memory	validation	326	mov esi,DWORD PTR [rbx+rax*4+0x4]	c_40(D)->primes[_14], c_40(D)->primes[_14]
+32	collect@776:result-multiple	validation	327	call multiple	-
+32	collect@7bf:result-collect	validation	328	call collect	-
+32	collect@800:memory	validation	331	mov eax,DWORD PTR [r15]	MEM[(const unsigned int *)_76], MEM[(const unsigned int *)_76]
+32	collect@80a:memory	validation	331	mov esi,DWORD PTR [rbx+rax*4+0x4]	c_40(D)->primes[_24], c_40(D)->primes[_24]
+32	collect@831:result-multiple	validation	332	call multiple	-
+32	ch_act@897:memory	profile	269	mov eax,DWORD PTR [rdi]	c_42(D)->n, tmp1221
+32	ch_act@974:memory	profile	272	mov ecx,DWORD PTR [r15]	c_42(D)->n, _120
+32	ch_act@f70:memory	prime	284	mov esi,DWORD PTR [r12+0x4]	MEM[(unsigned int *)_500 + 4B], MEM[(unsigned int *)_500 + 4B]
+32	ch_act@f81:memory	prime	285	mov esi,DWORD PTR [r12]	MEM[(unsigned int *)_500 + 4B], MEM[(unsigned int *)_500 + 4B]
+32	ch_act@10f0:memory	prime	290	mov esi,DWORD PTR [r15+rbx*4+0x4]	MEM[(unsigned int *)c_42(D) + 4B + ivtmp.160_536 * 4], MEM[(unsigned int *)c_42(D) + 4B + ivtmp.160_536 * 4]
+32	ch_act@1105:memory	prime	291	mov ebx,DWORD PTR [r15+rbx*4+0x4]	MEM[(unsigned int *)c_42(D) + 4B + ivtmp.160_536 * 4], _14
+32	ch_act@1b02:memory	profile	276	mov ecx,DWORD PTR [r15]	c_42(D)->n, _120
+32	ch_valid@2130:memory	validation	345	mov eax,DWORD PTR [rdi]	c_30(D)->n, tmp223
+32	ch_valid@2161:result-ch_cmp	validation	345	call ch_cmp	-
+32	ch_valid@21c5:result-ch_leg	validation	349	call ch_leg	-
+32	ch_valid@220b:memory	validation	351	mov edx,DWORD PTR [r15]	c_30(D)->n,
+32	ch_valid@2405:result-ch_zero	validation	359	call ch_zero	-
+32	ch_valid@242b:result-multiple	validation	360	call multiple	-
+32	ch_valid@2440:result-ch_zero	validation	360	call ch_zero	-
+32	ch_valid@24ff:result-multiple	validation	364	call multiple	-
+32	ch_valid@250c:memory	validation	366	mov edx,DWORD PTR [r15]	c_30(D)->n,
+32	ch_valid@2540:memory	validation	367	cmp BYTE PTR [rdi+rax*1],0x0	, MEM[(unsigned char *)&seen + ivtmp.194_20 * 1]
+32	ch_valid@2580:result-collect	validation	369	call collect	-
+32	ch_param@69:result-ch_bits	public-scalar	24	call ch_bits	-
+32	ch_bits@368:memory	public-scalar	87	mov ecx,DWORD PTR [rdx]	MEM[(unsigned int *)_14],
+32	ch_bits@376:memory	public-scalar	90	mov edx,DWORD PTR [rdi+rdx*4]	a_9(D)->v[_1], w
+32	ch_div@500:memory	public-scalar	147	mov eax,DWORD PTR [rcx]	MEM[(unsigned int *)_19], _3
+32	ch_add@5bc:memory	profile	211	mov r11d,DWORD PTR [rdi+0x210]	c_3(D)->words, _1
+32	ch_sub@869:memory	profile	219	mov r9d,DWORD PTR [rdi+0x210]	c_3(D)->words, _1
+32	ch_half@b11:memory	profile	230	mov r8d,DWORD PTR [rbx+0x210]	c_16(D)->words, _1
+32	ch_mul@dac:memory	profile	251	mov r12d,DWORD PTR [rdi+0x210]	c_37(D)->words, n
+32	power@12c8:memory	public-scalar	87	mov edx,DWORD PTR [rax]	MEM[(unsigned int *)_24],
+32	power@12d6:memory	public-scalar	90	mov eax,DWORD PTR [r12+rax*4]	k_8(D)->v[_9], w
+32	power@1311:memory	public-scalar	102	mov eax,DWORD PTR [r12+rax*4]	k_8(D)->v[_26], k_8(D)->v[_26]
+32	ch_init@1ced:memory	initialization	87	mov esi,DWORD PTR [rax]	MEM[(unsigned int *)_661],
+32	ch_init@1cfe:memory	initialization	90	mov eax,DWORD PTR [rbx+rax*4+0x240]	MEM[(const struct ch_num *)c_42(D) + 576B].v[_95], w
+32	ch_init@1d4c:memory	initialization	87	mov ecx,DWORD PTR [rdx]	MEM[(unsigned int *)_651],
+32	ch_init@1d5a:memory	initialization	90	mov edx,DWORD PTR [rbx+rdx*4+0x240]	MEM[(const struct ch_num *)c_42(D) + 576B].v[_83], w
+32	ch_init@203d:result-memset	destination	196	call memset	-
+32	ch_init@20e8:memory	initialization	211	mov ecx,DWORD PTR [rbx+0x210]	MEM[(const struct ch_ctx *)c_42(D)].words,
+32	ch_init@239a:result-memset	destination	196	call memset	-
+32	ch_bound@2711:memory	validation	429	mov ecx,DWORD PTR [rax]	MEM[(unsigned int *)_70],
+32	ch_bound@274a:memory	validation	431	mov edx,DWORD PTR [r11+rax*1]	MEM[(unsigned int *)&square + ivtmp.824_61 * 1], _16
+32	ch_bound@274e:memory	validation	431	mov ecx,DWORD PTR [rdi+rax*1]	MEM[(unsigned int *)&target + ivtmp.824_61 * 1], _17
+32	permute@3fe:memory	rotation	74	mov ebx,DWORD PTR [r10]	MEM[(unsigned int *)_918], b
+32	permute@49f:memory	rotation	74	mov ebx,DWORD PTR [r10+0x14]	MEM[(unsigned int *)_918 + 20B], _342
+32	permute@51a:memory	rotation	74	mov ebx,DWORD PTR [r10+0x28]	MEM[(unsigned int *)_918 + 40B], _379
+32	permute@59e:memory	rotation	74	mov ebx,DWORD PTR [r10+0x3c]	MEM[(unsigned int *)_918 + 60B], _416
+32	permute@640:memory	rotation	74	mov r8d,DWORD PTR [r10+0x50]	MEM[(unsigned int *)_918 + 80B], _453
+16	append@21:memory	profile	52	mov rbp,QWORD PTR [rdi+0x220]	c_40(D)->sizes.pk_bytes, m
+16	encrypt@6c7:memory	profile	216	mov rax,QWORD PTR [rdi+0x230]	c_22(D)->sizes.ct_bytes, len
+16	encrypt@6ce:memory	profile	103	mov rbp,QWORD PTR [rbx+0x238]	c_22(D)->sizes.m_bytes, n
+16	encrypt@6ef:memory	profile	216	mov eax,DWORD PTR [rdi+0x218]	c_22(D)->salt_bits, tmp398
+16	encrypt@6ff:memory	profile	217	mov eax,DWORD PTR [rdi]	c_22(D)->n, c_22(D)->n
+16	encrypt@731:memory	profile	105	mov rsi,QWORD PTR [rbx+0x220]	c_22(D)->sizes.pk_bytes, _100
+16	encrypt@784:memory	profile	198	mov r12,QWORD PTR [rbx+0x220]	c_22(D)->sizes.pk_bytes, _93
+16	encrypt@7c5:memory	profile	200	mov r15,QWORD PTR [rbx+0x238]	c_22(D)->sizes.m_bytes, _95
+16	encrypt@7f5:memory	profile	113	mov r8d,DWORD PTR [rbx]	c_22(D)->n,
+16	encrypt@7f8:memory	profile	221	mov eax,DWORD PTR [rbx+0x218]	c_22(D)->salt_bits, _9
+16	encrypt@9db:result-memcpy	destination	226	call memcpy	-
+16	encrypt@9f4:memory	profile	227	sub ecx,DWORD PTR [rbx+0x218]	c_22(D)->salt_bits, _17
+16	encrypt@a5c:memory	profile	198	mov r12,QWORD PTR [rbx+0x220]	c_22(D)->sizes.pk_bytes, _54
+16	encrypt@a98:memory	profile	200	mov rbx,QWORD PTR [rbx+0x238]	c_22(D)->sizes.m_bytes, _56
+16	ch_keygen@b26:result-ch_init	initialization	248	call ch_init	-
+16	ch_keygen@b38:memory	profile	11	cmp QWORD PTR [rsp+0x4e0],r10	pk_len, c.sizes.pk_bytes
+16	ch_keygen@b4b:memory	profile	11	cmp QWORD PTR [rsp+0x4e8],r14	sk_len, c.sizes.sk_bytes
+16	ch_keygen@b7e:memory	profile	251	cmp QWORD PTR [rsp+0x4e0],r10	pk_len, c.sizes.pk_bytes
+16	ch_keygen@b8c:memory	profile	251	cmp QWORD PTR [rsp+0x4e8],r14	sk_len, c.sizes.sk_bytes
+16	ch_keygen@bed:provider-zero	provider-status	256	test eax,eax	tmp362
+16	ch_keygen@bf5:memory	profile	262	mov r13d,DWORD PTR [rsp+0x2c0]	c.n, _10
+16	ch_encaps@fb2:result-ch_init	initialization	319	call ch_init	-
+16	ch_encaps@fc4:memory	profile	11	cmp QWORD PTR [rsp+0x7e0],rsi	ct_len, c.sizes.ct_bytes
+16	ch_encaps@102a:memory	profile	322	cmp QWORD PTR [rsp+0x7e0],rax	ct_len, c.sizes.ct_bytes
+16	ch_encaps@1042:memory	profile	323	cmp QWORD PTR [rsp+0x7d0],rbp	pk_len, c.sizes.pk_bytes
+16	ch_encaps@1068:result-ch_zero	recipient-key	325	call ch_zero	-
+16	ch_encaps@1083:result-ch_cmp	recipient-key	325	call ch_cmp	-
+16	ch_encaps@10b1:result-ch_valid	recipient-key	327	call ch_valid	-
+16	ch_encaps@10be:memory	profile	284	mov r12,QWORD PTR [rsp+0x7e8]	c.sizes.m_bytes, n
+16	ch_encaps@10db:memory	profile	286	mov rsi,QWORD PTR [rsp+0x7d0]	c.sizes.pk_bytes, _86
+16	ch_encaps@111f:memory	bound-byte	290	movzx r9d,BYTE PTR [rsp+0x170]	bound[0], mask
+16	ch_encaps@11b5:provider-zero	provider-status	294	test eax,eax	tmp306
+16	ch_encaps@1286:memory	profile	305	mov rdx,QWORD PTR [rsp+0x7d0]	c.sizes.pk_bytes, _132
+16	ch_decaps@14a6:result-ch_init	initialization	375	call ch_init	-
+16	ch_decaps@14f1:memory	profile	377	cmp QWORD PTR [rsp+0x9e8],r15	sk_len, c.sizes.sk_bytes
+16	ch_decaps@14ff:memory	profile	379	cmp QWORD PTR [rsp+0x9f0],rbx	ct_len, c.sizes.ct_bytes
+16	ch_decaps@1575:memory	profile	353	mov ecx,DWORD PTR [rsp+0x9d8]	c.salt_bits, _98
+16	ch_decaps@15c0:memory	ciphertext	355	movdqa xmm0,XMMWORD PTR [rax]	MEM <vector(16) unsigned char> [(unsigned char *)_486], vect__104.224
+16	ch_decaps@1645:memory	ciphertext	355	movq xmm0,QWORD PTR [rsp+rdx*1+0xc0]	MEM <vector(8) unsigned char> [(unsigned char *)vectp_tmp.235_434], vect__169.236
+16	ch_decaps@16c1:memory	ciphertext	355	movzx edi,BYTE PTR [rsp+rdx*1+0xc0]	MEM[(unsigned char[498] *)_333][i_421], _220
+16	ch_decaps@16d4:memory	ciphertext	355	movzx edi,BYTE PTR [rsp+rdx*1+0xc1]	MEM[(unsigned char[498] *)_333][i_222], _229
+16	ch_decaps@16e7:memory	ciphertext	355	movzx edi,BYTE PTR [rsp+rdx*1+0xc2]	MEM[(unsigned char[498] *)_333][i_243], _247
+16	ch_decaps@16fa:memory	ciphertext	355	movzx edi,BYTE PTR [rsp+rdx*1+0xc3]	MEM[(unsigned char[498] *)_333][i_249], _253
+16	ch_decaps@170d:memory	ciphertext	355	movzx edi,BYTE PTR [rsp+rdx*1+0xc4]	MEM[(unsigned char[498] *)_333][i_255], _259
+16	ch_decaps@1720:memory	ciphertext	355	movzx edi,BYTE PTR [rsp+rdx*1+0xc5]	MEM[(unsigned char[498] *)_333][i_261], _265
+16	ch_decaps@1733:memory	ciphertext	355	movzx edx,BYTE PTR [rsp+rdx*1+0xc0]	MEM[(unsigned char[498] *)_333][i_267], _68
+16	ch_decaps@1741:memory	ciphertext	356	movzx edx,BYTE PTR [rsp+rsi*1+0xc0]	MEM[(unsigned char[498] *)_333][start_102], _111
+16	ch_decaps@178c:result-ch_valid	ciphertext	359	call ch_valid	-
+16	ch_decaps@1797:memory	profile	381	mov r9d,DWORD PTR [rsp+0x7c0]	c.n,
+16	ch_decaps@18ec:memory	profile	385	mov rsi,QWORD PTR [rsp+0x9e0]	c.sizes.pk_bytes,
+16	multiple@3dc:result-ch_bits	public-scalar	83	call ch_bits	-
+16	multiple@490:result-ch_at	public-scalar	89	call ch_at	-
+16	multiple@4e4:result-ch_at	public-scalar	99	call ch_at	-
+16	collect@696:result-ch_zero	validation	316	call ch_zero	-
+16	collect@6a8:memory	validation	319	mov ebp,DWORD PTR [r14]	*indices_43(D), _3
+16	collect@6ae:memory	validation	319	cmp BYTE PTR [r15],0x0	, *_4
+16	collect@6bb:result-ch_zero	validation	319	call ch_zero	-
+16	collect@6d4:memory	validation	321	mov esi,DWORD PTR [rbx+rbp*4+0x4]	c_40(D)->primes[i_57], c_40(D)->primes[i_57]
+16	collect@740:memory	validation	326	mov eax,DWORD PTR [rbp+0x0]	MEM[(const unsigned int *)_87], MEM[(const unsigned int *)_87]
+16	collect@74a:memory	validation	326	mov esi,DWORD PTR [rbx+rax*4+0x4]	c_40(D)->primes[_14], c_40(D)->primes[_14]
+16	collect@776:result-multiple	validation	327	call multiple	-
+16	collect@7bf:result-collect	validation	328	call collect	-
+16	collect@800:memory	validation	331	mov eax,DWORD PTR [r15]	MEM[(const unsigned int *)_76], MEM[(const unsigned int *)_76]
+16	collect@80a:memory	validation	331	mov esi,DWORD PTR [rbx+rax*4+0x4]	c_40(D)->primes[_24], c_40(D)->primes[_24]
+16	collect@831:result-multiple	validation	332	call multiple	-
+16	ch_act@897:memory	profile	269	mov eax,DWORD PTR [rdi]	c_42(D)->n, tmp1245
+16	ch_act@976:memory	profile	272	mov ecx,DWORD PTR [r15]	c_42(D)->n, _120
+16	ch_act@f80:memory	prime	284	mov esi,DWORD PTR [r12+0x4]	MEM[(unsigned int *)_500 + 4B], MEM[(unsigned int *)_500 + 4B]
+16	ch_act@f91:memory	prime	285	mov esi,DWORD PTR [r12]	MEM[(unsigned int *)_500 + 4B], MEM[(unsigned int *)_500 + 4B]
+16	ch_act@1120:memory	prime	290	mov esi,DWORD PTR [r15+rbx*4+0x4]	MEM[(unsigned int *)c_42(D) + 4B + ivtmp.160_536 * 4], MEM[(unsigned int *)c_42(D) + 4B + ivtmp.160_536 * 4]
+16	ch_act@115a:memory	prime	291	mov ebx,DWORD PTR [r15+rbx*4+0x4]	MEM[(unsigned int *)c_42(D) + 4B + ivtmp.160_536 * 4], _14
+16	ch_act@1baf:memory	profile	276	mov ecx,DWORD PTR [r15]	c_42(D)->n, _120
+16	ch_valid@21e0:memory	validation	345	mov eax,DWORD PTR [rdi]	c_30(D)->n, tmp223
+16	ch_valid@2211:result-ch_cmp	validation	345	call ch_cmp	-
+16	ch_valid@2272:result-ch_leg	validation	349	call ch_leg	-
+16	ch_valid@22b9:memory	validation	351	mov edx,DWORD PTR [r15]	c_30(D)->n,
+16	ch_valid@24bb:result-ch_zero	validation	359	call ch_zero	-
+16	ch_valid@24e1:result-multiple	validation	360	call multiple	-
+16	ch_valid@24f6:result-ch_zero	validation	360	call ch_zero	-
+16	ch_valid@25a2:result-multiple	validation	364	call multiple	-
+16	ch_valid@25af:memory	validation	366	mov edx,DWORD PTR [r15]	c_30(D)->n,
+16	ch_valid@25e0:memory	validation	367	cmp BYTE PTR [rdi+rax*1],0x0	, MEM[(unsigned char *)&seen + ivtmp.194_20 * 1]
+16	ch_valid@2620:result-collect	validation	369	call collect	-
+16	ch_param@69:result-ch_bits	public-scalar	24	call ch_bits	-
+16	ch_bits@4ab:memory	public-scalar	87	cmp WORD PTR [rdx],0x0	, MEM[(short unsigned int *)_14]
+16	ch_bits@4b6:memory	public-scalar	90	movzx edx,WORD PTR [rdi+rdx*2]	a_9(D)->v[_1],
+16	ch_div@640:memory	public-scalar	147	movzx eax,WORD PTR [rcx]	MEM[(short unsigned int *)_19], _3
+16	ch_add@6fc:memory	profile	211	mov r11d,DWORD PTR [rdi+0x210]	c_3(D)->words, _1
+16	ch_sub@9f9:memory	profile	219	mov r9d,DWORD PTR [rdi+0x210]	c_3(D)->words, _1
+16	ch_half@ce1:memory	profile	230	mov r8d,DWORD PTR [rbx+0x210]	c_17(D)->words, _1
+16	ch_mul@1011:memory	profile	251	mov r12d,DWORD PTR [rdi+0x210]	c_37(D)->words, n
+16	power@15cb:memory	public-scalar	87	cmp WORD PTR [rdx],0x0	, MEM[(short unsigned int *)_25]
+16	power@15d6:memory	public-scalar	90	movzx edx,WORD PTR [r12+rdx*2]	k_8(D)->v[_9],
+16	power@1621:memory	public-scalar	102	movzx edx,WORD PTR [r12+rax*2]	k_8(D)->v[_28], _30
+16	ch_init@2431:memory	initialization	87	cmp WORD PTR [rax],0x0	, MEM[(short unsigned int *)_230]
+16	ch_init@243e:memory	initialization	90	movzx eax,WORD PTR [rbx+rax*2+0x240]	MEM[(const struct ch_num *)c_42(D) + 576B].v[_95],
+16	ch_init@248f:memory	initialization	87	cmp WORD PTR [rdx],0x0	, MEM[(short unsigned int *)_9]
+16	ch_init@249a:memory	initialization	90	movzx edx,WORD PTR [rbx+rdx*2+0x240]	MEM[(const struct ch_num *)c_42(D) + 576B].v[_83],
+16	ch_init@2747:result-memset	destination	196	call memset	-
+16	ch_init@27f9:memory	initialization	211	mov r15d,DWORD PTR [rbx+0x210]	MEM[(const struct ch_ctx *)c_42(D)].words,
+16	ch_init@2af7:result-memset	destination	196	call memset	-
+16	ch_init@2d4a:result-memset	destination	196	call memset	-
+16	ch_bound@2f53:memory	validation	429	cmp WORD PTR [rax],0x0	, MEM[(short unsigned int *)_77]
+16	ch_bound@2f8a:memory	validation	431	movzx edx,WORD PTR [r11+rax*1]	MEM[(short unsigned int *)&square + ivtmp.828_81 * 1], _16
+16	ch_bound@2f8f:memory	validation	431	movzx ecx,WORD PTR [rdi+rax*1]	MEM[(short unsigned int *)&target + ivtmp.828_81 * 1], _17
+16	permute@3fe:memory	rotation	74	mov ebx,DWORD PTR [r10]	MEM[(unsigned int *)_918], b
+16	permute@49f:memory	rotation	74	mov ebx,DWORD PTR [r10+0x14]	MEM[(unsigned int *)_918 + 20B], _342
+16	permute@51a:memory	rotation	74	mov ebx,DWORD PTR [r10+0x28]	MEM[(unsigned int *)_918 + 40B], _379
+16	permute@59e:memory	rotation	74	mov ebx,DWORD PTR [r10+0x3c]	MEM[(unsigned int *)_918 + 60B], _416
+16	permute@640:memory	rotation	74	mov r8d,DWORD PTR [r10+0x50]	MEM[(unsigned int *)_918 + 80B], _453

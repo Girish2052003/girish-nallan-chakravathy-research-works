@@ -1,0 +1,155 @@
+Conditional object trace analysis
+gcc (Debian 14.2.0-19) 14.2.0
+GNU objdump (GNU Binutils for Debian) 2.44
+GNU nm (GNU Binutils for Debian) 2.44
+x86_64-linux-gnu
+Inputs.tsv f3679ba629279a5bc53ddaafc592715c2d4d183c7bf365fc2107ab14c6583032
+synthetic regression checks 25
+generated BuildABI.lean 7c339b35649e32208376f7fdb7653f26b0813aed53e59efe9b50b2b6b7bc1407
+
+CH_W 32 flags -O3 -std=c90 -pedantic-errors -Wall -Wextra -Werror
+chord.o d6a0277181ac816c6526479ea2a798764bb410a31fe97332376b68f0e2c6977e text 7f3c2122d6e9cbbe4aa14cfb4d46af8cedc91a2c55008c690ef7c2dcd6a13524
+symbol sites padding arcs branch address stack count target call stack-argument shift divide bit-scan bit-index slots spill-stores spill-refs overlap frame-checks assumptions frame-depth spill-zone
+append 114 4 122 8 9 18 0 0 5 0 2 0 0 0 1 1 2 0 19 1 728 [-720,-712)
+pop 96 1 99 3 30 20 0 0 7 0 1 0 0 0 3 4 9 0 33 0 376 [-368,-344)
+translate 78 3 79 1 18 21 0 0 10 0 0 0 0 0 0 0 0 0 0 0 328 -
+apply_pad 136 2 137 1 14 36 0 0 23 0 0 0 0 0 5 6 14 2 42 0 1032 [-1032,-1000)
+encrypt 257 1 259 2 66 38 1 0 25 0 14 0 0 0 11 11 31 0 59 13 1544 [-1536,-1448)
+ch_keygen 286 4 308 22 65 30 0 1 17 0 9 0 0 0 10 18 37 9 56 7 2136 [-2128,-2072)
+ch_encaps 285 2 315 30 54 36 0 1 23 0 1 0 0 0 9 8 28 1 63 12 2888 [-2884,-2824)
+mask slice 111f..1175 7 thresholds, 8 exits to common join
+ch_decaps 494 2 534 40 67 33 0 0 20 0 11 0 0 0 7 8 24 2 68 17 3432 [-3432,-3384)
+generated Build32Chord.lean 12ce024fbab52fce94e5fabf9cfbd21aee9bd87feb11d21ff748ded3e4b2a714
+action.o bad5932ac4865d4a60b02cb62c840deacaef1a51c83eea9da6724e6d704c0b2d text ac662939526555406fb9f6ffb7ff34fbfb9b26e5605d18df75d3120780267066
+symbol sites padding arcs branch address stack count target call stack-argument shift divide bit-scan bit-index slots spill-stores spill-refs overlap frame-checks assumptions frame-depth spill-zone
+ratio_term 85 2 88 3 36 16 0 0 5 0 1 0 0 0 0 0 0 0 0 0 328 -
+differential 85 1 85 0 8 25 0 0 12 0 0 0 0 0 4 4 8 0 27 0 520 [-520,-488)
+twice 70 1 70 0 2 23 0 0 10 0 0 0 0 0 1 1 2 0 26 0 648 [-640,-632)
+multiple 158 4 164 6 34 31 5 0 18 0 1 0 0 0 3 3 7 0 47 3 904 [-896,-872)
+collect 143 3 154 11 32 31 0 0 12 2 1 0 0 0 6 7 20 0 36 12 536 [-512,-472)
+ch_act 1258 1 1304 46 463 98 12 0 85 0 5 0 0 0 51 65 220 6 265 7 5896 [-5888,-5528)
+ch_valid 217 2 230 13 79 34 0 0 17 1 0 0 0 0 1 1 2 0 87 11 1864 [-1840,-1832)
+generated Build32Action.lean 9d09fbaf71fc5859fb4bf4602577b7008dacfc799cb96bc34413c8492263fcd3
+point.o 02e444730269223b619a13e29c5bc913306881bfbaea0363385ad03863d44dfd text 88bef103fd167e4122a57747d9cd46ee5b532024b3c2f65f4e356d0bf7627ae6
+symbol sites padding arcs branch address stack count target call stack-argument shift divide bit-scan bit-index slots spill-stores spill-refs overlap frame-checks assumptions frame-depth spill-zone
+ch_param 88 0 88 0 13 25 0 0 12 0 3 0 0 0 3 3 6 0 34 1 520 [-516,-504)
+generated Build32Point.lean bedf823db3fefb1bf3219db7bfc1481b9c044d53b1d033db4afc68874c9912b2
+field.o cd5819cb12fd96d11753a4b633c341926e2938f979e3749729ba0f4305e19dbd text 011abf8c3288ae0054dabbde2df0bc7e2f359478fddf20afe966484c86fba675
+symbol sites padding arcs branch address stack count target call stack-argument shift divide bit-scan bit-index slots spill-stores spill-refs overlap frame-checks assumptions frame-depth spill-zone
+ch_clear 10 0 12 2 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -
+ch_set 9 1 10 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -
+ch_select 61 1 61 0 29 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -
+ch_lt 19 1 20 1 2 1 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 -
+ch_cmp 31 1 33 2 4 1 0 0 0 0 2 0 0 0 0 0 0 0 0 0 0 -
+ch_zero 58 2 58 0 9 1 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 -
+ch_bits 21 5 24 3 2 2 0 0 0 0 1 0 1 0 0 0 0 0 0 2 0 -
+ch_at 10 1 11 1 1 1 0 0 0 0 1 0 0 1 0 0 0 0 0 0 0 -
+ch_read 31 2 34 3 5 2 1 0 0 0 4 0 0 0 0 0 0 0 0 0 0 -
+ch_write 30 3 33 3 2 2 0 0 1 0 3 0 0 0 0 0 0 0 0 0 0 -
+ch_scale 14 1 15 1 2 1 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 -
+ch_div 17 0 18 1 2 1 0 0 0 0 1 1 0 0 0 0 0 0 0 1 0 -
+ch_iadd 15 2 16 1 3 1 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 -
+ch_isub 15 1 16 1 3 1 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 -
+ch_add 160 3 175 15 41 6 0 0 1 0 4 0 0 0 0 0 0 0 0 1 184 -
+ch_sub 159 2 174 15 41 6 0 0 1 0 4 0 0 0 0 0 0 0 0 1 184 -
+ch_half 161 1 176 15 41 8 0 0 1 0 5 0 0 0 0 0 0 0 0 1 184 -
+ch_mul 251 2 269 18 83 14 1 0 1 0 6 0 0 0 7 7 14 0 59 1 424 [-416,-360)
+power 99 5 106 7 39 15 0 0 2 0 2 0 1 1 0 0 0 0 0 3 200 -
+ch_sqr 2 1 2 0 0 1 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 -
+ch_mont 2 1 2 0 0 1 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 -
+ch_norm 15 1 16 1 1 2 0 0 1 0 0 0 0 0 0 0 0 0 0 0 152 -
+ch_inv 102 2 104 2 13 6 0 0 1 0 2 0 0 0 0 0 0 0 0 0 168 -
+ch_leg 181 1 184 3 25 8 0 0 1 0 4 0 0 0 0 0 0 0 0 0 312 -
+ch_get_sizes 29 2 33 4 12 4 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -
+ch_init 669 7 726 57 185 16 2 0 3 0 20 1 2 0 5 9 19 0 98 7 392 [-384,-360)
+ch_bound 101 2 108 7 29 11 1 0 0 0 2 0 0 0 0 0 0 0 0 3 320 -
+generated Build32Field.lean 59221e2f1791628596a62821e27a442e30ac1a589d9e8197ff3aea10694a67cf
+shake.o 76c197e93ea2457daeeb0d35e856c216e98edddedab29b7d30a7e56b6d24ccaf text dea70ce0627aa62a3fabb99da5937eac7900d859f9dd6ce4317cabdb776de853
+symbol sites padding arcs branch address stack count target call stack-argument shift divide bit-scan bit-index slots spill-stores spill-refs overlap frame-checks assumptions frame-depth spill-zone
+permute 799 4 813 14 342 13 0 0 0 0 37 0 0 0 33 67 105 4 126 5 688 [-808,-552)
+ch_shake 136 7 149 13 17 15 1 0 2 0 11 0 0 1 0 0 0 0 0 0 456 -
+generated Build32Shake.lean 0532d44d7c18b32afeff934a05c6860997a7d5ea8645aad2db5cf41449b812de
+generated Build32Memory.lean 8aa900a7b9d7aa449c7fc707d1dc069c47d7b7642f68481e373572aac82c5402
+generated Build32Library.lean 51f3658b60b92ee13d8f2d6c0f7c176c5996e5ecea00a1934ac812ea84d8d09c
+functions 45 layouts 17
+locations bound-identity=1 call-clear-immediate=27 call-dynamic-base=20 call-fixed-stack=179 call-incoming=40 call-pair=2 call-profile-bound=23 context-calls=155 dynamic=76 dynamic-source-bases=25 fixed-argument=179 fixed-spill=223 fixed-stack=254 lane-store=12 pair-store=24 profile-fields=36 repeat=5 repeat-fixed=19 scalar-calls=4 unresolved=8
+counts sites padding arcs branch address stack count target call stack-argument shift divide bit-scan bit-index slots spill-stores spill-refs overlap frame-checks assumptions
+total 7057 95 7434 377 1925 658 24 2 318 3 163 2 4 3 160 223 548 24 1145 109
+sources bound-byte=1 ciphertext=11 destination=3 initialization=8 prime=4 profile=36 provider-status=2 public-scalar=10 recipient-key=3 rotation=5 validation=26
+external memcpy=7 memset=13 rng=2
+internal transfers 296
+unresolved observation dependencies after site contracts 0
+
+CH_W 16 flags -O3 -std=c90 -pedantic-errors -Wall -Wextra -Werror -DCH_SMALL
+chord.o 728f1ad20dcb9dd0d952ce72f5ba99b2566d834d48dfe565ef8ad803aba3a6f8 text 9c66573008855a9479f1bcd52b22d768f86813ea29a75611c99cfa7cd1c25aaf
+symbol sites padding arcs branch address stack count target call stack-argument shift divide bit-scan bit-index slots spill-stores spill-refs overlap frame-checks assumptions frame-depth spill-zone
+append 114 4 122 8 9 18 0 0 5 0 2 0 0 0 1 1 2 0 19 1 728 [-720,-712)
+pop 96 1 99 3 30 20 0 0 7 0 1 0 0 0 3 4 9 0 33 0 376 [-368,-344)
+translate 78 2 79 1 18 21 0 0 10 0 0 0 0 0 0 0 0 0 0 0 328 -
+apply_pad 136 2 137 1 14 36 0 0 23 0 0 0 0 0 5 6 14 2 42 0 1016 [-1016,-984)
+encrypt 261 1 263 2 70 38 1 0 25 0 14 0 0 0 11 11 31 0 60 13 1528 [-1520,-1432)
+ch_keygen 285 4 307 22 65 30 0 1 17 0 9 0 0 0 10 18 37 9 56 7 2120 [-2112,-2056)
+ch_encaps 285 2 315 30 54 36 0 1 23 0 1 0 0 0 9 8 28 1 63 12 2872 [-2868,-2808)
+mask slice 111f..1175 7 thresholds, 8 exits to common join
+ch_decaps 494 2 534 40 67 33 0 0 20 0 11 0 0 0 7 8 24 2 68 17 3400 [-3400,-3352)
+generated Build16Chord.lean e03279df44302b95d4ea6df633c289f5f8178298d16f84eb0063a955a6417521
+action.o aac2710007061b4b0e1645edc5b1e950af1df617f3c1641a936146e8cef0ed19 text 319dfbc436ee03e8f8ce8649c5bd6ccc0a9b7603c9741b01df018fda04e13b6b
+symbol sites padding arcs branch address stack count target call stack-argument shift divide bit-scan bit-index slots spill-stores spill-refs overlap frame-checks assumptions frame-depth spill-zone
+ratio_term 85 1 88 3 36 16 0 0 5 0 1 0 0 0 0 0 0 0 0 0 328 -
+differential 85 1 85 0 8 25 0 0 12 0 0 0 0 0 4 4 8 0 27 0 520 [-520,-488)
+twice 70 1 70 0 2 23 0 0 10 0 0 0 0 0 1 1 2 0 26 0 648 [-640,-632)
+multiple 166 4 172 6 42 31 5 0 18 0 1 0 0 0 3 3 7 0 47 3 904 [-896,-872)
+collect 143 3 154 11 32 31 0 0 12 2 1 0 0 0 6 7 20 0 36 12 536 [-512,-472)
+ch_act 1299 3 1345 46 494 98 12 0 85 0 6 0 0 0 53 67 228 6 267 7 5912 [-5904,-5528)
+ch_valid 217 2 230 13 79 34 0 0 17 1 0 0 0 0 1 1 2 0 87 11 1864 [-1840,-1832)
+generated Build16Action.lean cdb9533f8d83a91a5ae16405af7be920da14ae5a3be063c6b926387a10cab93a
+point.o 40d5dc422ee92741adbcdd094b2d754e90e0701d53dab57050a8ad54be9c35f4 text eb740cc978f530caf3546fc11f311d8e15b55df7b8f526383156862cf60d4e52
+symbol sites padding arcs branch address stack count target call stack-argument shift divide bit-scan bit-index slots spill-stores spill-refs overlap frame-checks assumptions frame-depth spill-zone
+ch_param 88 0 88 0 13 25 0 0 12 0 3 0 0 0 3 3 6 0 34 1 520 [-516,-504)
+generated Build16Point.lean ee7751d67811261620d248215d66a702a08e60e98b46db688dfdb0db34b5d07e
+field.o 2dc0e74c45b877ca5f2c7c262b6d8407bac407e3b0a612594dcc46a90a80f2fb text 1e2a304e0846626f8c1c1e420944f91bc1694558213121277db62799872d64e8
+symbol sites padding arcs branch address stack count target call stack-argument shift divide bit-scan bit-index slots spill-stores spill-refs overlap frame-checks assumptions frame-depth spill-zone
+ch_clear 10 0 12 2 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -
+ch_set 9 2 10 1 1 1 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 -
+ch_select 62 1 62 0 29 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -
+ch_lt 16 1 17 1 2 1 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 -
+ch_cmp 30 1 32 2 4 1 0 0 0 0 2 0 0 0 0 0 0 0 0 0 0 -
+ch_zero 127 1 127 0 15 1 0 0 0 0 1 0 0 0 2 2 6 0 0 0 0 [-40,-8)
+ch_bits 20 4 23 3 2 2 0 0 0 0 1 0 1 0 0 0 0 0 0 2 0 -
+ch_at 11 1 12 1 1 1 0 0 0 0 2 0 0 0 0 0 0 0 0 0 0 -
+ch_read 31 2 34 3 5 2 1 0 0 0 4 0 0 0 0 0 0 0 0 0 0 -
+ch_write 30 3 33 3 2 2 0 0 1 0 3 0 0 0 0 0 0 0 0 0 0 -
+ch_scale 14 1 15 1 2 1 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 -
+ch_div 17 2 18 1 2 1 0 0 0 0 1 1 0 0 0 0 0 0 0 1 0 -
+ch_iadd 14 1 15 1 3 1 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 -
+ch_isub 15 1 16 1 3 1 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 -
+ch_add 182 3 199 17 47 6 0 0 1 0 3 0 0 0 0 0 0 0 0 1 184 -
+ch_sub 181 2 198 17 47 6 0 0 1 0 3 0 0 0 0 0 0 0 0 1 184 -
+ch_half 193 1 210 17 47 8 0 0 1 0 4 0 0 0 0 0 0 0 0 1 184 -
+ch_mul 277 2 297 20 91 14 1 0 1 0 5 0 0 0 8 8 16 2 65 1 424 [-416,-360)
+power 103 5 110 7 39 15 0 0 2 0 2 0 1 1 0 0 0 0 0 3 200 -
+ch_sqr 2 1 2 0 0 1 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 -
+ch_mont 2 1 2 0 0 1 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 -
+ch_norm 15 1 16 1 1 2 0 0 1 0 0 0 0 0 0 0 0 0 0 0 152 -
+ch_inv 172 2 174 2 19 6 0 0 1 0 2 0 0 0 2 2 6 0 7 0 200 [-200,-168)
+ch_leg 320 1 323 3 38 8 0 0 1 0 4 0 0 0 3 5 13 0 20 0 360 [-360,-312)
+ch_get_sizes 29 2 33 4 12 4 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -
+ch_init 723 6 785 62 204 17 2 0 4 0 16 1 2 0 6 11 23 2 114 8 392 [-388,-360)
+ch_bound 99 2 106 7 30 8 1 0 0 0 2 0 0 0 0 0 0 0 0 3 320 -
+generated Build16Field.lean 0ce8fb536ddbfdb4187d8e4d29a292d1936841a74b76ddde1087f89f8dc6f78e
+shake.o 76c197e93ea2457daeeb0d35e856c216e98edddedab29b7d30a7e56b6d24ccaf text dea70ce0627aa62a3fabb99da5937eac7900d859f9dd6ce4317cabdb776de853
+symbol sites padding arcs branch address stack count target call stack-argument shift divide bit-scan bit-index slots spill-stores spill-refs overlap frame-checks assumptions frame-depth spill-zone
+permute 799 4 813 14 342 13 0 0 0 0 37 0 0 0 33 67 105 4 126 5 688 [-808,-552)
+ch_shake 136 7 149 13 17 15 1 0 2 0 11 0 0 1 0 0 0 0 0 0 456 -
+generated Build16Shake.lean 57849e71ae59fcdda6505330fe12b64734b911a18e1c4d2fb9e12d34ab4746fe
+generated Build16Memory.lean e583455fdb011bcf34adfd41a4496b769825d9ca66fef959ca89821c430202d4
+generated Build16Library.lean e9ff268a50065f739ecf00ca377b383e43ebf6df493363d1836d8e17275d23df
+functions 45 layouts 20
+locations bound-identity=1 call-clear-immediate=27 call-dynamic-base=21 call-fixed-stack=179 call-incoming=40 call-pair=2 call-profile-bound=23 context-calls=155 dynamic=88 dynamic-source-bases=25 fixed-argument=179 fixed-spill=237 fixed-stack=274 lane-store=12 pair-store=24 profile-fields=36 repeat=6 repeat-fixed=18 scalar-calls=4 unresolved=8
+counts sites padding arcs branch address stack count target call stack-argument shift divide bit-scan bit-index slots spill-stores spill-refs overlap frame-checks assumptions
+total 7541 94 7931 390 2039 656 24 2 319 3 158 2 4 2 171 237 587 28 1197 110
+sources bound-byte=1 ciphertext=11 destination=4 initialization=8 prime=4 profile=36 provider-status=2 public-scalar=10 recipient-key=3 rotation=5 validation=26
+external memcpy=7 memset=14 rng=2
+internal transfers 296
+unresolved observation dependencies after site contracts 0
+Ranges.tsv 232 a46d7521ebaf6d3973d32fc17af284bff25b142e61bcbbbc443c087047946903

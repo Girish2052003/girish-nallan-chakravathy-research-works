@@ -1,0 +1,233 @@
+mode	symbol	pc	class	base	C line	operation	note
+32	append	e9	dynamic	stack	60	mov BYTE PTR [rcx+0x1],dl	t, MEM[(unsigned char *)_15]
+32	append	14c	unresolved	unknown	65	mov BYTE PTR [rdx+0x1],al	t, MEM[(unsigned char *)_65]
+32	append	5c	call-dynamic-base	unknown	55	call ch_write output 0	variable size
+32	pop	2e4	dynamic	arg1	94	mov BYTE PTR [rax],r13b	q, MEM[(unsigned char *)_40]
+32	encrypt	8c2	dynamic	stack	119	mov BYTE PTR [rsi+0x1b3],al	tmp369, MEM[(signed char *)_300 + 436B]
+32	encrypt	9e7	unresolved	unknown	227	and BYTE PTR [rdi],al	_18, *_13
+32	encrypt	744	call-dynamic-base	unknown	105	call ch_write output 0	variable size
+32	encrypt	7cf	call-dynamic-base	stack	200	call memcpy output 0	variable size
+32	encrypt	9c6	call-dynamic-base	unknown	226	call memcpy output 0	variable size
+32	encrypt	a8d	call-dynamic-base	stack	200	call memcpy output 0	variable size
+32	ch_keygen	cb1	dynamic	stack	119	mov BYTE PTR [r15+r11*1],al	tmp329, MEM[(signed char *)&w + 195B + ivtmp.123_294 * 1]
+32	ch_keygen	dd5	dynamic	arg1	21	mov BYTE PTR [rbp+rax*1+0x0],dl	tmp335, MEM[(unsigned char *)pk_39(D) + i_167 * 1]
+32	ch_keygen	e14	dynamic	arg3	21	mov BYTE PTR [rbx+rax*1],dl	tmp339, MEM[(unsigned char *)sk_41(D) + i_148 * 1]
+32	ch_keygen	e65	dynamic	arg1	29	and BYTE PTR [rbp+0x0],al	mask.1_103, MEM[(unsigned char *)_290]
+32	ch_keygen	e85	dynamic	arg3	29	and BYTE PTR [rbx],al	mask.1_94, MEM[(unsigned char *)_283]
+32	ch_encaps	125a	dynamic	stack	21	mov BYTE PTR [rcx-0x1],dl	tmp260, MEM[(unsigned char *)_194]
+32	ch_encaps	1328	dynamic	arg1	29	and BYTE PTR [rax],dl	mask.1_67, MEM[(unsigned char *)_201]
+32	ch_encaps	1368	dynamic	arg3	29	and BYTE PTR [rax],dl	mask.1_57, MEM[(unsigned char *)_212]
+32	ch_encaps	10ef	call-dynamic-base	unknown	286	call ch_write output 0	variable size
+32	ch_decaps	185f	dynamic	stack	119	mov BYTE PTR [rdi+0x272],al	tmp565, MEM[(signed char *)_493 + 627B]
+32	ch_decaps	1ba8	dynamic	arg1	29	and BYTE PTR [rdx],al	mask.1_83, MEM[(unsigned char *)_507]
+32	multiple	584	repeat	unknown	107	rep movs QWORD PTR es:[rdi],QWORD PTR ds:[rsi]	-
+32	collect	6c8	dynamic	arg5	320	mov BYTE PTR [r15],0x1	, *_4
+32	ch_act	1a36	dynamic	stack	245	mov BYTE PTR [rdi+rcx*1],al	tmp768, MEM[(signed char *)&w + ivtmp.160_536 * 1]
+32	ch_act	20d8	repeat	stack	270	rep movs QWORD PTR es:[rdi],QWORD PTR ds:[rsi]	-
+32	ch_act	20eb	unresolved	unknown	270	mov BYTE PTR [rdi+rcx*1],al	tmp385,
+32	ch_act	20f8	unresolved	unknown	270	mov WORD PTR [rdi+rcx*1],r8w	tmp382,
+32	ch_act	210d	unresolved	unknown	270	mov DWORD PTR [rdi],ecx	tmp379,
+32	ch_act	15c5	call-dynamic-base	stack	155	call ch_mul output 1	size 132
+32	ch_act	15f0	call-dynamic-base	stack	157	call ch_mul output 1	size 132
+32	ch_act	1714	call-dynamic-base	stack	155	call ch_mul output 1	size 132
+32	ch_act	1743	call-dynamic-base	stack	157	call ch_mul output 1	size 132
+32	ch_act	18e2	call-dynamic-base	stack	172	call ch_sqr output 1	size 132
+32	ch_act	18f0	call-dynamic-base	stack	173	call ch_sqr output 1	size 132
+32	ch_act	1901	call-dynamic-base	stack	174	call ch_mul output 1	size 132
+32	ch_act	191d	call-dynamic-base	stack	175	call ch_mul output 1	size 132
+32	ch_valid	254d	dynamic	stack	367	mov DWORD PTR [rsp+rcx*4+0x4f0],eax	ivtmp.194, indices[count_73]
+32	ch_param	b5	dynamic	stack	29	mov BYTE PTR [rsp+rbx*1+0x140],ch	step, frame[off_30]
+32	ch_param	bc	dynamic	stack	30	mov BYTE PTR [rsp+rbx*1+0x141],cl	step, frame[off_32]
+32	ch_clear	17	dynamic	arg0	15	mov BYTE PTR [rax],0x0	, *q_16
+32	ch_set	30	dynamic	arg0	26	mov DWORD PTR [rdi],esi	y, MEM[(unsigned int *)_12]
+32	ch_read	3f3	repeat	unknown	26	rep stos QWORD PTR es:[rdi],rax	-
+32	ch_read	425	dynamic	arg0	112	or DWORD PTR [r8+rdi*4],edx	_9, a_18(D)->v[_21]
+32	ch_write	46d	unresolved	unknown	122	mov BYTE PTR [rsi+0x1],dil	_5, MEM[(unsigned char *)_6]
+32	ch_scale	4cd	dynamic	arg0	135	mov DWORD PTR [rdi-0x4],eax	t, MEM[(unsigned int *)_8]
+32	ch_div	515	dynamic	arg0	148	mov DWORD PTR [rcx+0x4],eax	tmp118, MEM[(unsigned int *)_19]
+32	ch_iadd	54e	dynamic	arg0	164	mov DWORD PTR [rdi+rax*1],ecx	t, MEM[(unsigned int *)out_2(D) + ivtmp.201_26 * 1]
+32	ch_isub	58d	dynamic	arg0	178	mov DWORD PTR [rdi+rcx*1],eax	t, MEM[(unsigned int *)out_2(D) + ivtmp.215_29 * 1]
+32	ch_add	5ec	dynamic	arg1	164	mov DWORD PTR [r8+rax*1],esi	t, MEM[(unsigned int *)r_4(D) + ivtmp.271_139 * 1]
+32	ch_add	652	dynamic	stack	178	mov DWORD PTR [rdi+rdx*1],eax	t, MEM[(unsigned int *)&t + ivtmp.264_63 * 1]
+32	ch_add	7e6	dynamic	arg1	42	movq QWORD PTR [rsi],xmm0	vect__98.250_134, MEM <vector(2) unsigned int> [(unsigned int *)vectp_r.243_119]
+32	ch_add	806	dynamic	arg1	42	mov DWORD PTR [r8+rax*4],edx	tmp261, r_4(D)->v[i_114]
+32	ch_add	826	call-dynamic-base	arg1	196	call memset output 0	variable size
+32	ch_sub	8cd	dynamic	arg1	178	mov DWORD PTR [rsi+rdx*1],eax	t, MEM[(unsigned int *)r_4(D) + ivtmp.327_136 * 1]
+32	ch_sub	910	dynamic	stack	164	mov DWORD PTR [rbp+rax*1+0x0],edx	t, MEM[(unsigned int *)&t + ivtmp.320_53 * 1]
+32	ch_sub	a8a	dynamic	arg1	42	movq QWORD PTR [rdi],xmm0	vect__89.306_131, MEM <vector(2) unsigned int> [(unsigned int *)vectp_r.299_116]
+32	ch_sub	aa9	dynamic	arg1	42	mov DWORD PTR [rsi+rax*4],edx	tmp256, r_4(D)->v[i_111]
+32	ch_sub	ac8	call-dynamic-base	arg1	196	call memset output 0	variable size
+32	ch_half	b52	dynamic	stack	164	mov DWORD PTR [rsi+rax*1],edx	t, MEM[(unsigned int *)&t + ivtmp.385_135 * 1]
+32	ch_half	ce7	dynamic	stack	42	movq QWORD PTR [r11],xmm0	vect__105.362_140, MEM <vector(2) unsigned int> [(unsigned int *)vectp_t.355_31]
+32	ch_half	d0b	dynamic	stack	42	mov DWORD PTR [rsp+rdx*4+0x10],ecx	tmp264, t.v[i_110]
+32	ch_half	d2e	dynamic	arg1	235	mov DWORD PTR [rdi+rax*1],ecx	tmp289, MEM[(unsigned int *)r_19(D) + ivtmp.376_55 * 1]
+32	ch_half	d56	call-dynamic-base	arg1	196	call memset output 0	variable size
+32	ch_mul	e56	dynamic	stack	258	mov DWORD PTR [rsi-0x4],ecx	z, MEM[(unsigned int *)_212]
+32	ch_mul	ed7	dynamic	stack	267	mov DWORD PTR [rsi-0x8],eax	z, MEM[(unsigned int *)_21 + -4B]
+32	ch_mul	ef1	dynamic	stack	270	mov DWORD PTR [rsp+rax*4+0x50],ecx	tmp267, t.v[_182]
+32	ch_mul	f53	dynamic	stack	178	mov DWORD PTR [r10+r8*1],eax	t, MEM[(unsigned int *)&t + ivtmp.437_154 * 1]
+32	ch_mul	111d	dynamic	stack	42	movq QWORD PTR [rdi],xmm0	vect__192.423_103, MEM <vector(2) unsigned int> [(unsigned int *)vectp_t.416_132]
+32	ch_mul	1140	dynamic	stack	42	mov DWORD PTR [rsp+rax*4+0x50],ecx	tmp316, t.v[i_143]
+32	ch_mul	1164	call-dynamic-base	stack	196	call memset output 0	variable size
+32	ch_norm	1400	dynamic	stack	26	mov DWORD PTR [rax],ecx	y, MEM[(unsigned int *)_14]
+32	ch_inv	1550	dynamic	stack	26	mov DWORD PTR [rax],edx	y, MEM[(unsigned int *)_62]
+32	ch_inv	1592	dynamic	stack	178	mov DWORD PTR [rsi-0x4],eax	t, MEM[(unsigned int *)_128]
+32	ch_leg	1600	dynamic	stack	26	mov DWORD PTR [rax],edx	y, MEM[(unsigned int *)_172]
+32	ch_leg	1653	dynamic	stack	178	mov DWORD PTR [rsi-0x4],eax	t, MEM[(unsigned int *)_25]
+32	ch_leg	16d2	dynamic	stack	178	mov DWORD PTR [rdx-0x4],eax	t, MEM[(unsigned int *)_202]
+32	ch_init	19e5	repeat	unknown	363	rep stos QWORD PTR es:[rdi],rax	-
+32	ch_init	1a65	dynamic	arg0	380	mov DWORD PTR [rbx+rdx*4+0x4],eax	i, c_42(D)->primes[c__n_lsm.805_542]
+32	ch_init	1ae9	dynamic	arg0	382	mov DWORD PTR [rbx+r11*4+0x4],esi	last, c_42(D)->primes[_6]
+32	ch_init	1b00	dynamic	arg0	26	mov DWORD PTR [rax],edx	y, MEM[(unsigned int *)_477]
+32	ch_init	1b4d	dynamic	arg0	135	mov DWORD PTR [rdx-0x4],eax	t, MEM[(unsigned int *)_60]
+32	ch_init	1c19	dynamic	arg0	148	mov DWORD PTR [rax+0x4],ecx	_128, MEM[(unsigned int *)_337]
+32	ch_init	1c40	dynamic	stack	26	mov DWORD PTR [rax],edx	y, MEM[(unsigned int *)_635]
+32	ch_init	1c91	dynamic	arg0	178	mov DWORD PTR [rbx+rcx*1+0x240],eax	t, MEM[(unsigned int *)c_42(D) + 576B + ivtmp.747_658 * 1]
+32	ch_init	1e4e	dynamic	stack	164	mov DWORD PTR [rdx-0x4],eax	t, MEM[(unsigned int *)_527]
+32	ch_init	1e92	dynamic	stack	178	mov DWORD PTR [r15+rsi*4],eax	t, MEM[(unsigned int *)_460 + ivtmp.705_671 * 4]
+32	ch_init	216a	dynamic	stack	164	mov DWORD PTR [rdx-0x4],eax	t, MEM[(unsigned int *)_265]
+32	ch_init	2192	dynamic	stack	178	mov DWORD PTR [r15+rsi*1],eax	t, MEM[(unsigned int *)_460 + ivtmp.695_226 * 1]
+32	ch_init	2353	dynamic	stack	42	movq QWORD PTR [rsi],xmm0	vect__372.647_279, MEM <vector(2) unsigned int> [(unsigned int *)vectp_z.640_295]
+32	ch_init	2376	dynamic	stack	42	mov DWORD PTR [rsp+rax*4+0x30],edx	tmp621, z.v[i_309]
+32	ch_init	24c0	dynamic	stack	196	mov QWORD PTR [r11],rax	tmp571,* _670
+32	ch_init	24c6	dynamic	stack	196	mov QWORD PTR [rsi-0x10],rax	tmp571,
+32	ch_init	24d3	repeat	unknown	196	rep stos QWORD PTR es:[rdi],rax	-
+32	ch_init	2525	dynamic	stack	42	movq QWORD PTR [rsi],xmm0	vect__262.677_9, MEM <vector(2) unsigned int> [(unsigned int *)vectp_z.670_77]
+32	ch_init	254a	dynamic	stack	42	mov DWORD PTR [rsp+rax*4+0x30],edx	tmp537, z.v[i_106]
+32	ch_init	25a3	dynamic	arg0	380	mov DWORD PTR [rbx+rax*4+0x4],edi	i, c_42(D)->primes[_457]
+32	ch_init	203d	call-dynamic-base	stack	196	call memset output 0	variable size
+32	ch_init	239a	call-dynamic-base	stack	196	call memset output 0	variable size
+32	ch_bound	2619	dynamic	stack	421	mov DWORD PTR [rsp+rsi*4+0x18],eax	z, square[_6]
+32	ch_bound	262a	dynamic	stack	424	mov DWORD PTR [r11+rbp*4+0x84],eax	carry, MEM[(unsigned int *)&square + 132B + ivtmp.851_53 * 4]
+32	ch_bound	26ea	dynamic	stack	135	mov DWORD PTR [rdx-0x4],eax	t, MEM[(unsigned int *)_80]
+32	permute	def	dynamic	stack	42	mov BYTE PTR [rdx],0x0	, *p_946
+32	permute	e17	dynamic	stack	42	mov BYTE PTR [rdx],0x0	, *p_943
+32	ch_shake	e9b	unresolved	unknown	100	mov QWORD PTR [rdi],rdx	tmp171, *iftmp.3_54
+32	ch_shake	f32	unresolved	unknown	100	mov QWORD PTR [rsi],rax	_178, *iftmp.3_77
+32	ch_shake	f88	dynamic	arg0	126	mov BYTE PTR [r12-0x1],al	_7, MEM[(unsigned char *)out_27 + -1B]
+32	ch_shake	fab	dynamic	arg0	126	mov BYTE PTR [r12],dl	MEM[(long unsigned int *)&a], MEM[(unsigned char *)out_212 + -1B]
+32	ch_shake	fbb	dynamic	arg0	126	mov BYTE PTR [rax-0x1],dh	MEM[(long unsigned int *)&a], MEM[(unsigned char *)out_38 + -1B]
+32	ch_shake	fe7	dynamic	stack	42	mov BYTE PTR [rax],0x0	, *p_103
+16	append	e9	dynamic	stack	60	mov BYTE PTR [rcx+0x1],dl	t, MEM[(unsigned char *)_15]
+16	append	14c	unresolved	unknown	65	mov BYTE PTR [rdx+0x1],al	t, MEM[(unsigned char *)_65]
+16	append	5c	call-dynamic-base	unknown	55	call ch_write output 0	variable size
+16	pop	2e7	dynamic	arg1	94	mov BYTE PTR [rax],r13b	q, MEM[(unsigned char *)_65]
+16	encrypt	8c2	dynamic	stack	119	mov BYTE PTR [rsi+0x1b3],al	tmp371, MEM[(signed char *)_300 + 436B]
+16	encrypt	9fc	unresolved	unknown	227	and BYTE PTR [rdi],al	_18, *_13
+16	encrypt	744	call-dynamic-base	unknown	105	call ch_write output 0	variable size
+16	encrypt	7cf	call-dynamic-base	stack	200	call memcpy output 0	variable size
+16	encrypt	9db	call-dynamic-base	unknown	226	call memcpy output 0	variable size
+16	encrypt	aa2	call-dynamic-base	stack	200	call memcpy output 0	variable size
+16	ch_keygen	cc1	dynamic	stack	119	mov BYTE PTR [r15+r11*1],al	tmp329, MEM[(signed char *)&w + 195B + ivtmp.123_294 * 1]
+16	ch_keygen	dd5	dynamic	arg1	21	mov BYTE PTR [rbp+rax*1+0x0],dl	tmp335, MEM[(unsigned char *)pk_39(D) + i_167 * 1]
+16	ch_keygen	e14	dynamic	arg3	21	mov BYTE PTR [rbx+rax*1],dl	tmp339, MEM[(unsigned char *)sk_41(D) + i_148 * 1]
+16	ch_keygen	e65	dynamic	arg1	29	and BYTE PTR [rbp+0x0],al	mask.1_103, MEM[(unsigned char *)_290]
+16	ch_keygen	e85	dynamic	arg3	29	and BYTE PTR [rbx],al	mask.1_94, MEM[(unsigned char *)_283]
+16	ch_encaps	125a	dynamic	stack	21	mov BYTE PTR [rcx-0x1],dl	tmp260, MEM[(unsigned char *)_194]
+16	ch_encaps	1328	dynamic	arg1	29	and BYTE PTR [rax],dl	mask.1_67, MEM[(unsigned char *)_201]
+16	ch_encaps	1368	dynamic	arg3	29	and BYTE PTR [rax],dl	mask.1_57, MEM[(unsigned char *)_212]
+16	ch_encaps	10ef	call-dynamic-base	unknown	286	call ch_write output 0	variable size
+16	ch_decaps	185f	dynamic	stack	119	mov BYTE PTR [rdi+0x272],al	tmp565, MEM[(signed char *)_493 + 627B]
+16	ch_decaps	1ba8	dynamic	arg1	29	and BYTE PTR [rdx],al	mask.1_83, MEM[(unsigned char *)_507]
+16	multiple	590	repeat	unknown	107	rep movs QWORD PTR es:[rdi],QWORD PTR ds:[rsi]	-
+16	collect	6c8	dynamic	arg5	320	mov BYTE PTR [r15],0x1	, *_4
+16	ch_act	129d	repeat	unknown	233	rep movs QWORD PTR es:[rdi],QWORD PTR ds:[rsi]	-
+16	ch_act	1ae6	dynamic	stack	245	mov BYTE PTR [rdi+rcx*1],al	tmp790, MEM[(signed char *)&w + ivtmp.160_536 * 1]
+16	ch_act	2184	repeat	stack	270	rep movs QWORD PTR es:[rdi],QWORD PTR ds:[rsi]	-
+16	ch_act	2197	unresolved	unknown	270	mov BYTE PTR [rdi+rcx*1],al	tmp385,
+16	ch_act	21a4	unresolved	unknown	270	mov WORD PTR [rdi+rcx*1],r8w	tmp382,
+16	ch_act	21b9	unresolved	unknown	270	mov DWORD PTR [rdi],ecx	tmp379,
+16	ch_act	1653	call-dynamic-base	stack	155	call ch_mul output 1	size 130
+16	ch_act	167e	call-dynamic-base	stack	157	call ch_mul output 1	size 130
+16	ch_act	17b4	call-dynamic-base	stack	155	call ch_mul output 1	size 130
+16	ch_act	17e3	call-dynamic-base	stack	157	call ch_mul output 1	size 130
+16	ch_act	1992	call-dynamic-base	stack	172	call ch_sqr output 1	size 130
+16	ch_act	19a0	call-dynamic-base	stack	173	call ch_sqr output 1	size 130
+16	ch_act	19b1	call-dynamic-base	stack	174	call ch_mul output 1	size 130
+16	ch_act	19cd	call-dynamic-base	stack	175	call ch_mul output 1	size 130
+16	ch_valid	25ed	dynamic	stack	367	mov DWORD PTR [rsp+rcx*4+0x4f0],eax	ivtmp.194, indices[count_73]
+16	ch_param	b5	dynamic	stack	29	mov BYTE PTR [rsp+rbx*1+0x140],ch	step, frame[off_30]
+16	ch_param	bc	dynamic	stack	30	mov BYTE PTR [rsp+rbx*1+0x141],cl	step, frame[off_32]
+16	ch_clear	17	dynamic	arg0	15	mov BYTE PTR [rax],0x0	, *q_16
+16	ch_set	30	dynamic	arg0	26	mov WORD PTR [rdi],ax	y, MEM[(short unsigned int *)_13]
+16	ch_read	533	repeat	unknown	26	rep stos QWORD PTR es:[rdi],rax	-
+16	ch_read	564	dynamic	arg0	112	or WORD PTR [r8+rdi*2],dx	_9, a_18(D)->v[_21]
+16	ch_write	5ad	unresolved	unknown	122	mov BYTE PTR [rsi+0x1],dil	_6, MEM[(unsigned char *)_26]
+16	ch_scale	60e	dynamic	arg0	135	mov WORD PTR [rdi-0x2],ax	t, MEM[(short unsigned int *)_8]
+16	ch_div	656	dynamic	arg0	148	mov WORD PTR [rcx+0x2],ax	tmp118, MEM[(short unsigned int *)_19]
+16	ch_iadd	690	dynamic	arg0	164	mov WORD PTR [rdi+rax*1],cx	t, MEM[(short unsigned int *)out_2(D) + ivtmp.202_32 * 1]
+16	ch_isub	6cf	dynamic	arg0	178	mov WORD PTR [rdi+rcx*1],ax	t, MEM[(short unsigned int *)out_2(D) + ivtmp.216_29 * 1]
+16	ch_add	72e	dynamic	arg1	164	mov WORD PTR [r8+rax*1],si	t, MEM[(short unsigned int *)r_4(D) + ivtmp.272_152 * 1]
+16	ch_add	794	dynamic	stack	178	mov WORD PTR [rdi+rdx*1],ax	t, MEM[(short unsigned int *)&t + ivtmp.265_157 * 1]
+16	ch_add	944	dynamic	arg1	42	movq QWORD PTR [rdi],xmm0	vect__98.251_135, MEM <vector(4) short unsigned int> [(short unsigned int *)vectp_r.244_120]
+16	ch_add	95c	dynamic	arg1	42	mov WORD PTR [r8+rsi*2],cx	tmp280, r_4(D)->v[i_115]
+16	ch_add	97c	dynamic	arg1	42	mov WORD PTR [r8+rcx*2],si	tmp286, r_4(D)->v[i_73]
+16	ch_add	996	dynamic	arg1	42	mov WORD PTR [r8+rax*2],dx	tmp292, r_4(D)->v[i_128]
+16	ch_add	9b4	call-dynamic-base	arg1	196	call memset output 0	variable size
+16	ch_sub	a4f	dynamic	arg1	178	mov WORD PTR [rsi+rdx*1],ax	t, MEM[(short unsigned int *)r_4(D) + ivtmp.328_149 * 1]
+16	ch_sub	a92	dynamic	stack	164	mov WORD PTR [rbp+rax*1+0x0],dx	t, MEM[(short unsigned int *)&t + ivtmp.321_154 * 1]
+16	ch_sub	c29	dynamic	arg1	42	movq QWORD PTR [r8],xmm0	vect__89.307_132, MEM <vector(4) short unsigned int> [(short unsigned int *)vectp_r.300_117]
+16	ch_sub	c44	dynamic	arg1	42	mov WORD PTR [rsi+rdi*2],cx	tmp275, r_4(D)->v[i_112]
+16	ch_sub	c65	dynamic	arg1	42	mov WORD PTR [rsi+rcx*2],di	tmp281, r_4(D)->v[i_62]
+16	ch_sub	c7d	dynamic	arg1	42	mov WORD PTR [rsi+rax*2],dx	tmp287, r_4(D)->v[i_125]
+16	ch_sub	c9a	call-dynamic-base	arg1	196	call memset output 0	variable size
+16	ch_half	d54	dynamic	stack	164	mov WORD PTR [rsi+rax*1],dx	t, MEM[(short unsigned int *)&t + ivtmp.386_163 * 1]
+16	ch_half	efd	dynamic	stack	42	movq QWORD PTR [rbx],xmm0	vect__108.363_143, MEM <vector(4) short unsigned int> [(short unsigned int *)vectp_t.356_32]
+16	ch_half	f24	dynamic	stack	42	mov WORD PTR [rsp+rbx*2+0x10],r11w	tmp287, t.v[i_113]
+16	ch_half	f47	dynamic	stack	42	mov WORD PTR [rsp+r11*2+0x10],bx	tmp293, t.v[i_112]
+16	ch_half	f69	dynamic	stack	42	mov WORD PTR [rsp+rdx*2+0x10],cx	tmp299, t.v[i_136]
+16	ch_half	f90	dynamic	arg1	235	mov WORD PTR [rdi+rax*1],dx	tmp305, MEM[(short unsigned int *)r_20(D) + ivtmp.377_176 * 1]
+16	ch_half	fbb	call-dynamic-base	arg1	196	call memset output 0	variable size
+16	ch_mul	10d8	dynamic	stack	258	mov WORD PTR [rsi-0x2],cx	z, MEM[(short unsigned int *)_216]
+16	ch_mul	1159	dynamic	stack	267	mov WORD PTR [rsi-0x4],ax	z, MEM[(short unsigned int *)_231 + -2B]
+16	ch_mul	116f	dynamic	stack	270	mov WORD PTR [rsp+r8*2+0x50],cx	tmp280, t.v[_182]
+16	ch_mul	11d5	dynamic	stack	178	mov WORD PTR [r10+r8*1],ax	t, MEM[(short unsigned int *)&t + ivtmp.438_271 * 1]
+16	ch_mul	13bc	dynamic	stack	42	movq QWORD PTR [r8],xmm0	vect__192.424_102, MEM <vector(4) short unsigned int> [(short unsigned int *)vectp_t.417_129]
+16	ch_mul	13db	dynamic	stack	42	mov WORD PTR [rsp+rdi*2+0x50],cx	tmp335, t.v[i_142]
+16	ch_mul	1401	dynamic	stack	42	mov WORD PTR [rsp+rcx*2+0x50],di	tmp341, t.v[i_88]
+16	ch_mul	141e	dynamic	stack	42	mov WORD PTR [rsp+rax*2+0x50],cx	tmp347, t.v[i_145]
+16	ch_mul	1445	call-dynamic-base	stack	196	call memset output 0	variable size
+16	ch_norm	1710	dynamic	stack	26	mov WORD PTR [rax],cx	y, MEM[(short unsigned int *)_14]
+16	ch_inv	19c0	dynamic	stack	26	mov WORD PTR [rax],dx	y, MEM[(short unsigned int *)_62]
+16	ch_inv	1a14	dynamic	stack	178	mov WORD PTR [rsi-0x2],ax	t, MEM[(short unsigned int *)_176]
+16	ch_leg	1a80	dynamic	stack	26	mov WORD PTR [rax],dx	y, MEM[(short unsigned int *)_226]
+16	ch_leg	1ad5	dynamic	stack	178	mov WORD PTR [rsi-0x2],ax	t, MEM[(short unsigned int *)_65]
+16	ch_leg	1b56	dynamic	stack	178	mov WORD PTR [rcx-0x2],ax	t, MEM[(short unsigned int *)_274]
+16	ch_init	2115	repeat	unknown	363	rep stos QWORD PTR es:[rdi],rax	-
+16	ch_init	21a5	dynamic	arg0	380	mov DWORD PTR [rbx+rdx*4+0x4],eax	i, c_42(D)->primes[c__n_lsm.809_597]
+16	ch_init	2211	dynamic	arg0	382	mov DWORD PTR [rbx+r11*4+0x4],esi	last, c_42(D)->primes[_6]
+16	ch_init	2230	dynamic	arg0	26	mov WORD PTR [rax],dx	y, MEM[(short unsigned int *)_60]
+16	ch_init	226e	dynamic	arg0	135	mov WORD PTR [rdx-0x2],ax	t, MEM[(short unsigned int *)_689]
+16	ch_init	235a	dynamic	arg0	148	mov WORD PTR [rax+0x2],cx	_128, MEM[(short unsigned int *)_682]
+16	ch_init	2380	dynamic	stack	26	mov WORD PTR [rax],dx	y, MEM[(short unsigned int *)_356]
+16	ch_init	23d3	dynamic	arg0	178	mov WORD PTR [rbx+rcx*1+0x240],ax	t, MEM[(short unsigned int *)c_42(D) + 576B + ivtmp.751_228 * 1]
+16	ch_init	256f	dynamic	stack	164	mov WORD PTR [rdx-0x2],ax	t, MEM[(short unsigned int *)_507]
+16	ch_init	2594	dynamic	stack	178	mov WORD PTR [r12+rsi*2],ax	t, MEM[(short unsigned int *)_155 + ivtmp.709_494 * 2]
+16	ch_init	286b	dynamic	stack	164	mov WORD PTR [rdx-0x2],ax	t, MEM[(short unsigned int *)_487]
+16	ch_init	2893	dynamic	stack	178	mov WORD PTR [r12+rsi*1],ax	t, MEM[(short unsigned int *)_155 + ivtmp.699_266 * 1]
+16	ch_init	2a6a	dynamic	stack	42	movq QWORD PTR [rdi],xmm0	vect__372.651_276, MEM <vector(4) short unsigned int> [(short unsigned int *)vectp_z.644_292]
+16	ch_init	2a92	dynamic	stack	42	mov WORD PTR [rsp+rdi*2+0x30],si	tmp671, z.v[i_297]
+16	ch_init	2ab8	dynamic	stack	42	mov WORD PTR [rsp+rsi*2+0x30],di	tmp677, z.v[i_192]
+16	ch_init	2ad5	dynamic	stack	42	mov WORD PTR [rsp+rax*2+0x30],dx	tmp683, z.v[i_89]
+16	ch_init	2c20	dynamic	stack	196	mov QWORD PTR [r8],rax	tmp615,* _493
+16	ch_init	2c26	dynamic	stack	196	mov QWORD PTR [rsi-0x10],rax	tmp615,
+16	ch_init	2c33	repeat	unknown	196	rep stos QWORD PTR es:[rdi],rax	-
+16	ch_init	2c90	dynamic	stack	42	movq QWORD PTR [r9],xmm0	vect__255.681_11, MEM <vector(4) short unsigned int> [(short unsigned int *)vectp_z.674_33]
+16	ch_init	2cba	dynamic	stack	42	mov WORD PTR [rsp+r9*2+0x30],si	tmp569, z.v[i_68]
+16	ch_init	2ce3	dynamic	stack	42	mov WORD PTR [rsp+rsi*2+0x30],r9w	tmp575, z.v[i_557]
+16	ch_init	2d04	dynamic	stack	42	mov WORD PTR [rsp+rax*2+0x30],dx	tmp581, z.v[i_566]
+16	ch_init	2daf	dynamic	arg0	380	mov DWORD PTR [rbx+rax*4+0x4],edi	i, c_42(D)->primes[_457]
+16	ch_init	2747	call-dynamic-base	stack	196	call memset output 0	variable size
+16	ch_init	2af7	call-dynamic-base	stack	196	call memset output 0	variable size
+16	ch_init	2d4a	call-dynamic-base	stack	196	call memset output 0	variable size
+16	ch_bound	2e5b	dynamic	stack	421	mov WORD PTR [rsp+rsi*2+0x18],ax	z, square[_6]
+16	ch_bound	2e6d	dynamic	stack	424	mov WORD PTR [r11+rbp*2+0x82],ax	carry, MEM[(short unsigned int *)&square + 130B + ivtmp.855_52 * 2]
+16	ch_bound	2f2b	dynamic	stack	135	mov WORD PTR [rdx-0x2],ax	t, MEM[(short unsigned int *)_59]
+16	permute	def	dynamic	stack	42	mov BYTE PTR [rdx],0x0	, *p_946
+16	permute	e17	dynamic	stack	42	mov BYTE PTR [rdx],0x0	, *p_943
+16	ch_shake	e9b	unresolved	unknown	100	mov QWORD PTR [rdi],rdx	tmp171, *iftmp.3_54
+16	ch_shake	f32	unresolved	unknown	100	mov QWORD PTR [rsi],rax	_178, *iftmp.3_77
+16	ch_shake	f88	dynamic	arg0	126	mov BYTE PTR [r12-0x1],al	_7, MEM[(unsigned char *)out_27 + -1B]
+16	ch_shake	fab	dynamic	arg0	126	mov BYTE PTR [r12],dl	MEM[(long unsigned int *)&a], MEM[(unsigned char *)out_212 + -1B]
+16	ch_shake	fbb	dynamic	arg0	126	mov BYTE PTR [rax-0x1],dh	MEM[(long unsigned int *)&a], MEM[(unsigned char *)out_38 + -1B]
+16	ch_shake	fe7	dynamic	stack	42	mov BYTE PTR [rax],0x0	, *p_103
