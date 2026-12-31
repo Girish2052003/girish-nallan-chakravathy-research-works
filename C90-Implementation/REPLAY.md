@@ -7,6 +7,8 @@ Use a fresh checkout of this repository. Keep the `research-isogenies/round18` f
 | `sh replay.sh fast` | GCC-compatible C90 compiler, Make, ar, cmp, Python 3.10+ and a Unix-like host. Builds the code, checks the single-file distribution and fixtures, exercises the tiny exchange and errors, and runs the arithmetic, SHAKE256 and codec oracles |
 | `sh replay.sh packages` | Clean archive and single-file builds with GCC 14.2 and Clang 19.1, nm, GNU Make and ar. Set `CLANG` for a different path to Clang 19 |
 | `sh replay.sh vectors` | Full-size core and checked-wrapper exchanges, exhaustive small-field checks, 11 Python reference tests and instrumented trace regeneration. Use public test inputs only |
+| `sh replay.sh extended` | Repeat the host 16-bit-limb, ASan/UBSan and static i386 exchanges and the single-file checked Clang exchanges. Requires GCC, 32-bit development libraries, `qemu-i386` or the native equivalent, and Clang 19 |
+| `sh replay.sh memcheck` | Run the [marked-input checked interface](c90/verification/ct/README.md) through the tiny and all three full profiles. Allow several hours on one CPU. Recorded compiler and Valgrind versions are compared |
 | `sh replay.sh lean` | Standard-library proofs with Lean 4.19.0, GNU sha256sum and an LP64 C compiler. Includes the Keccak, sponge and full digit-array arithmetic and indexed radix conversion proofs. Each group builds local dependencies in a fresh directory |
 | `sh replay.sh mathlib` | Lean 4.19.0, Lake, Git, Python with pycparser 3.00 and a C preprocessor. Requires the pinned Mathlib dependency graph. The script builds the necessary modules and rechecks the generated ladder and recorded visits. Also replays finite distributions, spread implications, the limb-to-field bridge, public order test, geometry and [array validator](c90/verification/abscissa/README.md) proofs |
 | `sh replay.sh helpers` | Run after the Mathlib build. Prints dependencies of additional helper theorems using temporary source copies with reporting commands inserted. Then checks the saved evidence for consistency |
@@ -20,7 +22,7 @@ Use a fresh checkout of this repository. Keep the `research-isogenies/round18` f
 | `sh replay.sh arithmetic` | Compare complete [limb](c90/verification/limbs/README.md) and [field bridge](c90/verification/zmod/README.md) CBMC records with fresh runs. Requires Z3 4.13.3 and the same CBMC installation |
 | `sh replay.sh all` | Run every group serially. Allow several hours, especially for full-size exchanges, proof compilation and solver runs |
 
-The scripts stop on a failing command. No script turns a missing tool into a passing result. To replay a single proof, use the relevant `check.sh` listed in its directory. Proof groups have separate namespaces and paths. In particular, the two `Chord.lean` models use different representations, so do not place both on the same Lean search path.
+The scripts stop on a failing command. `extended` and `memcheck` compare each fresh run with its own archived output. No script turns a missing tool into a passing result. To replay a single proof, use the relevant `check.sh` listed in its directory. Proof groups have separate namespaces and paths. In particular, the two `Chord.lean` models use different representations, so do not place both on the same Lean search path.
 
 ## C source coverage
 
@@ -30,7 +32,7 @@ For long replays, use a fixed commit in a separate checkout. Updating a script o
 
 ## Matching the recorded tools
 
-Use `CC`, `CBMC`, `FRAMAC` and `EASYCRYPT` to select tools where supported. The binary trace replay pins its own compiler path. For a combined run keep Z3 4.12.6 on PATH and point `ARITH_Z3_DIR` at the directory containing Z3 4.13.3. EasyCrypt uses its Why3 configuration. The recorded compiler, solver versions, source digests and raw properties can affect byte comparisons. A difference should be reviewed before replacing a log. The project requires the same Python packages for regenerated source checks as for the Mathlib proof build.
+For cross-compilation, `CC32` may point to a multilib compiler wrapper and `I386_RUNNER` to an emulator. An explicitly empty `I386_RUNNER` executes a native 32-bit binary. The full checked driver accepts `CLANG`. Use `CC`, `CBMC`, `FRAMAC` and `EASYCRYPT` to select tools where supported. The binary trace replay pins its own compiler path. For a combined run keep Z3 4.12.6 on PATH and point `ARITH_Z3_DIR` at the directory containing Z3 4.13.3. EasyCrypt uses its Why3 configuration. The recorded compiler, solver versions, source digests and raw properties can affect byte comparisons. A difference should be reviewed before replacing a log. The project requires the same Python packages for regenerated source checks as for the Mathlib proof build.
 
 ## Interpreting the logs
 

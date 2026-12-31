@@ -65,6 +65,9 @@ case "${1:-fast}" in
         sh c90/verification/stack-use/check.sh
         sh c90/verification/reads/check.sh
         ;;
+    extended|memcheck)
+        sh assurance/replay-executions.sh "$1"
+        ;;
     calls|composition|radix|arithmetic)
         sh assurance/replay-sources.sh "$1"
         ;;
@@ -77,13 +80,13 @@ case "${1:-fast}" in
         diff -u evidence/inventory.txt "$output"
         ;;
     all)
-        for phase in inventory fast packages vectors lean mathlib helpers easycrypt objects tools calls composition radix arithmetic
+        for phase in inventory fast packages vectors extended memcheck lean mathlib helpers easycrypt objects tools calls composition radix arithmetic
         do
             sh ./replay.sh "$phase"
         done
         ;;
     *)
-        echo "Usage: sh replay.sh [fast|packages|vectors|lean|mathlib|helpers|tools|easycrypt|objects|calls|composition|radix|arithmetic|inventory|all]" >&2
+        echo "Usage: sh replay.sh [fast|packages|vectors|extended|memcheck|lean|mathlib|helpers|tools|easycrypt|objects|calls|composition|radix|arithmetic|inventory|all]" >&2
         exit 2
         ;;
 esac

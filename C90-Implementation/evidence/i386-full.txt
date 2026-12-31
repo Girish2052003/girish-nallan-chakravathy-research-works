@@ -1,0 +1,9 @@
+Profile 0 lengths, invalid encodings, entropy failure and clearing passed
+Profile 0 key generation, ciphertext, sender and recipient key matched
+Tiny re-encryption rejection, pool exhaustion and invalid secret passed
+Profile 128 lengths, invalid encodings, entropy failure and clearing passed
+Profile 128 key generation, ciphertext, sender and recipient key matched
+Profile 192 lengths, invalid encodings, entropy failure and clearing passed
+Profile 192 key generation, ciphertext, sender and recipient key matched
+Profile 256 lengths, invalid encodings, entropy failure and clearing passed
+Profile 256 key generation, ciphertext, sender and recipient key matched

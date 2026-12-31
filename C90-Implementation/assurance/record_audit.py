@@ -237,14 +237,14 @@ def executions():
             f"Profile {profile} key generation, ciphertext, sender and recipient key matched",
         ]
     require(expected == baseline, "baseline production exchanges")
-    modes = ("asan",)
+    modes = ("asan", "small", "i386")
     for mode in modes:
         results = (evidence / f"{mode}-full.txt").read_text().splitlines()
         require(len(results) == 9 and results[3:] == baseline, mode)
     checked = (C/"checked/FULL.txt").read_bytes()
     require((evidence/"clang-checked.txt").read_bytes() == checked, "GCC and Clang checked fixtures")
     require(checked.count(b"last-candidate exchange and zero tails passed") == 4, "last candidates")
-    marked_profiles = ("0", "128", "192")
+    marked_profiles = ("0", *PROFILES)
     for profile in marked_profiles:
         report = (evidence / f"memcheck-checked-{profile}.txt").read_text().splitlines()
         require("14.2.0" in report[0] and report[1:] == [

@@ -1,0 +1,6 @@
+cc (Debian 14.2.0-19) 14.2.0
+valgrind-3.24.0
+Profile 256 checked key generation passed
+Profile 256 checked encapsulation passed
+Profile 256 checked decapsulation and key agreement passed
+Memcheck completed without a reported error

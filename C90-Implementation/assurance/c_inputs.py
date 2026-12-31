@@ -20,14 +20,14 @@ def reject_unless(ok, detail):
 
 def coverage():
     groups = [
-        ("Library", "fast vectors lean mathlib objects tools calls composition arithmetic radix",
+        ("Library", "fast vectors extended memcheck lean mathlib objects tools calls composition arithmetic radix",
          "chord.h internal.h shake.h chord.c action.c field.c point.c shake.c"),
-        ("Wrapper", "packages vectors objects calls tools", "checked/checked.h checked/checked.c"),
+        ("Wrapper", "packages vectors extended memcheck objects calls tools", "checked/checked.h checked/checked.c"),
         ("Demo", "fast packages", "demo.c"),
-        ("Amalgamation", "packages", "single/chord_bounded.c single/chord_checked.c"),
-        ("Fixtures", "fast vectors", "tests/kat.c tests/vectors.h tests/velu.h tests/check_actions.c "
+        ("Amalgamation", "packages extended", "single/chord_bounded.c single/chord_checked.c"),
+        ("Fixtures", "fast vectors extended", "tests/kat.c tests/vectors.h tests/velu.h tests/check_actions.c "
          "tests/check_affine.c tests/check_tiny_field.c tests/codec.c"),
-        ("Wrapper tests", "packages tools vectors", "checked/test.c"),
+        ("Wrapper tests", "packages tools vectors extended", "checked/test.c"),
         ("Wrapper model", "calls", "checked/model.c"),
     ]
     models = [

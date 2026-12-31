@@ -29,6 +29,10 @@ This is a **reconstruction**. Two C files match previously recorded hashes. The 
 | [Dependence on H](c90/verification/decision/README.md) | Lean factors the reply through accepted messages. Paired C runs check gates and ciphertext equality for arbitrary H outputs | The other tapes, call results and memory contracts remain fixed |
 | [Confidentiality](SECURITY_GAMES.md) | [EasyCrypt classical game and exception bounds](assurance/easycrypt/README.md) | Computational premise, reduction mechanization and transfer to the bounded implementation |
 
+## Full-size execution results
+
+GCC and Clang accepted both distribution forms under strict C90 diagnostics. The [i386 emulation](evidence/i386-full.txt), [native 16-bit-limb](evidence/small-full.txt) and [host ASan/UBSan](evidence/asan-full.txt) drivers produced identical result logs. The [Clang single-file checked build](evidence/clang-checked.txt) matched the [GCC multi-file checked build](c90/checked/FULL.txt) through the last recipient and message draws. [Memcheck](c90/verification/ct/README.md) reported no error on the small and three full-size marked-input exchanges. These runs exercise the public fixtures.
+
 ## Reproduce the baseline
 
 Run these commands from `C90-Implementation`. For the complete set of commands including projective proofs, tools and trace replay, use [the replay guide](REPLAY.md). The library itself is C90. The independent oracles require Python 3.10+ and the proof replay requires Lean 4.19.0.
