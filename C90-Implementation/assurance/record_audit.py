@@ -241,7 +241,10 @@ def executions():
     for mode in modes:
         results = (evidence / f"{mode}-full.txt").read_text().splitlines()
         require(len(results) == 9 and results[3:] == baseline, mode)
-    marked_profiles = ("0", "128")
+    checked = (C/"checked/FULL.txt").read_bytes()
+    require((evidence/"clang-checked.txt").read_bytes() == checked, "GCC and Clang checked fixtures")
+    require(checked.count(b"last-candidate exchange and zero tails passed") == 4, "last candidates")
+    marked_profiles = ("0", "128", "192")
     for profile in marked_profiles:
         report = (evidence / f"memcheck-checked-{profile}.txt").read_text().splitlines()
         require("14.2.0" in report[0] and report[1:] == [
@@ -250,7 +253,7 @@ def executions():
             f"Profile {profile} checked decapsulation and key agreement passed",
             "Memcheck completed without a reported error"
         ], profile)
-    print(f"{len(modes)} extended core exchange records match, {len(marked_profiles)} checked Memcheck records")
+    print(f"{len(modes)} extended core records and Clang checked exchanges match, {len(marked_profiles)} checked Memcheck records")
 
 
 def read_ranges():

@@ -17,7 +17,8 @@ The records here are outputs from the reconstruction. The [verification suppleme
 | [Instrumented vectors](instrumented.txt) | `python3 -IBS c90/verification/visits/replay.py` | 33 observed action calls with 68,508 visits. The stored rows include exponents from public fixtures |
 | [Prime checks](primes.txt) | `python3 -IBS ../research-isogenies/round18/check_primes.py` | Independent executable certificate replay. The [Lean proof](../assurance/fields/README.md) has its own witnesses and soundness theorem |
 | [Full-size sanitizers](asan-full.txt) | `CC=gcc sh c90/tests/extended.sh asan` | GCC 14.2 with AddressSanitizer and UndefinedBehaviorSanitizer. All production profiles and the small field matched, with no diagnostics |
-| [Checked Memcheck, tiny](memcheck-checked-0.txt) and [128](memcheck-checked-128.txt) | `sh c90/verification/ct/full.sh 128` with the respective profile | [Marked provider bytes and secret key](../c90/verification/ct/README.md), complete exchange and fixture checks with no reported Memcheck error |
+| [Clang 19.1, checked single file](clang-checked.txt) | `CC=clang-19 sh c90/tests/extended.sh checked` | Same output as the [GCC multi-file driver](../c90/checked/FULL.txt), including the final usable recipient and message draws |
+| [Checked Memcheck, tiny](memcheck-checked-0.txt), [128](memcheck-checked-128.txt) and [192](memcheck-checked-192.txt) | `sh c90/verification/ct/full.sh 128` with the respective profile | [Marked provider bytes and secret key](../c90/verification/ct/README.md), complete exchange and fixture checks with no reported Memcheck error |
 | [ASan and UBSan](sanitizers.txt) | `make -C c90 sanitize` | No diagnostic on the light suite in the two builds |
 | [Memcheck](memcheck.txt) | `sh c90/verification/ct/run.sh` | No Memcheck error on the two tiny-profile executions with marked entropy, secret input and declassification at API return |
 
