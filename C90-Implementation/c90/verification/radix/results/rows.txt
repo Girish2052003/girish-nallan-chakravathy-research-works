@@ -1,0 +1,429 @@
+6.11.0 (cbmc-6.11.0)
+append lines 46 through 72 e9e646abeaa006e23c5985e26f7e24d9aaefe60d274d5a0bdac09b51069b6e5b
+pop lines 76 through 98 b3f07f5773fdb2f9c4c63354ecb825ef7888bf2f4fb4026580e146440e351720
+start lines 52 through 55 58e0dfd6721378a45641b265b519fca3bebb0af2b8c9c3965260b6185c34049e
+multiply lines 59 through 61 15928cb4ca7dd9a0bde44518a6ca01e028ef80bec6ef71e314c7c37ad65db270
+propagate lines 64 through 67 4cf848bca5f91c3c20a4aec568b09feefdc36ce2c46308a358acbd4860c13e8e
+finish lines 70 through 71 e7df6fc0647206acd145d407068095836ed753b21044735ca681804946624d8e
+row lines 57 through 68 73b2065a176588b9a5e094e0d85966b54b534456e0cf2dd08ccdd6dc084888b3
+initialize lines 81 through 81 f0427c1b75a23835ca6d3c1e11bb47bbe8079d62ce028c1d7d3e0731c27c6f50
+clear lines 96 through 97 6a6bedc348af780de2fbb700b527449487234a1f349ed8209717936ef0bc1fe1
+bit lines 85 through 92 5a5ae6162c4c948735acc760e3bc9f83dbfe8158555d084f13344b7c7900b39e
+byte lines 83 through 94 4e0deb838a3605ba4433d5781a19ba8716eea76c7a43ea590bda9c5992bd5d91
+Both sets of loop statements reconstruct the original bodies.
+
+### LP64	0	1	2	4
+CBMC version 6.11.0 (cbmc-6.11.0) 64-bit x86_64 linux
+Type-checking row
+Generating GOTO Program
+Adding CPROVER library (x86_64)
+Removal of function pointers and virtual functions
+Removing unused functions
+Generic Property Instrumentation
+Starting Bounded Model Checking
+Passing problem to propositional reduction
+converting SSA
+Running propositional reduction
+SAT checker: instance is UNSATISFIABLE
+
+** Results:
+row.c function row_case
+[row_case.assertion.1] line 20 assertion i+j == n: SUCCESS
+[row_case.array_bounds.1] file row.inc line 3 array 'acc' upper bound in acc[(signed long int)((n - (unsigned long int)1) - i)]: SUCCESS
+[row_case.array_bounds.2] file row.inc line 3 array 'b' upper bound in b[(signed long int)((m - (unsigned long int)1) - j)]: SUCCESS
+[row_case.array_bounds.3] file row.inc line 3 array 'out' upper bound in out[(signed long int)(((n - (unsigned long int)1) - i) - j)]: SUCCESS
+[row_case.unwind.1] file row.inc line 7 unwinding assertion loop 1: SUCCESS
+[row_case.array_bounds.4] file row.inc line 8 array 'out' upper bound in out[(signed long int)(((n - (unsigned long int)1) - i) - j)]: SUCCESS
+
+** 0 of 6 failed (1 iterations)
+VERIFICATION SUCCESSFUL
+
+### LP64	0	1	4	6
+CBMC version 6.11.0 (cbmc-6.11.0) 64-bit x86_64 linux
+Type-checking row
+Generating GOTO Program
+Adding CPROVER library (x86_64)
+Removal of function pointers and virtual functions
+Removing unused functions
+Generic Property Instrumentation
+Starting Bounded Model Checking
+Passing problem to propositional reduction
+converting SSA
+Running propositional reduction
+SAT checker: instance is UNSATISFIABLE
+
+** Results:
+row.c function row_case
+[row_case.assertion.1] line 20 assertion i+j == n: SUCCESS
+[row_case.array_bounds.1] file row.inc line 3 array 'acc' upper bound in acc[(signed long int)((n - (unsigned long int)1) - i)]: SUCCESS
+[row_case.array_bounds.2] file row.inc line 3 array 'b' upper bound in b[(signed long int)((m - (unsigned long int)1) - j)]: SUCCESS
+[row_case.array_bounds.3] file row.inc line 3 array 'out' upper bound in out[(signed long int)(((n - (unsigned long int)1) - i) - j)]: SUCCESS
+[row_case.unwind.1] file row.inc line 7 unwinding assertion loop 1: SUCCESS
+[row_case.array_bounds.4] file row.inc line 8 array 'out' upper bound in out[(signed long int)(((n - (unsigned long int)1) - i) - j)]: SUCCESS
+
+** 0 of 6 failed (1 iterations)
+VERIFICATION SUCCESSFUL
+
+### LP64	128	65	130	132
+CBMC version 6.11.0 (cbmc-6.11.0) 64-bit x86_64 linux
+Type-checking row
+Generating GOTO Program
+Adding CPROVER library (x86_64)
+Removal of function pointers and virtual functions
+Removing unused functions
+Generic Property Instrumentation
+Starting Bounded Model Checking
+Passing problem to propositional reduction
+converting SSA
+Running propositional reduction
+SAT checker: instance is UNSATISFIABLE
+
+** Results:
+row.c function row_case
+[row_case.assertion.1] line 20 assertion i+j == n: SUCCESS
+[row_case.array_bounds.1] file row.inc line 3 array 'acc' upper bound in acc[(signed long int)((n - (unsigned long int)1) - i)]: SUCCESS
+[row_case.array_bounds.2] file row.inc line 3 array 'b' upper bound in b[(signed long int)((m - (unsigned long int)1) - j)]: SUCCESS
+[row_case.array_bounds.3] file row.inc line 3 array 'out' upper bound in out[(signed long int)(((n - (unsigned long int)1) - i) - j)]: SUCCESS
+[row_case.unwind.1] file row.inc line 7 unwinding assertion loop 1: SUCCESS
+[row_case.array_bounds.4] file row.inc line 8 array 'out' upper bound in out[(signed long int)(((n - (unsigned long int)1) - i) - j)]: SUCCESS
+
+** 0 of 6 failed (1 iterations)
+VERIFICATION SUCCESSFUL
+
+### LP64	128	65	250	252
+CBMC version 6.11.0 (cbmc-6.11.0) 64-bit x86_64 linux
+Type-checking row
+Generating GOTO Program
+Adding CPROVER library (x86_64)
+Removal of function pointers and virtual functions
+Removing unused functions
+Generic Property Instrumentation
+Starting Bounded Model Checking
+Passing problem to propositional reduction
+converting SSA
+Running propositional reduction
+SAT checker: instance is UNSATISFIABLE
+
+** Results:
+row.c function row_case
+[row_case.assertion.1] line 20 assertion i+j == n: SUCCESS
+[row_case.array_bounds.1] file row.inc line 3 array 'acc' upper bound in acc[(signed long int)((n - (unsigned long int)1) - i)]: SUCCESS
+[row_case.array_bounds.2] file row.inc line 3 array 'b' upper bound in b[(signed long int)((m - (unsigned long int)1) - j)]: SUCCESS
+[row_case.array_bounds.3] file row.inc line 3 array 'out' upper bound in out[(signed long int)(((n - (unsigned long int)1) - i) - j)]: SUCCESS
+[row_case.unwind.1] file row.inc line 7 unwinding assertion loop 1: SUCCESS
+[row_case.array_bounds.4] file row.inc line 8 array 'out' upper bound in out[(signed long int)(((n - (unsigned long int)1) - i) - j)]: SUCCESS
+
+** 0 of 6 failed (1 iterations)
+VERIFICATION SUCCESSFUL
+
+### LP64	192	97	194	196
+CBMC version 6.11.0 (cbmc-6.11.0) 64-bit x86_64 linux
+Type-checking row
+Generating GOTO Program
+Adding CPROVER library (x86_64)
+Removal of function pointers and virtual functions
+Removing unused functions
+Generic Property Instrumentation
+Starting Bounded Model Checking
+Passing problem to propositional reduction
+converting SSA
+Running propositional reduction
+SAT checker: instance is UNSATISFIABLE
+
+** Results:
+row.c function row_case
+[row_case.assertion.1] line 20 assertion i+j == n: SUCCESS
+[row_case.array_bounds.1] file row.inc line 3 array 'acc' upper bound in acc[(signed long int)((n - (unsigned long int)1) - i)]: SUCCESS
+[row_case.array_bounds.2] file row.inc line 3 array 'b' upper bound in b[(signed long int)((m - (unsigned long int)1) - j)]: SUCCESS
+[row_case.array_bounds.3] file row.inc line 3 array 'out' upper bound in out[(signed long int)(((n - (unsigned long int)1) - i) - j)]: SUCCESS
+[row_case.unwind.1] file row.inc line 7 unwinding assertion loop 1: SUCCESS
+[row_case.array_bounds.4] file row.inc line 8 array 'out' upper bound in out[(signed long int)(((n - (unsigned long int)1) - i) - j)]: SUCCESS
+
+** 0 of 6 failed (1 iterations)
+VERIFICATION SUCCESSFUL
+
+### LP64	192	97	374	376
+CBMC version 6.11.0 (cbmc-6.11.0) 64-bit x86_64 linux
+Type-checking row
+Generating GOTO Program
+Adding CPROVER library (x86_64)
+Removal of function pointers and virtual functions
+Removing unused functions
+Generic Property Instrumentation
+Starting Bounded Model Checking
+Passing problem to propositional reduction
+converting SSA
+Running propositional reduction
+SAT checker: instance is UNSATISFIABLE
+
+** Results:
+row.c function row_case
+[row_case.assertion.1] line 20 assertion i+j == n: SUCCESS
+[row_case.array_bounds.1] file row.inc line 3 array 'acc' upper bound in acc[(signed long int)((n - (unsigned long int)1) - i)]: SUCCESS
+[row_case.array_bounds.2] file row.inc line 3 array 'b' upper bound in b[(signed long int)((m - (unsigned long int)1) - j)]: SUCCESS
+[row_case.array_bounds.3] file row.inc line 3 array 'out' upper bound in out[(signed long int)(((n - (unsigned long int)1) - i) - j)]: SUCCESS
+[row_case.unwind.1] file row.inc line 7 unwinding assertion loop 1: SUCCESS
+[row_case.array_bounds.4] file row.inc line 8 array 'out' upper bound in out[(signed long int)(((n - (unsigned long int)1) - i) - j)]: SUCCESS
+
+** 0 of 6 failed (1 iterations)
+VERIFICATION SUCCESSFUL
+
+### LP64	256	129	258	260
+CBMC version 6.11.0 (cbmc-6.11.0) 64-bit x86_64 linux
+Type-checking row
+Generating GOTO Program
+Adding CPROVER library (x86_64)
+Removal of function pointers and virtual functions
+Removing unused functions
+Generic Property Instrumentation
+Starting Bounded Model Checking
+Passing problem to propositional reduction
+converting SSA
+Running propositional reduction
+SAT checker: instance is UNSATISFIABLE
+
+** Results:
+row.c function row_case
+[row_case.assertion.1] line 20 assertion i+j == n: SUCCESS
+[row_case.array_bounds.1] file row.inc line 3 array 'acc' upper bound in acc[(signed long int)((n - (unsigned long int)1) - i)]: SUCCESS
+[row_case.array_bounds.2] file row.inc line 3 array 'b' upper bound in b[(signed long int)((m - (unsigned long int)1) - j)]: SUCCESS
+[row_case.array_bounds.3] file row.inc line 3 array 'out' upper bound in out[(signed long int)(((n - (unsigned long int)1) - i) - j)]: SUCCESS
+[row_case.unwind.1] file row.inc line 7 unwinding assertion loop 1: SUCCESS
+[row_case.array_bounds.4] file row.inc line 8 array 'out' upper bound in out[(signed long int)(((n - (unsigned long int)1) - i) - j)]: SUCCESS
+
+** 0 of 6 failed (1 iterations)
+VERIFICATION SUCCESSFUL
+
+### LP64	256	129	498	500
+CBMC version 6.11.0 (cbmc-6.11.0) 64-bit x86_64 linux
+Type-checking row
+Generating GOTO Program
+Adding CPROVER library (x86_64)
+Removal of function pointers and virtual functions
+Removing unused functions
+Generic Property Instrumentation
+Starting Bounded Model Checking
+Passing problem to propositional reduction
+converting SSA
+Running propositional reduction
+SAT checker: instance is UNSATISFIABLE
+
+** Results:
+row.c function row_case
+[row_case.assertion.1] line 20 assertion i+j == n: SUCCESS
+[row_case.array_bounds.1] file row.inc line 3 array 'acc' upper bound in acc[(signed long int)((n - (unsigned long int)1) - i)]: SUCCESS
+[row_case.array_bounds.2] file row.inc line 3 array 'b' upper bound in b[(signed long int)((m - (unsigned long int)1) - j)]: SUCCESS
+[row_case.array_bounds.3] file row.inc line 3 array 'out' upper bound in out[(signed long int)(((n - (unsigned long int)1) - i) - j)]: SUCCESS
+[row_case.unwind.1] file row.inc line 7 unwinding assertion loop 1: SUCCESS
+[row_case.array_bounds.4] file row.inc line 8 array 'out' upper bound in out[(signed long int)(((n - (unsigned long int)1) - i) - j)]: SUCCESS
+
+** 0 of 6 failed (1 iterations)
+VERIFICATION SUCCESSFUL
+
+### ILP32	0	1	2	4
+CBMC version 6.11.0 (cbmc-6.11.0) 64-bit x86_64 linux
+Type-checking row
+Generating GOTO Program
+Adding CPROVER library (i386)
+Removal of function pointers and virtual functions
+Removing unused functions
+Generic Property Instrumentation
+Starting Bounded Model Checking
+Passing problem to propositional reduction
+converting SSA
+Running propositional reduction
+SAT checker: instance is UNSATISFIABLE
+
+** Results:
+row.c function row_case
+[row_case.assertion.1] line 20 assertion i+j == n: SUCCESS
+[row_case.array_bounds.1] file row.inc line 3 array 'acc' upper bound in acc[(signed int)((n - (unsigned int)1) - i)]: SUCCESS
+[row_case.array_bounds.2] file row.inc line 3 array 'b' upper bound in b[(signed int)((m - (unsigned int)1) - j)]: SUCCESS
+[row_case.array_bounds.3] file row.inc line 3 array 'out' upper bound in out[(signed int)(((n - (unsigned int)1) - i) - j)]: SUCCESS
+[row_case.unwind.1] file row.inc line 7 unwinding assertion loop 1: SUCCESS
+[row_case.array_bounds.4] file row.inc line 8 array 'out' upper bound in out[(signed int)(((n - (unsigned int)1) - i) - j)]: SUCCESS
+
+** 0 of 6 failed (1 iterations)
+VERIFICATION SUCCESSFUL
+
+### ILP32	0	1	4	6
+CBMC version 6.11.0 (cbmc-6.11.0) 64-bit x86_64 linux
+Type-checking row
+Generating GOTO Program
+Adding CPROVER library (i386)
+Removal of function pointers and virtual functions
+Removing unused functions
+Generic Property Instrumentation
+Starting Bounded Model Checking
+Passing problem to propositional reduction
+converting SSA
+Running propositional reduction
+SAT checker: instance is UNSATISFIABLE
+
+** Results:
+row.c function row_case
+[row_case.assertion.1] line 20 assertion i+j == n: SUCCESS
+[row_case.array_bounds.1] file row.inc line 3 array 'acc' upper bound in acc[(signed int)((n - (unsigned int)1) - i)]: SUCCESS
+[row_case.array_bounds.2] file row.inc line 3 array 'b' upper bound in b[(signed int)((m - (unsigned int)1) - j)]: SUCCESS
+[row_case.array_bounds.3] file row.inc line 3 array 'out' upper bound in out[(signed int)(((n - (unsigned int)1) - i) - j)]: SUCCESS
+[row_case.unwind.1] file row.inc line 7 unwinding assertion loop 1: SUCCESS
+[row_case.array_bounds.4] file row.inc line 8 array 'out' upper bound in out[(signed int)(((n - (unsigned int)1) - i) - j)]: SUCCESS
+
+** 0 of 6 failed (1 iterations)
+VERIFICATION SUCCESSFUL
+
+### ILP32	128	65	130	132
+CBMC version 6.11.0 (cbmc-6.11.0) 64-bit x86_64 linux
+Type-checking row
+Generating GOTO Program
+Adding CPROVER library (i386)
+Removal of function pointers and virtual functions
+Removing unused functions
+Generic Property Instrumentation
+Starting Bounded Model Checking
+Passing problem to propositional reduction
+converting SSA
+Running propositional reduction
+SAT checker: instance is UNSATISFIABLE
+
+** Results:
+row.c function row_case
+[row_case.assertion.1] line 20 assertion i+j == n: SUCCESS
+[row_case.array_bounds.1] file row.inc line 3 array 'acc' upper bound in acc[(signed int)((n - (unsigned int)1) - i)]: SUCCESS
+[row_case.array_bounds.2] file row.inc line 3 array 'b' upper bound in b[(signed int)((m - (unsigned int)1) - j)]: SUCCESS
+[row_case.array_bounds.3] file row.inc line 3 array 'out' upper bound in out[(signed int)(((n - (unsigned int)1) - i) - j)]: SUCCESS
+[row_case.unwind.1] file row.inc line 7 unwinding assertion loop 1: SUCCESS
+[row_case.array_bounds.4] file row.inc line 8 array 'out' upper bound in out[(signed int)(((n - (unsigned int)1) - i) - j)]: SUCCESS
+
+** 0 of 6 failed (1 iterations)
+VERIFICATION SUCCESSFUL
+
+### ILP32	128	65	250	252
+CBMC version 6.11.0 (cbmc-6.11.0) 64-bit x86_64 linux
+Type-checking row
+Generating GOTO Program
+Adding CPROVER library (i386)
+Removal of function pointers and virtual functions
+Removing unused functions
+Generic Property Instrumentation
+Starting Bounded Model Checking
+Passing problem to propositional reduction
+converting SSA
+Running propositional reduction
+SAT checker: instance is UNSATISFIABLE
+
+** Results:
+row.c function row_case
+[row_case.assertion.1] line 20 assertion i+j == n: SUCCESS
+[row_case.array_bounds.1] file row.inc line 3 array 'acc' upper bound in acc[(signed int)((n - (unsigned int)1) - i)]: SUCCESS
+[row_case.array_bounds.2] file row.inc line 3 array 'b' upper bound in b[(signed int)((m - (unsigned int)1) - j)]: SUCCESS
+[row_case.array_bounds.3] file row.inc line 3 array 'out' upper bound in out[(signed int)(((n - (unsigned int)1) - i) - j)]: SUCCESS
+[row_case.unwind.1] file row.inc line 7 unwinding assertion loop 1: SUCCESS
+[row_case.array_bounds.4] file row.inc line 8 array 'out' upper bound in out[(signed int)(((n - (unsigned int)1) - i) - j)]: SUCCESS
+
+** 0 of 6 failed (1 iterations)
+VERIFICATION SUCCESSFUL
+
+### ILP32	192	97	194	196
+CBMC version 6.11.0 (cbmc-6.11.0) 64-bit x86_64 linux
+Type-checking row
+Generating GOTO Program
+Adding CPROVER library (i386)
+Removal of function pointers and virtual functions
+Removing unused functions
+Generic Property Instrumentation
+Starting Bounded Model Checking
+Passing problem to propositional reduction
+converting SSA
+Running propositional reduction
+SAT checker: instance is UNSATISFIABLE
+
+** Results:
+row.c function row_case
+[row_case.assertion.1] line 20 assertion i+j == n: SUCCESS
+[row_case.array_bounds.1] file row.inc line 3 array 'acc' upper bound in acc[(signed int)((n - (unsigned int)1) - i)]: SUCCESS
+[row_case.array_bounds.2] file row.inc line 3 array 'b' upper bound in b[(signed int)((m - (unsigned int)1) - j)]: SUCCESS
+[row_case.array_bounds.3] file row.inc line 3 array 'out' upper bound in out[(signed int)(((n - (unsigned int)1) - i) - j)]: SUCCESS
+[row_case.unwind.1] file row.inc line 7 unwinding assertion loop 1: SUCCESS
+[row_case.array_bounds.4] file row.inc line 8 array 'out' upper bound in out[(signed int)(((n - (unsigned int)1) - i) - j)]: SUCCESS
+
+** 0 of 6 failed (1 iterations)
+VERIFICATION SUCCESSFUL
+
+### ILP32	192	97	374	376
+CBMC version 6.11.0 (cbmc-6.11.0) 64-bit x86_64 linux
+Type-checking row
+Generating GOTO Program
+Adding CPROVER library (i386)
+Removal of function pointers and virtual functions
+Removing unused functions
+Generic Property Instrumentation
+Starting Bounded Model Checking
+Passing problem to propositional reduction
+converting SSA
+Running propositional reduction
+SAT checker: instance is UNSATISFIABLE
+
+** Results:
+row.c function row_case
+[row_case.assertion.1] line 20 assertion i+j == n: SUCCESS
+[row_case.array_bounds.1] file row.inc line 3 array 'acc' upper bound in acc[(signed int)((n - (unsigned int)1) - i)]: SUCCESS
+[row_case.array_bounds.2] file row.inc line 3 array 'b' upper bound in b[(signed int)((m - (unsigned int)1) - j)]: SUCCESS
+[row_case.array_bounds.3] file row.inc line 3 array 'out' upper bound in out[(signed int)(((n - (unsigned int)1) - i) - j)]: SUCCESS
+[row_case.unwind.1] file row.inc line 7 unwinding assertion loop 1: SUCCESS
+[row_case.array_bounds.4] file row.inc line 8 array 'out' upper bound in out[(signed int)(((n - (unsigned int)1) - i) - j)]: SUCCESS
+
+** 0 of 6 failed (1 iterations)
+VERIFICATION SUCCESSFUL
+
+### ILP32	256	129	258	260
+CBMC version 6.11.0 (cbmc-6.11.0) 64-bit x86_64 linux
+Type-checking row
+Generating GOTO Program
+Adding CPROVER library (i386)
+Removal of function pointers and virtual functions
+Removing unused functions
+Generic Property Instrumentation
+Starting Bounded Model Checking
+Passing problem to propositional reduction
+converting SSA
+Running propositional reduction
+SAT checker: instance is UNSATISFIABLE
+
+** Results:
+row.c function row_case
+[row_case.assertion.1] line 20 assertion i+j == n: SUCCESS
+[row_case.array_bounds.1] file row.inc line 3 array 'acc' upper bound in acc[(signed int)((n - (unsigned int)1) - i)]: SUCCESS
+[row_case.array_bounds.2] file row.inc line 3 array 'b' upper bound in b[(signed int)((m - (unsigned int)1) - j)]: SUCCESS
+[row_case.array_bounds.3] file row.inc line 3 array 'out' upper bound in out[(signed int)(((n - (unsigned int)1) - i) - j)]: SUCCESS
+[row_case.unwind.1] file row.inc line 7 unwinding assertion loop 1: SUCCESS
+[row_case.array_bounds.4] file row.inc line 8 array 'out' upper bound in out[(signed int)(((n - (unsigned int)1) - i) - j)]: SUCCESS
+
+** 0 of 6 failed (1 iterations)
+VERIFICATION SUCCESSFUL
+
+### ILP32	256	129	498	500
+CBMC version 6.11.0 (cbmc-6.11.0) 64-bit x86_64 linux
+Type-checking row
+Generating GOTO Program
+Adding CPROVER library (i386)
+Removal of function pointers and virtual functions
+Removing unused functions
+Generic Property Instrumentation
+Starting Bounded Model Checking
+Passing problem to propositional reduction
+converting SSA
+Running propositional reduction
+SAT checker: instance is UNSATISFIABLE
+
+** Results:
+row.c function row_case
+[row_case.assertion.1] line 20 assertion i+j == n: SUCCESS
+[row_case.array_bounds.1] file row.inc line 3 array 'acc' upper bound in acc[(signed int)((n - (unsigned int)1) - i)]: SUCCESS
+[row_case.array_bounds.2] file row.inc line 3 array 'b' upper bound in b[(signed int)((m - (unsigned int)1) - j)]: SUCCESS
+[row_case.array_bounds.3] file row.inc line 3 array 'out' upper bound in out[(signed int)(((n - (unsigned int)1) - i) - j)]: SUCCESS
+[row_case.unwind.1] file row.inc line 7 unwinding assertion loop 1: SUCCESS
+[row_case.array_bounds.4] file row.inc line 8 array 'out' upper bound in out[(signed int)(((n - (unsigned int)1) - i) - j)]: SUCCESS
+
+** 0 of 6 failed (1 iterations)
+VERIFICATION SUCCESSFUL

@@ -31,6 +31,7 @@ def proof_inventory():
         (A/"spread-certificate/CHECKS.txt", [A/"spread-certificate"]),
         (V/"lanes/CHECKS.txt", [V/"lanes"]),
         (V/"keccak/CHECKS.txt", [V/"keccak"]),
+        (V/"radix/CHECKS.txt", [V/"radix"]),
         (V/"framing/CHECKS.txt", [V/"framing"]),
         (V/"geometry/CHECKS.txt", [V/"geometry"]),
         (V/"limbs/CHECKS.txt", [V/"limbs"]),

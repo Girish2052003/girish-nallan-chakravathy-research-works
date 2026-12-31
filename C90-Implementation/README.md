@@ -15,6 +15,7 @@ This is a **reconstruction**. Two C files match previously recorded hashes. The 
 | [Field certificates](assurance/fields/README.md) | All three moduli proved prime | No security estimate follows |
 | [Functional specification](assurance/standalone/README.md) | Lean T1–T8 and byte API | Action and validator contracts |
 | [Limb equations](c90/verification/limbs/README.md) and [field bridge](c90/verification/zmod/README.md) | CIOS multiplication, exponentiation, inversion, character, digit-array message restoration and 391 CBMC runs | Array correspondence, C semantics, action agreement and helper contracts |
+| [Radix conversion](c90/verification/radix/README.md) | Message and ciphertext capacities, indexed quotient and remainder, salt scan, packet round trip, 85 CBMC runs and eight i386 Eva checks | Source mapping, call preconditions and library models |
 | [Public order test](c90/verification/validation/README.md) | Conditional acceptance equivalence, including [curve and twist geometry](c90/verification/geometry/README.md) | Point charts, group laws, Hasse and projective C operations |
 | [Arithmetic and control](c90/verification/exchange/README.md) | Montgomery recurrence, byte loops, mask operations, finite sampling and conditional exchange | Translation of C to the value models |
 | [Projective action](assurance/formal/README.md) | Conditional ladder, transport and schedule proofs with [33 observed action records](c90/verification/visits/README.md) | Geometric hypotheses and sufficiency of the finite schedule on arbitrary inputs |

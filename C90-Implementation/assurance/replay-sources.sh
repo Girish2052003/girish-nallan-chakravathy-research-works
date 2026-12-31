@@ -27,6 +27,17 @@ case "${1:-}" in
         check_log keccak/ROUND.txt keccak/round.sh
         check_log keccak/SPONGE.txt keccak/sponge.sh
         ;;
+    radix)
+        if [ -n "${ARITH_Z3_DIR:-}" ]; then
+            export PATH="$ARITH_Z3_DIR:$PATH"
+        fi
+        cd "$v/radix"
+        python3 -IBS check-c.py "$out"
+        python3 -IBS check-row.py "$out"
+        python3 -IBS check-eva.py "$out"
+        sha256sum --quiet -c "$out/sources.sha256" "$out/rows.sha256" "$out/i386.sha256"
+        diff -ur results "$out"
+        ;;
     arithmetic)
         if [ -n "${ARITH_Z3_DIR:-}" ]; then
             export PATH="$ARITH_Z3_DIR:$PATH"
@@ -41,5 +52,5 @@ case "${1:-}" in
         sha256sum --quiet -c "$out/field/sources.sha256"
         diff -ur results "$out/field"
         ;;
-    *) echo "Use calls or arithmetic" >&2; exit 2 ;;
+    *) echo "Use calls, radix or arithmetic" >&2; exit 2 ;;
 esac
