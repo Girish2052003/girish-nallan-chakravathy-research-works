@@ -9,6 +9,10 @@ case "${1:-fast}" in
         python3 -IBS c90/tests/check_codec.py
         python3 -IBS ../research-isogenies/round18/check_primes.py
         ;;
+    packages)
+        CC=${GCC:-gcc} sh c90/tests/packages.sh
+        CC=${CLANG:-clang-19} sh c90/tests/packages.sh
+        ;;
     vectors)
         make -C c90 full
         sh c90/checked/run.sh full
@@ -70,13 +74,13 @@ case "${1:-fast}" in
         diff -u evidence/inventory.txt "$output"
         ;;
     all)
-        for phase in inventory fast vectors lean mathlib helpers easycrypt objects tools calls composition radix arithmetic
+        for phase in inventory fast packages vectors lean mathlib helpers easycrypt objects tools calls composition radix arithmetic
         do
             sh ./replay.sh "$phase"
         done
         ;;
     *)
-        echo "Usage: sh replay.sh [fast|vectors|lean|mathlib|helpers|tools|easycrypt|objects|calls|composition|radix|arithmetic|inventory|all]" >&2
+        echo "Usage: sh replay.sh [fast|packages|vectors|lean|mathlib|helpers|tools|easycrypt|objects|calls|composition|radix|arithmetic|inventory|all]" >&2
         exit 2
         ;;
 esac

@@ -14,7 +14,9 @@ make
 make check
 ```
 
-The same library is available as [one C file](single/chord_bounded.c). Run `sh amalgamate.sh | cmp - single/chord_bounded.c` to verify its origin. Compile either the five implementation units or this one file. Keep `chord.h` for the caller. For example, the following command builds the single-file demonstration.
+`make` builds `libchord.a` for the core API and `libchord-checked.a` for the core plus checked API. Use one archive per executable. Keep `checked/checked.h` and `chord.h` in their relative locations for the checked caller. The [single-file checked build](single/chord_checked.c) also contains the complete core. Verify its origin with `sh checked/amalgamate.sh | cmp - single/chord_checked.c`. The optional `CH_DEMO` example uses the core API in both files.
+
+The core library is available as [one C file](single/chord_bounded.c). Run `sh amalgamate.sh | cmp - single/chord_bounded.c` to verify its origin. Compile either the five implementation units or this one file. Keep `chord.h` for the caller. For example, the following command builds the single-file demonstration.
 
 ```sh
 cc -std=c90 -pedantic-errors -O3 -DCH_DEMO single/chord_bounded.c -o demo-single

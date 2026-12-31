@@ -213,12 +213,25 @@ def stack_use():
     print(f"{len(rows)} stack site records for 12 conditional API bounds")
 
 
+def packages():
+    a, b = [(ROOT/f"evidence/packages-{cc}.txt").read_text().splitlines()
+            for cc in ("gcc", "clang")]
+    require("14.2.0" in a[0] and "19.1.7" in b[0] and a[2:] == b[2:], "C90 build comparisons")
+    require("bounded public function names agree" in a and "checked public function names agree" in a
+            and a[-1] == "Archive and single-file checks completed.", "C90 archives")
+    for script, file in [("amalgamate.sh", "chord_bounded.c"),
+                         ("checked/amalgamate.sh", "chord_checked.c")]:
+        require(subprocess.check_output(["sh", script], cwd=C) == (C/"single"/file).read_bytes(), file)
+    print("Both single-file builds regenerated, GCC and Clang package test results agree")
+
+
 def check_records():
     script_proofs()
     bounded_checks()
     composition()
     write_ranges()
     stack_use()
+    packages()
 
 
 if __name__ == "__main__":

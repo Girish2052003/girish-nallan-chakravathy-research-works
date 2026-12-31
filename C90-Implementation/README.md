@@ -55,7 +55,7 @@ sh c90/verification/arithmetic/check.sh
 sh c90/verification/ct/run.sh
 ```
 
-`make check` builds the normal library, the test configuration, a 16-bit limb build and the single-file version. It exercises a complete exchange on the small test field and negative checks on the full profiles. `make full` also runs the three full-size known-answer exchanges. The long checks can take many minutes. All embedded test keys and all recorded randomness are public.
+`make check` builds both static libraries, the test configuration, a 16-bit limb build and both single-file versions. [The checked C90 file](c90/single/chord_checked.c) includes all five core units and the checked interface. It exercises a complete exchange on the small test field and negative checks on the full profiles. `make full` also runs the three full-size known-answer exchanges. The long checks can take many minutes. All embedded test keys and all recorded randomness are public.
 
 | Profile | Public key | Secret key | Ciphertext | Shared key |
 | ---: | ---: | ---: | ---: | ---: |

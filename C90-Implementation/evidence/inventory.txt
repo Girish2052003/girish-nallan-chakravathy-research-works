@@ -12,4 +12,5 @@ Both generated Lean sources match
 72 additional zero-alarm Eva summaries, 2151 valid reached properties
 232 optimized write entries matched to 59 range theorems
 751 stack site records for 12 conditional API bounds
+Both single-file builds regenerated, GCC and Clang package test results agree
 Evidence consistency checks passed. Run replay.sh to repeat the verification.

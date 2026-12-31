@@ -1,6 +1,6 @@
 # A fixed-capacity C90 interface
 
-[checked.h](checked.h) and [checked.c](checked.c) wrap the existing bounded API. Compile `checked.c` alongside the five original library files, or link it to `libchord.a`. The wire encoding, randomness requests and candidate schedules stay the same. This layer is optional. Its Boolean convention differs from the original C API.
+[checked.h](checked.h) and [checked.c](checked.c) wrap the existing bounded API. Use `make -C c90 libchord-checked.a` from the package root to build the complete library. Another option is to compile just [one source file](../single/chord_checked.c). You can also compile `checked.c` alongside the five original library files, or link it to `libchord.a`. The wire encoding, randomness requests and candidate schedules stay the same. This layer is optional. Its Boolean convention differs from the original C API.
 
 | Operation | Return value 1 | Return value 0 |
 | --- | --- | --- |

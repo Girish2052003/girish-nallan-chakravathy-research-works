@@ -1,0 +1,35 @@
+Debian clang version 19.1.7 (3+b1)
+x86_64-pc-linux-gnu
+Profile 0 lengths, invalid encodings, entropy failure and clearing passed
+Profile 0 key generation, ciphertext, sender and recipient key matched
+Tiny re-encryption rejection, pool exhaustion and invalid secret passed
+Profile 128 lengths, invalid encodings, entropy failure and clearing passed
+Profile 192 lengths, invalid encodings, entropy failure and clearing passed
+Profile 256 lengths, invalid encodings, entropy failure and clearing passed
+Tiny partial-fill failure at both recipient draws and every message draw passed
+Profile 0 guards and clearing passed
+Profile 0 last-candidate exchange and zero tails passed
+Profile 128 guards and clearing passed
+Profile 192 guards and clearing passed
+Profile 256 guards and clearing passed
+Profile 0 lengths, invalid encodings, entropy failure and clearing passed
+Profile 0 key generation, ciphertext, sender and recipient key matched
+Tiny re-encryption rejection, pool exhaustion and invalid secret passed
+Profile 128 lengths, invalid encodings, entropy failure and clearing passed
+Profile 192 lengths, invalid encodings, entropy failure and clearing passed
+Profile 256 lengths, invalid encodings, entropy failure and clearing passed
+Profile 0 lengths, invalid encodings, entropy failure and clearing passed
+Profile 0 key generation, ciphertext, sender and recipient key matched
+Tiny re-encryption rejection, pool exhaustion and invalid secret passed
+Profile 128 lengths, invalid encodings, entropy failure and clearing passed
+Profile 192 lengths, invalid encodings, entropy failure and clearing passed
+Profile 256 lengths, invalid encodings, entropy failure and clearing passed
+bounded public function names agree
+checked public function names agree
+Tiny partial-fill failure at both recipient draws and every message draw passed
+Profile 0 guards and clearing passed
+Profile 0 last-candidate exchange and zero tails passed
+Profile 128 guards and clearing passed
+Profile 192 guards and clearing passed
+Profile 256 guards and clearing passed
+Archive and single-file checks completed.

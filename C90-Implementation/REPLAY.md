@@ -5,6 +5,7 @@ Use a fresh checkout of this repository. Keep the `research-isogenies/round18` f
 | Command | Scope and dependencies |
 | --- | --- |
 | `sh replay.sh fast` | GCC-compatible C90 compiler, Make, ar, cmp, Python 3.10+ and a Unix-like host. Builds the code, checks the single-file distribution and fixtures, exercises the tiny exchange and errors, and runs the arithmetic, SHAKE256 and codec oracles |
+| `sh replay.sh packages` | Clean archive and single-file builds with GCC 14.2 and Clang 19.1, nm, GNU Make and ar. Set `CLANG` for a different path to Clang 19 |
 | `sh replay.sh vectors` | Full-size core and checked-wrapper exchanges, exhaustive small-field checks, 11 Python reference tests and instrumented trace regeneration. Use public test inputs only |
 | `sh replay.sh lean` | Standard-library proofs with Lean 4.19.0, GNU sha256sum and an LP64 C compiler. Includes the Keccak, sponge and full digit-array arithmetic and indexed radix conversion proofs. Each group builds local dependencies in a fresh directory |
 | `sh replay.sh mathlib` | Lean 4.19.0, Lake, Git, Python with pycparser 3.00 and a C preprocessor. Requires the pinned Mathlib dependency graph. The script builds the necessary modules and rechecks the generated ladder and recorded visits. Also replays finite distributions, spread implications, the limb-to-field bridge, public order test and geometry proofs |

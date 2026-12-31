@@ -4,7 +4,8 @@ The records here are outputs from the reconstruction. The [verification suppleme
 
 | Record | Replay | What the result means |
 | --- | --- | --- |
-| [Strict C90 builds](c90.txt) | `make -C c90 check fixtures` | GCC accepted the module and single-file builds under `-std=c90 -pedantic-errors -Wall -Wextra -Werror`. Includes small-field exchanges, errors and fixture checks |
+| [GCC 14.2](packages-gcc.txt) and [Clang 19.1](packages-clang.txt) | `sh replay.sh packages` | Fresh C90 builds, core and checked single-file comparisons, light exchanges at both digit widths and archive function names checked with nm |
+| [Baseline strict C90 builds](c90.txt) | `make -C c90 check fixtures` | GCC accepted the module and single-file builds under `-std=c90 -pedantic-errors -Wall -Wextra -Werror`. Includes small-field exchanges, errors and fixture checks |
 | [Full-size exchanges](full-size.txt) | `make -C c90 full` | Each profile matched the public fixture for the generated public and secret keys, ciphertext and shared key. The receiver agreed. The saved lines are the full-size checks from individual profile runs |
 | [Field comparisons](FIELD.txt) | `python3 -IBS c90/tests/check_field.py` | 3,534 operand pairs across both widths, with independent Python integer checks |
 | [Byte and hash comparisons](CODEC.txt) | `python3 -IBS c90/tests/check_codec.py` | SHAKE256 comparisons against `hashlib`, packing, splitting, sampling, translations, decapsulation parser decisions and folding |
