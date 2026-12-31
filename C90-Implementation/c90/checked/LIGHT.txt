@@ -1,0 +1,29 @@
+cc (Debian 14.2.0-19) 14.2.0
+Optimized -UCH_SMALL
+Tiny partial-fill failure at both recipient draws and every message draw passed
+Profile 0 guards and clearing passed
+Profile 0 last-candidate exchange and zero tails passed
+Profile 128 guards and clearing passed
+Profile 192 guards and clearing passed
+Profile 256 guards and clearing passed
+ASan UBSan -UCH_SMALL
+Tiny partial-fill failure at both recipient draws and every message draw passed
+Profile 0 guards and clearing passed
+Profile 0 last-candidate exchange and zero tails passed
+Profile 128 guards and clearing passed
+Profile 192 guards and clearing passed
+Profile 256 guards and clearing passed
+Optimized -DCH_SMALL
+Tiny partial-fill failure at both recipient draws and every message draw passed
+Profile 0 guards and clearing passed
+Profile 0 last-candidate exchange and zero tails passed
+Profile 128 guards and clearing passed
+Profile 192 guards and clearing passed
+Profile 256 guards and clearing passed
+ASan UBSan -DCH_SMALL
+Tiny partial-fill failure at both recipient draws and every message draw passed
+Profile 0 guards and clearing passed
+Profile 0 last-candidate exchange and zero tails passed
+Profile 128 guards and clearing passed
+Profile 192 guards and clearing passed
+Profile 256 guards and clearing passed

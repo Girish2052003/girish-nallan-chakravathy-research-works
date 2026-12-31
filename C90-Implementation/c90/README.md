@@ -2,6 +2,8 @@
 
 `chord.h` is the public interface. The five implementation units are `chord.c` (API and codecs), `field.c` (integer and Montgomery arithmetic), `shake.c` (SHAKE256), `point.c` (batch parameters) and `action.c` (validation and scheduled isogeny evaluation). No Python, OS calls, inline assembly, heap allocator, external crypto library or compiler-specific integer extension is required by these units.
 
+The optional [fixed-capacity interface](checked/README.md) clears the whole destination on failure and returns 1 for success or 0 for any failure. Its [CBMC checks](checked/CBMC.txt) cover dispatch and output handling with the core's write boundaries as a premise. The five original files remain unchanged.
+
 ## Build and run
 
 From this directory, the following commands build the library and demonstration with GCC or a compatible C compiler. The demo reads a user-supplied binary entropy stream. Use a trusted OS source such as `/dev/urandom` on Linux. Only run research experiments.
