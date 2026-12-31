@@ -1,0 +1,126 @@
+gcc (Debian 14.2.0-19) 14.2.0
+GNU objdump (GNU Binutils for Debian) 2.44
+GNU nm (GNU Binutils for Debian) 2.44
+x86_64-linux-gnu
+generated BuildABI.lean 7c339b35649e32208376f7fdb7653f26b0813aed53e59efe9b50b2b6b7bc1407
+flags -O3 -std=c90 -pedantic-errors -Wall -Wextra -Werror
+checked.o f90d1503c355598d6f0857b9b54c122cf083aa28e85b1c294ffde28c2b11d3d9 text 3314c4d65192b3ad2f2bae2b14381e45d125e78b40862b6317e120eb5184d644
+ch_checked_keygen capacity=195 sites=61 arcs=65 branches=4 addresses=4 outgoing-stack=1
+premises ch_checked_keygen@37:result-ch_get_sizes ch_checked_keygen@4e:memory ch_checked_keygen@5a:memory
+  5f call ch_keygen
+  64 pop rdx
+  65 lea rsi,[rbx+0xc3]
+  6c pop rcx
+  6d test eax,eax
+  6f sete al
+  72 xor ecx,ecx
+  74 nop
+  7f nop
+  80 movzx edx,BYTE PTR [rbx]
+  83 test al,al
+  85 cmove edx,ecx
+  88 add rbx,0x1
+  8c mov BYTE PTR [rbx-0x1],dl
+  8f cmp rbx,rsi
+  92 jne 80
+  94 add rsp,0x28
+  98 movzx eax,al
+ch_checked_encaps capacity=530 sites=67 arcs=73 branches=6 addresses=4 outgoing-stack=3
+premises ch_checked_encaps@102:result-ch_get_sizes ch_checked_encaps@10b:memory ch_checked_encaps@150:memory
+  155 call ch_encaps
+  15a add rsp,0x20
+  15e lea rsi,[rbx+0x212]
+  165 test eax,eax
+  167 sete al
+  16a xor ecx,ecx
+  16c nop
+  177 nop
+  180 movzx edx,BYTE PTR [rbx]
+  183 test al,al
+  185 cmove edx,ecx
+  188 add rbx,0x1
+  18c mov BYTE PTR [rbx-0x1],dl
+  18f cmp rbx,rsi
+  192 jne 180
+  194 movzx eax,al
+ch_checked_decaps capacity=32 sites=70 arcs=77 branches=7 addresses=4 outgoing-stack=1
+premises ch_checked_decaps@1e2:result-ch_get_sizes ch_checked_decaps@1eb:memory ch_checked_decaps@220:memory
+  241 call ch_decaps
+  246 pop rdx
+  247 lea rsi,[rbx+0x20]
+  24b pop rcx
+  24c test eax,eax
+  24e sete al
+  251 xor ecx,ecx
+  253 nop
+  25e nop
+  260 movzx edx,BYTE PTR [rbx]
+  263 test al,al
+  265 cmove edx,ecx
+  268 add rbx,0x1
+  26c mov BYTE PTR [rbx-0x1],dl
+  26f cmp rbx,rsi
+  272 jne 260
+  274 movzx eax,al
+generated Wrapper32.lean 665fac72586b1ac8d95812ed6f9fada7e3dba676a818bb34a2c7816da6888d8a
+flags -O3 -std=c90 -pedantic-errors -Wall -Wextra -Werror -DCH_SMALL
+checked.o f90d1503c355598d6f0857b9b54c122cf083aa28e85b1c294ffde28c2b11d3d9 text 3314c4d65192b3ad2f2bae2b14381e45d125e78b40862b6317e120eb5184d644
+ch_checked_keygen capacity=195 sites=61 arcs=65 branches=4 addresses=4 outgoing-stack=1
+premises ch_checked_keygen@37:result-ch_get_sizes ch_checked_keygen@4e:memory ch_checked_keygen@5a:memory
+  5f call ch_keygen
+  64 pop rdx
+  65 lea rsi,[rbx+0xc3]
+  6c pop rcx
+  6d test eax,eax
+  6f sete al
+  72 xor ecx,ecx
+  74 nop
+  7f nop
+  80 movzx edx,BYTE PTR [rbx]
+  83 test al,al
+  85 cmove edx,ecx
+  88 add rbx,0x1
+  8c mov BYTE PTR [rbx-0x1],dl
+  8f cmp rbx,rsi
+  92 jne 80
+  94 add rsp,0x28
+  98 movzx eax,al
+ch_checked_encaps capacity=530 sites=67 arcs=73 branches=6 addresses=4 outgoing-stack=3
+premises ch_checked_encaps@102:result-ch_get_sizes ch_checked_encaps@10b:memory ch_checked_encaps@150:memory
+  155 call ch_encaps
+  15a add rsp,0x20
+  15e lea rsi,[rbx+0x212]
+  165 test eax,eax
+  167 sete al
+  16a xor ecx,ecx
+  16c nop
+  177 nop
+  180 movzx edx,BYTE PTR [rbx]
+  183 test al,al
+  185 cmove edx,ecx
+  188 add rbx,0x1
+  18c mov BYTE PTR [rbx-0x1],dl
+  18f cmp rbx,rsi
+  192 jne 180
+  194 movzx eax,al
+ch_checked_decaps capacity=32 sites=70 arcs=77 branches=7 addresses=4 outgoing-stack=1
+premises ch_checked_decaps@1e2:result-ch_get_sizes ch_checked_decaps@1eb:memory ch_checked_decaps@220:memory
+  241 call ch_decaps
+  246 pop rdx
+  247 lea rsi,[rbx+0x20]
+  24b pop rcx
+  24c test eax,eax
+  24e sete al
+  251 xor ecx,ecx
+  253 nop
+  25e nop
+  260 movzx edx,BYTE PTR [rbx]
+  263 test al,al
+  265 cmove edx,ecx
+  268 add rbx,0x1
+  26c mov BYTE PTR [rbx-0x1],dl
+  26f cmp rbx,rsi
+  272 jne 260
+  274 movzx eax,al
+generated Wrapper16.lean c8046406a2aa62ebc56851840d8331639fa61bfea6c698ef5e59c15f5617cd49
+Identical objects. Zero residual dependencies under the listed public size premises.

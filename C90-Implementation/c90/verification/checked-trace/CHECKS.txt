@@ -1,0 +1,42 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Checking TraceContract.lean
+'Chord.C90.Trace.bit_member' depends on axioms: [propext, Quot.sound]
+'Chord.C90.Trace.project_same' depends on axioms: [propext, Quot.sound]
+'Chord.C90.Trace.forward' depends on axioms: [propext, Quot.sound]
+'Chord.C90.Trace.certificate' depends on axioms: [propext, Quot.sound]
+Checking SpillLayout.lean
+'Chord.C90.Trace.separate_avoids' depends on axioms: [propext, Quot.sound]
+'Chord.C90.Trace.zone_protected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.C90.Trace.unaffected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.C90.Trace.preserves_bytes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.C90.Trace.certifyLayout' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking Refinement.lean
+'Chord.C90.Trace.checked_append' depends on axioms: [propext]
+'Chord.C90.Trace.projection_follows' depends on axioms: [propext, Quot.sound]
+'Chord.C90.Trace.concrete_trace' depends on axioms: [propext, Quot.sound]
+'Chord.C90.Trace.checked_trace' depends on axioms: [propext, Quot.sound]
+Checking Calls.lean
+'Chord.C90.Trace.links_append' depends on axioms: [propext]
+'Chord.C90.Trace.route_agree' depends on axioms: [propext, Quot.sound]
+'Chord.C90.Trace.local_step' depends on axioms: [propext, Quot.sound]
+Checking Nested.lean
+'Chord.C90.Trace.simulate_nested' depends on axioms: [propext, Quot.sound]
+'Chord.C90.Trace.deterministic' depends on axioms: [propext]
+'Chord.C90.Trace.nested_trace' depends on axioms: [propext, Quot.sound]
+Checking Finish.lean
+'Chord.C90.CheckedTrace.return_exact' depends on axioms: [propext, Quot.sound]
+'Chord.C90.CheckedTrace.selected_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.C90.CheckedTrace.failure_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.C90.CheckedTrace.success_keep' depends on axioms: [propext, Quot.sound]
+'Chord.C90.CheckedTrace.visits_length' depends on axioms: [propext]
+'Chord.C90.CheckedTrace.loop_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.C90.CheckedTrace.status_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checking BuildABI.lean
+Checking Wrapper32.lean
+'Chord.C90.Trace.ch_checked_keygen_32_trace' depends on axioms: [propext, Quot.sound]
+'Chord.C90.Trace.ch_checked_encaps_32_trace' depends on axioms: [propext, Quot.sound]
+'Chord.C90.Trace.ch_checked_decaps_32_trace' depends on axioms: [propext, Quot.sound]
+Checking Wrapper16.lean
+'Chord.C90.Trace.ch_checked_keygen_16_trace' depends on axioms: [propext, Quot.sound]
+'Chord.C90.Trace.ch_checked_encaps_16_trace' depends on axioms: [propext, Quot.sound]
+'Chord.C90.Trace.ch_checked_decaps_16_trace' depends on axioms: [propext, Quot.sound]
