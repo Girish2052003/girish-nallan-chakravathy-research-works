@@ -37,6 +37,13 @@ Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
 'Chord.Concrete.honest_bytes' depends on axioms: [propext, Quot.sound]
 'Chord.Concrete.accepted_bytes' depends on axioms: [propext, Quot.sound]
 'Chord.Concrete.image_injective' depends on axioms: [propext, Quot.sound]
+../standalone/Transcript.lean
+'Chord.Transcript.frame_size' depends on axioms: [propext]
+'Chord.Transcript.names' depends on axioms: [propext, Quot.sound]
+'Chord.Transcript.separated' depends on axioms: [propext]
+'Chord.Transcript.coin_partition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.Transcript.signed_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.Transcript.kept_bits' depends on axioms: [propext]
 Append.lean
 'Chord.ByteOps.tight' depends on axioms: [propext, Quot.sound]
 'Chord.ByteOps.carry_ok' depends on axioms: [propext, Quot.sound]
@@ -63,4 +70,21 @@ Pack.lean
 'Chord.ByteOps.parsed_canonical' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Chord.ByteOps.parse_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Chord.ByteOps.codec_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+Buffer.lean
+'Chord.ByteOps.padded' depends on axioms: [propext, Quot.sound]
+'Chord.ByteOps.buffer_append' depends on axioms: [propext, Quot.sound]
+'Chord.ByteOps.multiplier_digit' depends on axioms: [propext, Quot.sound]
+'Chord.ByteOps.salt_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.ByteOps.loop_agreement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.ByteOps.loop_acceptance' depends on axioms: [propext, Classical.choice, Quot.sound]
+Input.lean
+'Chord.ByteOps.borrow_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.ByteOps.below_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.ByteOps.selected_byte' depends on axioms: [propext, Quot.sound]
+'Chord.ByteOps.selected_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.ByteOps.collected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.ByteOps.signed_nibble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.ByteOps.nibble_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.ByteOps.signed_tape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.ByteOps.index_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
 All Lean modules checked.

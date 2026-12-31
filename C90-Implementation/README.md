@@ -2,7 +2,7 @@
 
 **Experimental research only.** This directory contains a bounded C90 implementation, portable test fixtures and machine-checked parts of the mathematical specification. The 128, 192 and 256 profile labels are research targets. No concrete security level is established.
 
-[Build and API](c90/README.md) · [Lean proof map](assurance/standalone/README.md) · [Source provenance](RECOVERY.md) · [Chord specification](../research-isogenies/round18/CHORD.md) · [Conditional reductions](../research-isogenies/round18/CHORD_PROOFS.md)
+[Review manuscript (PDF)](review/Chord-v1-review.pdf) · [Build and API](c90/README.md) · [Lean proof map](assurance/standalone/README.md) · [Source provenance](RECOVERY.md) · [Chord specification](../research-isogenies/round18/CHORD.md) · [Conditional reductions](../research-isogenies/round18/CHORD_PROOFS.md)
 
 This is a **reconstruction**. Two C files match previously recorded hashes. The other original implementation files and the full historical verification bundle have not been restored byte for byte. [The provenance record](RECOVERY.md) distinguishes earlier reports from results obtained here.
 
@@ -17,6 +17,7 @@ make -C c90 check
 make -C c90 fixtures
 make -C c90 full
 make -C c90 sanitize
+make -C c90 tiny-field
 make -C c90 affine
 make -C c90 actions
 python3 -IBS c90/tests/check_field.py
@@ -28,6 +29,7 @@ sh assurance/sampling/check.sh
 sh assurance/codec/check.sh
 sh c90/verification/lanes/check.sh
 sh c90/verification/control/check.sh
+sh c90/verification/exchange/check.sh
 sh c90/verification/arithmetic/check.sh
 sh c90/verification/ct/run.sh
 ```
@@ -53,6 +55,8 @@ The [six-module Lean replay](assurance/standalone/CHECKS.txt) checks T1–T8, ca
 The [byte loop proofs](assurance/codec/README.md) relate the model of the C accumulator, quotient loop and salt check to the canonical parser. [SHAKE256 word proofs](c90/verification/lanes/README.md) cover split-word rotation, XOR, χ and lane indexing.
 
 The [bounded control model](c90/verification/control/README.md) checks selection, failure priorities, output clearing and re-encryption comparison under its caller contracts. The [Montgomery model](c90/verification/arithmetic/README.md) proves digit and reduction identities and checks the actual C context constants. The [finite sampling proofs](assurance/sampling/README.md) establish equal counts of eligible first choices for uniform tapes.
+
+The [bounded exchange theorem](c90/verification/exchange/README.md) connects successful message selection and encryption with acceptance when both required receiver computations finish. The [Frama-C Eva analysis](c90/verification/eva/README.md) reported zero alarms across 72 scoped runs.
 
 The small-field Memcheck test requires Valgrind with development headers. It marks entropy and the decapsulation secret as undefined during selected calls and makes outputs public only on return. It exercises a successful exchange and a modified ciphertext on both limb configurations. The sanitizer and Memcheck results apply to the executions shown. Universal memory safety, binary constant time and an end-to-end equivalence theorem between the C and Lean programs remain open.
 

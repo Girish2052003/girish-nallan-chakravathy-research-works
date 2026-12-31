@@ -1,0 +1,6 @@
+F_419, 32-bit limbs: all 419 residues passed conversion, halving, squaring, inversion and character checks
+All 175561 pairs passed addition, subtraction and Montgomery multiplication
+Each binary operation checked with separate, left and right output aliasing
+F_419, 16-bit limbs: all 419 residues passed conversion, halving, squaring, inversion and character checks
+All 175561 pairs passed addition, subtraction and Montgomery multiplication
+Each binary operation checked with separate, left and right output aliasing

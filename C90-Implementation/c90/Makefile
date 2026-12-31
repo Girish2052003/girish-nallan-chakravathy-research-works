@@ -64,4 +64,11 @@ sanitize:
 
 clean:
 	$(RM) $(OBJ) libchord.a chord_demo demo-single kat kat-small kat-single kat-sanitize kat-sanitize-small
-	$(RM) check-affine check-affine-small check-actions check-actions-small
+	$(RM) check-affine check-affine-small check-actions check-actions-small check-tiny check-tiny-small
+
+.PHONY: tiny-field
+tiny-field:
+	$(BUILD) $(TINY) tests/check_tiny_field.c field.c -o check-tiny
+	./check-tiny
+	$(BUILD) $(TINY) -DCH_SMALL tests/check_tiny_field.c field.c -o check-tiny-small
+	./check-tiny-small

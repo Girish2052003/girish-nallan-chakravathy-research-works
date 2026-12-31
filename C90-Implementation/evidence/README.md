@@ -8,6 +8,7 @@ The records here are outputs from the reconstruction. See [provenance](../RECOVE
 | [Full-size exchanges](full-size.txt) | `make -C c90 full` | Each profile matched the public fixture for the generated public and secret keys, ciphertext and shared key. The receiver agreed. The saved lines are the full-size checks from individual profile runs |
 | [Field comparisons](FIELD.txt) | `python3 -IBS c90/tests/check_field.py` | 3,534 operand pairs across both widths, with independent Python integer checks |
 | [Byte and hash comparisons](CODEC.txt) | `python3 -IBS c90/tests/check_codec.py` | SHAKE256 comparisons against `hashlib`, packing, splitting, sampling, translations, decapsulation parser decisions and folding |
+| [Tiny field sweep](TINY-FIELD.txt) | `make -C c90 tiny-field` | 175,561 residue pairs for addition, subtraction and Montgomery multiplication with all three output layouts per limb width |
 | [Affine scalar comparisons](AFFINE.txt) | `make -C c90 affine` | 417 nonsingular coefficients × 420 inputs including infinity × 26 scalars × 2 representations on each limb width |
 | [Action comparisons](ACTIONS.txt) | `make -C c90 actions` | 419 validator decisions and 27 admissible coefficients × 4,096 signed tapes per limb width. The test table is generated from the independent affine Vélu code |
 | [Prime checks](primes.txt) | `python3 -IBS ../research-isogenies/round18/check_primes.py` | Independent executable certificate replay. The [Lean proof](../assurance/fields/README.md) has its own witnesses and soundness theorem |
