@@ -1,4 +1,4 @@
-127 local Lean files, 985 source dependency-report requests covered
+128 local Lean files, 991 source dependency-report requests covered
 123 additional helper reports checked
 Dependency logs contain only propext, Quot.sound, Classical.choice or no axioms
 11 input hashes match. 40 recorded reports agree with the summary.
@@ -7,5 +7,5 @@ This consistency check did not rerun CBMC.
 Both generated Lean sources match
 72 distinct zero-alarm Eva summaries
 27 EasyCrypt lemma records and one rejected false statement
-510 additional CBMC analyses, 40381 property instances
+534 additional CBMC analyses, 49903 property instances
 Evidence consistency checks passed. Run replay.sh to repeat the verification.

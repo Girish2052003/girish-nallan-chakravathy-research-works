@@ -25,6 +25,7 @@ case "${1:-fast}" in
             sh "$group/check.sh"
         done
         sh c90/verification/limbs/check-lean.sh
+        sh c90/verification/framing/check-lean.sh
         ;;
     mathlib)
         sh assurance/formal/check.sh

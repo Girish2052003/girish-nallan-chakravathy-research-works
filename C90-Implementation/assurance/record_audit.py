@@ -102,6 +102,8 @@ def bounded_checks():
         brief(V/"dispatch/CHECKS.txt", batch_words(ARCH, PROFILES, ["generate", "send", "receive"]),
               "dispatch.inc"),
         brief(V/"guards/CBMC.txt", guards, "guards.inc"),
+        brief(V/"framing/CBMC.txt", batch_words(ARCH, PROFILES, ["write", "parse", "select", "sample"]),
+              "frame.inc"),
     ]
     limbs = V/"limbs/results"
     zmod = V/"zmod/results"
