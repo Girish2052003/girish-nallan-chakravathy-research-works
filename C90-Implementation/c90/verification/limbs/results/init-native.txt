@@ -1,0 +1,17 @@
+ch_mul outer-loop body, inclusive source lines 254 through 270
+SHA256 of copied statements 7bf21806910649e3391c87c7dce99eec3c85afd1b0b0e958f1c7b62d19511478
+Power and return-code control, inclusive source lines 294 through 328
+SHA256 of copied functions ae304db1ba32d8582bd0da60784f85b534227166b5ec74de676430450625a575
+Verified reconstruction of the outer body from the five CIOS blocks.
+SHA256 of ch_bound square 0125e750dda26995c041bfe7bdddc4538c81b06ca661b531eb3258b18fd95887
+SHA256 of ch_bound compare 38a17f73161c95faa5bd67bbf6a60abc87fb58e9381d2f0f2b9680cc5a6d2c96
+prelude 935ea20319a8c26e478f05a8f7328df9bbc9b305ea578046132c0a3638ebb93c
+doublings 23ecba2f19c193c4af0b9bf9ed3d79484f617f3b76cc73618d7f6cd125fee17d
+C90 profile 0, 32-bit limbs, 64 repeated and 1 extra doublings passed
+C90 profile 128, 32-bit limbs, 1088 repeated and 1 extra doublings passed
+C90 profile 192, 32-bit limbs, 1600 repeated and 1 extra doublings passed
+C90 profile 256, 32-bit limbs, 2112 repeated and 1 extra doublings passed
+C90 profile 0, 16-bit limbs, 32 repeated and 1 extra doublings passed
+C90 profile 128, 16-bit limbs, 1056 repeated and 1 extra doublings passed
+C90 profile 192, 16-bit limbs, 1568 repeated and 1 extra doublings passed
+C90 profile 256, 16-bit limbs, 2080 repeated and 1 extra doublings passed

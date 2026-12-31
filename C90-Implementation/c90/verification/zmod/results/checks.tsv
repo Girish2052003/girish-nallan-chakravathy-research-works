@@ -1,0 +1,16 @@
+ABI	function	solver	unwind	properties	result
+LP64	route	sat	140	34	PASS
+LP64	path	sat	820	53	PASS
+LP64	fold	z3	140	93	PASS
+LP64	apply	z3	140	103	PASS
+LP64	undo	z3	140	103	PASS
+ILP32	route	sat	140	34	PASS
+ILP32	path	sat	820	53	PASS
+ILP32	fold	z3	140	93	PASS
+ILP32	apply	z3	140	103	PASS
+ILP32	undo	z3	140	103	PASS
+LP64-small	route	sat	140	34	PASS
+LP64-small	path	sat	820	53	PASS
+LP64-small	fold	z3	140	93	PASS
+LP64-small	apply	z3	140	103	PASS
+LP64-small	undo	z3	140	103	PASS

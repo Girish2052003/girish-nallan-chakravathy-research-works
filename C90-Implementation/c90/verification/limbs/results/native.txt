@@ -1,0 +1,22 @@
+cc (Debian 14.2.0-19) 14.2.0
+Copyright (C) 2024 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+ch_mul outer-loop body, inclusive source lines 254 through 270
+SHA256 of copied statements 7bf21806910649e3391c87c7dce99eec3c85afd1b0b0e958f1c7b62d19511478
+Power and return-code control, inclusive source lines 294 through 328
+SHA256 of copied functions ae304db1ba32d8582bd0da60784f85b534227166b5ec74de676430450625a575
+Verified reconstruction of the outer body from the five CIOS blocks.
+SHA256 of ch_bound square 0125e750dda26995c041bfe7bdddc4538c81b06ca661b531eb3258b18fd95887
+SHA256 of ch_bound compare 38a17f73161c95faa5bd67bbf6a60abc87fb58e9381d2f0f2b9680cc5a6d2c96
+Five CIOS blocks passed 8192 fixtures on 32-bit limbs
+C90 reference and extracted body agree for 8192 fixtures, 1 x 32 bits
+C90 reference and extracted body agree for 8192 fixtures, 17 x 32 bits
+C90 reference and extracted body agree for 8192 fixtures, 25 x 32 bits
+C90 reference and extracted body agree for 8192 fixtures, 33 x 32 bits
+Five CIOS blocks passed 8192 fixtures on 16-bit limbs
+C90 reference and extracted body agree for 8192 fixtures, 1 x 16 bits
+C90 reference and extracted body agree for 8192 fixtures, 33 x 16 bits
+C90 reference and extracted body agree for 8192 fixtures, 49 x 16 bits
+C90 reference and extracted body agree for 8192 fixtures, 65 x 16 bits
