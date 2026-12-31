@@ -1,0 +1,33 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+assurance/formal/Chord.lean
+'Chord.fold_neg' depends on axioms: [propext, Quot.sound]
+'Chord.inv_two' depends on axioms: [propext, Quot.sound]
+'_private.Chord.0.Chord.half_double' depends on axioms: [propext, Quot.sound]
+'Chord.swap' depends on axioms: [propext, Quot.sound]
+'Chord.negate' depends on axioms: [propext, Quot.sound]
+c90/verification/projective/Relation.lean
+'Chord.Projective.symm_relation' depends on axioms: [propext, Quot.sound]
+'Chord.Projective.symm_diff' depends on axioms: [propext, Quot.sound]
+c90/verification/projective/Alive.lean
+'Chord.Projective.four_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+assurance/formal/Wire.lean
+'ChordWire.decode_append' depends on axioms: [propext, Quot.sound]
+'ChordWire.append_bound' does not depend on any axioms
+assurance/formal/Bridge.lean
+'_private.Bridge.0.Chord.Concrete.high' depends on axioms: [propext, Quot.sound]
+'_private.Bridge.0.Chord.Concrete.low' depends on axioms: [propext, Quot.sound]
+c90/verification/completion/Carriers.lean
+'Chord.Carriers.square_chi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.Carriers.minus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.Carriers.nonsquare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.Carriers.signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+c90/verification/projective/Preserve.lean
+'Chord.Projective.nonsq_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.Projective.scale_chi' depends on axioms: [propext, Classical.choice, Quot.sound]
+c90/verification/projective/Instance.lean
+'Chord.Projective.specialize' depends on axioms: [propext, Classical.choice, Quot.sound]
+c90/verification/projective/Products.lean
+'Chord.Projective.product_eq' depends on axioms: [propext]
+'Chord.Projective.positive' depends on axioms: [propext]
+'Chord.Projective.products_ok' depends on axioms: [propext, Quot.sound]
+Helper audit passed for mathlib

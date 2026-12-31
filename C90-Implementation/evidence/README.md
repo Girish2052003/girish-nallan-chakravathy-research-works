@@ -11,6 +11,9 @@ The records here are outputs from the reconstruction. See [provenance](../RECOVE
 | [Tiny field sweep](TINY-FIELD.txt) | `make -C c90 tiny-field` | 175,561 residue pairs for addition, subtraction and Montgomery multiplication with all three output layouts per limb width |
 | [Affine scalar comparisons](AFFINE.txt) | `make -C c90 affine` | 417 nonsingular coefficients × 420 inputs including infinity × 26 scalars × 2 representations on each limb width |
 | [Action comparisons](ACTIONS.txt) | `make -C c90 actions` | 419 validator decisions and 27 admissible coefficients × 4,096 signed tapes per limb width. The test table is generated from the independent affine Vélu code |
+| [Fresh exchange](fresh-128.txt) | `c90/chord_demo 128 /dev/urandom` after building | One regular library run using the OS entropy source. It prints no secrets |
+| [Reference tests](reference.txt) | `python3 -BS -m unittest -v test_chord test_chord_agreement` from the Round 18 directory | Existing reference tests, including all 44,100 messages with both signs of the small worked recipient |
+| [Instrumented vectors](instrumented.txt) | `python3 -IBS c90/verification/visits/replay.py` | 33 observed action calls with 68,508 visits. The stored rows include exponents from public fixtures |
 | [Prime checks](primes.txt) | `python3 -IBS ../research-isogenies/round18/check_primes.py` | Independent executable certificate replay. The [Lean proof](../assurance/fields/README.md) has its own witnesses and soundness theorem |
 | [ASan and UBSan](sanitizers.txt) | `make -C c90 sanitize` | No diagnostic on the light suite in the two builds |
 | [Memcheck](memcheck.txt) | `sh c90/verification/ct/run.sh` | No Memcheck error on the two tiny-profile executions with marked entropy, secret input and declassification at API return |

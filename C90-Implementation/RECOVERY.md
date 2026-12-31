@@ -24,3 +24,18 @@ The earlier `Chord-v1-C90-extended.zip` had recorded SHA-256 `3590ac2d880f27c0b3
 The previous work reported 101 mathematical and 413 C-related Lean dependency reports, 26,478 CBMC properties, 66 plus 6 conditional Frama-C Eva cases, and a binary analysis covering 72 procedures and 4,239 instructions. Those figures are historical reference points only. A dependency report lists the logical axioms for a declaration. A solver property is an obligation in a particular harness. Neither count measures how completely a system is verified. Previous binaries, configurations, scripts and logs cannot certify these sources. Only results tied to the files in this tree are evidence for this revision.
 
 The reproducibility target for the KEM is equality of the serialized public and private keys, ciphertext and shared key with the checked-in test fixtures. Those comparisons concern particular public test inputs. They do not establish identity of all behaviors, C sources, proofs or machine code.
+
+## Comparison with the new runs
+
+| Earlier reference point | Evidence from this tree |
+| --- | --- |
+| Three published full-size fixtures | All four outputs matched for each profile. The cases use public secret-key and message tapes |
+| 9,107,280 affine scalar comparisons per width | Repeated and passed for both widths |
+| 110,592 small-field action comparisons per width | Repeated and passed for both widths |
+| 33 observed action calls and 68,508 visits | The reconstructed probe reproduced the counts. Lean checked each recorded pass and replay statement. Original trace bytes were unavailable |
+| 72 Eva analyses | 72 fresh zero-alarm entry point runs. The harnesses and scope differ |
+| Prior CBMC property total | 40 new runs across two ABIs, with 6,689 properties reported by CBMC. The larger historical set is unavailable. Some expanded arithmetic experiments remain unresolved |
+| Earlier instruction analysis | Two pinned scalar object sets with 66 analyzed functions per configuration and six public routines excluded. The detailed review records conditional branch refinements and assumptions |
+| Earlier Lean tree | 51 Lean source files rechecked. The current inventory has 374 explicit dependency requests and 123 additional helper reports across the separate builds. These counts do not imply identity with, or coverage of, the earlier theorem set |
+
+See the [replay guide](REPLAY.md), [results index](evidence/README.md) and [assumption register](ASSUMPTIONS.md). No earlier verification status was copied to the current source by default.

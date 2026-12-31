@@ -2,15 +2,27 @@
 
 **Experimental research only.** This directory contains a bounded C90 implementation, portable test fixtures and machine-checked parts of the mathematical specification. The 128, 192 and 256 profile labels are research targets. No concrete security level is established.
 
-[Review manuscript (PDF)](review/Chord-v1-review.pdf) · [Build and API](c90/README.md) · [Lean proof map](assurance/standalone/README.md) · [Source provenance](RECOVERY.md) · [Chord specification](../research-isogenies/round18/CHORD.md) · [Conditional reductions](../research-isogenies/round18/CHORD_PROOFS.md)
+[Reproduction guide](REPLAY.md) · [Review manuscript (PDF)](review/Chord-v1-review.pdf) · [Build and API](c90/README.md) · [Lean proof map](assurance/standalone/README.md) · [Source provenance](RECOVERY.md) · [Chord specification](../research-isogenies/round18/CHORD.md) · [Conditional reductions](../research-isogenies/round18/CHORD_PROOFS.md)
 
 This is a **reconstruction**. Two C files match previously recorded hashes. The other original implementation files and the full historical verification bundle have not been restored byte for byte. [The provenance record](RECOVERY.md) distinguishes earlier reports from results obtained here.
 
 [Assumption register](ASSUMPTIONS.md) · [Security games and scope](SECURITY_GAMES.md) · [Contribution and prior work](PRIOR_ART.md)
 
+## Checks by layer
+
+| Layer | Result in this reconstruction | Remaining boundary |
+| --- | --- | --- |
+| [Field certificates](assurance/fields/README.md) | All three moduli proved prime | No security estimate follows |
+| [Functional specification](assurance/standalone/README.md) | Lean T1–T8 and byte API | Action and validator contracts |
+| [Arithmetic and control](c90/verification/exchange/README.md) | Montgomery recurrence, byte loops, mask operations, finite sampling and conditional exchange | Translation of C to the value models |
+| [Projective action](assurance/formal/README.md) | Conditional ladder, transport and schedule proofs with [33 observed action records](c90/verification/visits/README.md) | Geometric hypotheses and sufficiency of the finite schedule on arbitrary inputs |
+| [Executed checks](evidence/README.md) | Full-size KATs, exhaustive small-field checks, 11 reference tests, memory and arithmetic checks | Scope of tested inputs and modeled objects |
+| [Implementation review](c90/verification/binary/README.md) | Pinned compiler and branch checks | Global machine-level constant time and memory safety |
+| [Confidentiality](SECURITY_GAMES.md) | Conditional written bounds | Computational premise, reduction mechanization and transfer to the bounded implementation |
+
 ## Reproduce the baseline
 
-Run these commands from `C90-Implementation`. The library itself is C90. The independent oracles require Python 3.10+ and the proof replay requires Lean 4.19.0.
+Run these commands from `C90-Implementation`. For the complete set of commands including projective proofs, tools and trace replay, use [the replay guide](REPLAY.md). The library itself is C90. The independent oracles require Python 3.10+ and the proof replay requires Lean 4.19.0.
 
 ```sh
 make -C c90 check
@@ -43,6 +55,8 @@ sh c90/verification/ct/run.sh
 | 256 | 129 B | 66 B | 498 B | 32 B |
 
 ## Evidence and open obligations
+
+The [proof inventory](evidence/inventory.txt) covers 51 Lean files, including the 33 fixed execution witnesses. It records declared dependencies and additional helper checks. The [provenance table](RECOVERY.md#comparison-with-the-new-runs) compares the new runs with the earlier results.
 
 [All three full-size C90 known-answer tests](evidence/full-size.txt) matched the published keys and ciphertexts byte for byte. The [evidence index](evidence/README.md) records the inputs, tool versions, scope and commands.
 

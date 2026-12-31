@@ -1,0 +1,121 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+assurance/standalone/Wire.lean
+'ChordWire.decode_append' depends on axioms: [propext, Quot.sound]
+'ChordWire.append_bound' does not depend on any axioms
+assurance/codec/Append.lean
+'Chord.ByteOps.digit_pair' depends on axioms: [propext, Quot.sound]
+'Chord.ByteOps.little_be' depends on axioms: [propext, Quot.sound]
+'Chord.ByteOps.little_reverse' depends on axioms: [propext, Quot.sound]
+'Chord.ByteOps.row_length' depends on axioms: [propext]
+'Chord.ByteOps.exhausted' depends on axioms: [propext]
+'_private.Append.0.Chord.ByteOps.regroup' depends on axioms: [propext, Quot.sound]
+'Chord.ByteOps.rows_length' depends on axioms: [propext]
+assurance/fields/Certificates.lean
+'Chord.Certificates.no_small_divisor' depends on axioms: [propext, Quot.sound]
+'Chord.Certificates.smallCheck_sound' depends on axioms: [propext, Quot.sound]
+'Chord.Certificates.check_prime_list' depends on axioms: [propext, Quot.sound]
+assurance/fields/Cyclic.lean
+'Chord.Cyclic.divisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.Cyclic.prime_mul' depends on axioms: [propext]
+'Chord.Cyclic.count' depends on axioms: [propext, Quot.sound]
+'Chord.Cyclic.pow_add' does not depend on any axioms
+'Chord.Cyclic.pow_mul' does not depend on any axioms
+'Chord.Cyclic.pow_period' does not depend on any axioms
+'Chord.Cyclic.least' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.Cyclic.exact_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.Cyclic.distinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+assurance/fields/Plane.lean
+'Chord.Plane.red_add' depends on axioms: [propext]
+'Chord.Plane.red_is_mul' depends on axioms: [propext]
+'Chord.Plane.red_mod' depends on axioms: [propext]
+'Chord.Plane.reduce_times' depends on axioms: [propext]
+'_private.Plane.0.Chord.Plane.addc' depends on axioms: [propext]
+'_private.Plane.0.Chord.Plane.adda' depends on axioms: [propext]
+'_private.Plane.0.Chord.Plane.left' depends on axioms: [propext]
+'_private.Plane.0.Chord.Plane.right' depends on axioms: [propext]
+'Chord.Plane.assoc' depends on axioms: [propext, Quot.sound]
+'Chord.Plane.mul_z' depends on axioms: [propext]
+'Chord.Plane.add_z' depends on axioms: [propext]
+'Chord.Plane.mul_o' depends on axioms: [propext]
+'Chord.Plane.prod_r' depends on axioms: [propext]
+'Chord.Plane.prod_c' depends on axioms: [propext, Quot.sound]
+'Chord.Plane.bar_mul' depends on axioms: [propext, Quot.sound]
+'Chord.Plane.closed' depends on axioms: [propext, Quot.sound]
+'Chord.Plane.pow_circle' depends on axioms: [propext, Quot.sound]
+'Chord.Plane.norm' depends on axioms: [propext, Quot.sound]
+assurance/fields/Bound.lean
+'Chord.Plane.diff_of_mod' depends on axioms: [propext]
+'Chord.Plane.square_split' depends on axioms: [propext]
+'Chord.Plane.split_values' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.Plane.cancel' depends on axioms: [propext]
+'Chord.Plane.label_lt' depends on axioms: [propext, Quot.sound]
+'Chord.Plane.same' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.Plane.order_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+c90/verification/control/Control.lean
+'Chord.C90.Control.scan_zero' depends on axioms: [propext, Quot.sound]
+'Chord.C90.Control.dispatch_rules' depends on axioms: [propext]
+'Chord.C90.Control.key_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.C90.Control.key_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.C90.Control.enc_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.C90.Control.enc_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.C90.Control.dec_finish_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.C90.Control.dec_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.C90.Control.dec_failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.C90.Control.dispatch_failure' depends on axioms: [propext]
+c90/verification/control/Sampling.lean
+'Chord.C90.Control.Sampling.mapOf' depends on axioms: [propext, Quot.sound]
+c90/verification/binary/Branches.lean
+'Chord.C90.Binary.carry_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.C90.Binary.shr_one' depends on axioms: [propext]
+'Chord.C90.Binary.prepend_val' does not depend on any axioms
+'_private.Branches.0.Chord.C90.Binary.stopped' depends on axioms: [propext, Quot.sound]
+'_private.Branches.0.Chord.C90.Binary.continueLoop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.Branches.0.Chord.C90.Binary.one_left' depends on axioms: [propext, Quot.sound]
+'_private.Branches.0.Chord.C90.Binary.next' depends on axioms: [propext]
+'Chord.C90.Binary.loop_refines' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.C90.Binary.fixed_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.C90.Binary.fixed_bytes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chord.C90.Binary.wordBit_or' depends on axioms: [propext]
+assurance/standalone/Chord.lean
+'Chord.neg_neg' depends on axioms: [propext, Quot.sound]
+'Chord.plus_minus' depends on axioms: [propext, Quot.sound]
+'Chord.minus_plus' depends on axioms: [propext, Quot.sound]
+'Chord.neg_add' depends on axioms: [propext, Quot.sound]
+'Chord.neg_sub' depends on axioms: [propext, Quot.sound]
+'Chord.flip_add' depends on axioms: [propext, Quot.sound]
+'Chord.flip_sub' depends on axioms: [propext, Quot.sound]
+'Chord.half_double' depends on axioms: [propext, Quot.sound]
+'Chord.double_half' depends on axioms: [propext, Quot.sound]
+'Chord.sum_diff' depends on axioms: [propext, Quot.sound]
+'Chord.diff_diff' depends on axioms: [propext, Quot.sound]
+'Chord.sum_double' depends on axioms: [propext, Quot.sound]
+'Chord.diff_double' depends on axioms: [propext, Quot.sound]
+'Chord.fold_neg' depends on axioms: [propext, Quot.sound]
+'Chord.swap' depends on axioms: [propext, Quot.sound]
+'Chord.negate' depends on axioms: [propext, Quot.sound]
+assurance/standalone/Bridge.lean
+'_private.Bridge.0.Chord.Concrete.high' depends on axioms: [propext, Quot.sound]
+'_private.Bridge.0.Chord.Concrete.low' depends on axioms: [propext]
+assurance/codec/Pop.lean
+'Chord.ByteOps.decode_cons' depends on axioms: [propext, Quot.sound]
+'_private.Pop.0.Chord.ByteOps.quotient_remainder' depends on axioms: [propext, Quot.sound]
+assurance/codec/Pack.lean
+'Chord.ByteOps.append_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+assurance/codec/Buffer.lean
+'Chord.ByteOps.decode_concat' depends on axioms: [propext, Quot.sound]
+'Chord.ByteOps.zeros' depends on axioms: [propext, Quot.sound]
+'Chord.ByteOps.all_zero' depends on axioms: [propext, Quot.sound]
+c90/verification/stack/Depth.lean
+'Chord.Stack.chain_bound' depends on axioms: [propext, Quot.sound]
+assurance/codec/Input.lean
+'_private.Input.0.Chord.ByteOps.cmp_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+assurance/sampling/Selection.lean
+'Chord.Selection.swap_twice' depends on axioms: [propext]
+'Chord.Selection.swap_back' depends on axioms: [propext]
+'Chord.Selection.recover' depends on axioms: [propext, Quot.sound]
+assurance/fields/Sound.lean
+'Chord.OrderCheck.power_sound' depends on axioms: [propext, Quot.sound]
+'Chord.OrderCheck.sizes' depends on axioms: [propext, Quot.sound]
+'Chord.OrderCheck.raise_sound' depends on axioms: [propext, Quot.sound]
+'Chord.OrderCheck.cofactor' depends on axioms: [propext, Quot.sound]
+Helper audit passed for std
