@@ -63,6 +63,10 @@ $$
 
 Here $E'$ implies $E$. In CPA mode $E'$ is empty. This bound applies directly to the modeled failure policy. A different experiment, including one that reveals several failure reasons or starts the observer before setup succeeds, requires another justification. The value of the event probability remains open. This statement gives no estimate of practical security.
 
+### Evidence for H-independent decisions
+
+[The Lean and C results](c90/verification/decision/README.md) address the requirement that the recovery and acceptance decision not depend on the H output. In the functional model a checked reply is the H value of the accepted candidate or a single rejection. After reveal, a change to H at the selected message cannot change a permitted reply. This uses full ciphertext equality. The C harnesses check paired executions with arbitrary H results while holding the other helper outcomes and inputs fixed. They do not prove that the entire environment, including the implementation of each helper and the observable timing, meets this condition.
+
 ## The exact sampler-only error
 
 Write $z$ for the probability of an identity recipient in one ideal raw draw. For the message, let $L$ be the size of the masked raw space and $M$ the cardinality of the message set. Define $r=((L-M)/L)^{256}$. Under the profile and low-bit hypotheses, with independent uniform bytes, total arithmetic, an explicit abort outcome and both pools as specified, the [joint sampler proof](assurance/distributions/Experiment.lean) gives

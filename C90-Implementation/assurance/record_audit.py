@@ -101,6 +101,8 @@ def bounded_checks():
         brief(V/"keccak/SPONGE.txt", batch_words(ARCH, sponge)),
         brief(V/"dispatch/CHECKS.txt", batch_words(ARCH, PROFILES, ["generate", "send", "receive"]),
               "dispatch.inc"),
+        brief(V/"decision/CBMC.txt", batch_words(ARCH, PROFILES, ["receiver", "sender", "honest"]),
+              "decision.inc"),
         brief(V/"composition/PREFIX.txt", list(ARCH)),
         brief(V/"guards/CBMC.txt", guards, "guards.inc"),
         brief(V/"framing/CBMC.txt", batch_words(ARCH, PROFILES, ["write", "parse", "select", "sample"]),

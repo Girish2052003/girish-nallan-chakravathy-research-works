@@ -25,6 +25,7 @@ This is a **reconstruction**. Two C files match previously recorded hashes. The 
 | [Optimized objects](c90/verification/trace/README.md) | Conditional equality of branch and address observations across 90 function/build pairs | Instruction and register interpretation, ABI, memory ranges, callbacks and hardware |
 | [Stack use](c90/verification/stack-use/README.md) | Twelve entry bounds on two optimized builds, including recursion and the red zone | Valid ABI interpretation, collector split chains and an additional allowance for external calls |
 | [Write ranges](c90/verification/ranges/README.md) | 232 of 232 previously listed write sites and six initialization records under the object contracts | Correct extraction and interpretation, input ranges, ABI, memory separation, library and helper effects |
+| [Dependence on H](c90/verification/decision/README.md) | Lean factors the reply through accepted messages. Paired C runs check gates and ciphertext equality for arbitrary H outputs | The other tapes, call results and memory contracts remain fixed |
 | [Confidentiality](SECURITY_GAMES.md) | [EasyCrypt classical game and exception bounds](assurance/easycrypt/README.md) | Computational premise, reduction mechanization and transfer to the bounded implementation |
 
 ## Reproduce the baseline

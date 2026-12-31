@@ -30,6 +30,7 @@ case "${1:-fast}" in
         done
         sh c90/verification/limbs/check-lean.sh
         sh c90/verification/framing/check-lean.sh
+        sh c90/verification/decision/check-lean.sh
         sh c90/verification/radix/check-lean.sh
         ;;
     mathlib)

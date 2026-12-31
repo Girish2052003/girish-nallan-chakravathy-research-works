@@ -1,0 +1,32 @@
+# H outputs, acceptance and rejection
+
+The [Lean model](Gates.lean) connects the existing [bounded API model](../control/README.md) to the observation rule used by [the single-attempt classical experiment](../../../assurance/easycrypt/Failure.ec). The public part of an encapsulation is its status and ciphertext. The receiver returns a key on success and a single rejection symbol on failure. The experiment excludes the challenge after revealing it. That exclusion is a rule of the security experiment, external to the C receiver.
+
+## Lean statements
+
+Run `sh check-lean.sh` with Lean 4.19.0. It recompiles the Std Chord, control and bounded exchange modules. The last nine declarations in [the replay record](CHECKS.txt) concern this layer.
+
+The input includes all success flags, the recovered candidate, a deterministic complete ciphertext function `code` for one recipient and every API guard, including the actual buffer lengths. None of these takes H as an argument. For two candidate key functions H and J, the theorems use exactly the same input record. Here `expose` maps a non-success reply to `none` and maps a successful reply to its data.
+
+* `accepted_iff` characterizes the candidate gate, including lengths, required arithmetic, the odd secret nibble, nonzero public key and equality of the complete ciphertext. `raw_status` proves the status unchanged. `opened` derives the checked observation from the actual `Control.decaps` expression. Its value is `Option.map H accepted`. Thus rejection suppresses the key even when early argument checks left a core output untouched.
+* `different_keys` shows that a difference of exposed replies implies a successful gate, the exact ciphertext match and different key values for the same candidate. `off_point` proves agreement at any ciphertext other than `code x` when H and J agree except possibly at x. These implications need no honest-recovery hypothesis.
+* `sender_gate` and `sender_public` prove the selection rule and the equality of statuses and ciphertexts on the full 256-entry tape. Any entropy failure overrides the first eligible draw. `exchange_gate` instantiates the result with the exact functional action, codec and G table of `Exchange.send`.
+* `after_reveal` combines the sender gate with the receiver theorem. If the challenge came from the selected message x, any permitted post-reveal query has the same observed reply under H and J. Equality of H values need not imply equality of messages.
+
+The proof of `opened` addresses only caller-visible status and returned bytes. The earlier control proofs and [checked wrappers](../../checked/README.md) address the erasure behavior separately. The EasyCrypt coupling supplies a probabilistic argument about adaptive observations. The two proof languages are checked separately, with correspondence of their definitions reviewed by hand.
+
+## Paired C executions
+
+The [18 recorded CBMC analyses](CBMC.txt) cover profiles 128, 192 and 256 on LP64 and ILP32, with 14,868 property instances including repeated safety checks. Run `sh check.sh` with CBMC 6.11.0, GCC, Python 3 and the [multilib headers](../bmc/README.md). [extract.py](extract.py) copies the eight C bodies unchanged, including `encrypt`, `ch_encaps` and `ch_decaps`. [gate.c](gate.c) includes the complete checked wrapper unit. The driver fixes every helper tape for a pair of runs and provides two arbitrary 32-byte H answers. They may also coincide. It asks CBMC to check every output byte, with unwinding assertions, arithmetic, shifts, pointers and bounds enabled. Each harness is compiled with strict C90 diagnostics.
+
+* `receiver_case` uses arbitrary ciphertext length, bytes, secret bytes, parser result, local and ephemeral action results, padding results and re-encryption image. Its gate tests the length, parser, odd nibble, nonzero public key, four success bits and equality of all ciphertext bytes. It compares the driver's decision with both C results and checks every output key byte against the corresponding H result or zero.
+* `sender_case` uses an arbitrary public key, half bound, validation decision, sample outcome and completion results. The two executions must have identical status and all 498 ciphertext array bytes, including any unused capacity. On success both ciphertexts equal the specified image over the active length, and each key equals its own H answer.
+* `honest_case` passes the checked sender's actual ciphertext to the checked receiver. It projects arbitrary data into an admitted state with completed operations, a well-formed publicly accepted recipient, a successful draw and a successful parse. It preserves any input satisfying those conditions. In this abstraction the recovered message, public key, deterministic encryption image and G and H values are shared. Both calls must succeed and the returned keys must agree. No solver assumption discards a failing result.
+
+The SHAKE boundary checks the profile, purpose, public key and encoded message in each frame, together with the order and lengths of the two calls. The [framing checks](../framing/README.md) independently check the prefix, tape and salt. The proof uses a direct byte equality loop as its test oracle. An exploratory version using the CBMC library model for `memcmp` was stopped during propositional reduction. The implementation’s XOR comparison is unchanged.
+
+## Call and memory boundary
+
+The model has full, separate initialized buffers. It supplies the supported lengths and the active counts. It abstracts the field conversion and validator, provider tape, message selection and encoding, final packet encoding, unpacking, group computations, hash outputs and recovery. Wiping is modeled as a zero fill. The hash and action stubs have fixed output frames and no other effects. In particular they cannot feed H back into their own success bits. The receiver's recomputed recipient and encoded candidate must be those for the same G and H domain. The successful exercise assumes the mathematical recovery and re-encryption agreements. Its arbitrary byte strings may include tuples impossible under an actual field action.
+
+This verifies a data dependency at these boundaries and a conditional composition of the success paths. The actual probability law of the inputs, the implementation of the helper contracts, timing, authentication of the recipient, host ABI and mapping to the ideal tables need independent justification. The pre-reveal experiment permits a response to a matching ciphertext. Only its post-reveal API excludes that input.

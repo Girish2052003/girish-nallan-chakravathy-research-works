@@ -23,6 +23,7 @@ case "${1:-}" in
         check_log ../checked/CBMC.txt ../checked/verify.sh
         sh guards/check.sh
         check_log dispatch/CHECKS.txt dispatch/check.sh
+        check_log decision/CBMC.txt decision/check.sh
         check_log framing/CBMC.txt framing/check.sh
         check_log keccak/ROUND.txt keccak/round.sh
         check_log keccak/SPONGE.txt keccak/sponge.sh
