@@ -227,6 +227,32 @@ def packages():
     print("Both single-file builds regenerated, GCC and Clang package test results agree")
 
 
+def executions():
+    evidence = ROOT / "evidence"
+    baseline = (evidence/"full-size.txt").read_text().splitlines()
+    expected = []
+    for profile in PROFILES:
+        expected += [
+            f"Profile {profile} lengths, invalid encodings, entropy failure and clearing passed",
+            f"Profile {profile} key generation, ciphertext, sender and recipient key matched",
+        ]
+    require(expected == baseline, "baseline production exchanges")
+    modes = ("asan",)
+    for mode in modes:
+        results = (evidence / f"{mode}-full.txt").read_text().splitlines()
+        require(len(results) == 9 and results[3:] == baseline, mode)
+    marked_profiles = ("0", "128")
+    for profile in marked_profiles:
+        report = (evidence / f"memcheck-checked-{profile}.txt").read_text().splitlines()
+        require("14.2.0" in report[0] and report[1:] == [
+            "valgrind-3.24.0", f"Profile {profile} checked key generation passed",
+            f"Profile {profile} checked encapsulation passed",
+            f"Profile {profile} checked decapsulation and key agreement passed",
+            "Memcheck completed without a reported error"
+        ], profile)
+    print(f"{len(modes)} extended core exchange records match, {len(marked_profiles)} checked Memcheck records")
+
+
 def check_records():
     script_proofs()
     bounded_checks()
@@ -234,6 +260,7 @@ def check_records():
     write_ranges()
     stack_use()
     packages()
+    executions()
 
 
 if __name__ == "__main__":

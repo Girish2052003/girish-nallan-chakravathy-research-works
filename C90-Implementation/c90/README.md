@@ -42,6 +42,10 @@ The code requires eight-bit bytes and adequate stack space. It selects 32-bit li
 
 These status codes distinguish local failures. Their observability must be accounted for before applying an idealized rejection model. They are unsuitable as detailed network error responses.
 
+## Additional execution checks
+
+`sh tests/extended.sh asan` builds the core with both AddressSanitizer and UndefinedBehaviorSanitizer for full-size exchanges. Use `small` for 16-bit digits on the host, or `i386` for a static 32-bit build with `CC32` and `I386_RUNNER`. The latter defaults to `qemu-i386` and can be set to an empty string on hosts with native i386 support. The `checked` mode builds the checked single-file version and drives both selection pools to their final entries. [Memcheck](verification/ct/README.md) has a separate driver.
+
 ## Bounds and deviations from the ideal algorithms
 
 Key generation evaluates two tapes, selects the first eligible nonidentity value and treats a required arithmetic failure before selection as terminal. A callback failure on either draw terminates the operation. Encapsulation requests 256 candidate messages, masks unused high bits, and selects the first below `B²`. All draws are required even if selection succeeded earlier. The finite pools can be exhausted.

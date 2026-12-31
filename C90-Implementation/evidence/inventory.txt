@@ -13,4 +13,5 @@ Generated visits, ladder and public validation sources match
 232 optimized write entries matched to 59 range theorems
 751 stack site records for 12 conditional API bounds
 Both single-file builds regenerated, GCC and Clang package test results agree
+1 extended core exchange records match, 2 checked Memcheck records
 Evidence consistency checks passed. Run replay.sh to repeat the verification.

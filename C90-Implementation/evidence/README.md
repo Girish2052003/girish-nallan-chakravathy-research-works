@@ -16,6 +16,8 @@ The records here are outputs from the reconstruction. The [verification suppleme
 | [Reference tests](reference.txt) | `python3 -BS -m unittest -v test_chord test_chord_agreement` from the Round 18 directory | Existing reference tests, including all 44,100 messages with both signs of the small worked recipient |
 | [Instrumented vectors](instrumented.txt) | `python3 -IBS c90/verification/visits/replay.py` | 33 observed action calls with 68,508 visits. The stored rows include exponents from public fixtures |
 | [Prime checks](primes.txt) | `python3 -IBS ../research-isogenies/round18/check_primes.py` | Independent executable certificate replay. The [Lean proof](../assurance/fields/README.md) has its own witnesses and soundness theorem |
+| [Full-size sanitizers](asan-full.txt) | `CC=gcc sh c90/tests/extended.sh asan` | GCC 14.2 with AddressSanitizer and UndefinedBehaviorSanitizer. All production profiles and the small field matched, with no diagnostics |
+| [Checked Memcheck, tiny](memcheck-checked-0.txt) and [128](memcheck-checked-128.txt) | `sh c90/verification/ct/full.sh 128` with the respective profile | [Marked provider bytes and secret key](../c90/verification/ct/README.md), complete exchange and fixture checks with no reported Memcheck error |
 | [ASan and UBSan](sanitizers.txt) | `make -C c90 sanitize` | No diagnostic on the light suite in the two builds |
 | [Memcheck](memcheck.txt) | `sh c90/verification/ct/run.sh` | No Memcheck error on the two tiny-profile executions with marked entropy, secret input and declassification at API return |
 
